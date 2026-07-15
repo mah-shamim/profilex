@@ -41,7 +41,9 @@ class User extends Authenticatable
         'featured',
         'verification_link',
         'email_verified',
-        'online_status'
+        'online_status',
+        'login_attempts',
+        'login_attempt_time'
     ];
 
     /**

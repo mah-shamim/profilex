@@ -24,7 +24,7 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
 @endif
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Offline_Gateways'] ?? __('Offline Gateways') }}</h4>
+        <h4 class="page-title">{{ __('Offline Gateways') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -35,13 +35,13 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Payment_Gateways'] ?? __('Payment Gateways') }}</a>
+                <a href="#">{{ __('Payment Gateways') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Offline_Gateways'] ?? __('Offline Gateways') }}</a>
+                <a href="#">{{ __('Offline Gateways') }}</a>
             </li>
         </ul>
     </div>
@@ -52,12 +52,12 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="card-title d-inline-block">
-                                {{ $keywords['Offline_Gateways'] ?? __('Offline Gateways') }}</div>
+                                {{ __('Offline Gateways') }}</div>
                         </div>
                         <div class="col-lg-6 mt-2 mt-lg-0">
                             <a href="#" class="btn btn-primary float-lg-right float-left btn-sm" data-toggle="modal"
                                 data-target="#createModal"><i class="fas fa-plus"></i>
-                                {{ $keywords['Add_Gateway'] ?? __('Add Gateway') }}</a>
+                                {{ __('Add Gateway') }}</a>
                         </div>
                     </div>
                 </div>
@@ -66,18 +66,18 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                         <div class="col-lg-12">
                             @if (count($ogateways) == 0)
                                 <h3 class="text-center">
-                                    {{ $keywords['NO_OFFLINE_PAYMENT_GATEWAY_FOUND'] ?? __('NO OFFLINE PAYMENT GATEWAY FOUND') }}
+                                    {{ __('NO OFFLINE PAYMENT GATEWAY FOUND') }}
                                 </h3>
                             @else
                                 <div class="table-responsive">
                                     <table class="table table-striped mt-3" id="basic-datatables">
                                         <thead>
                                             <tr>
-                                                <th scope="col">{{ $keywords['Name'] ?? __('Name') }}</th>
-                                                <th scope="col">{{ $keywords['Status'] ?? __('Status') }}</th>
-                                                <th scope="col">{{ $keywords['Serial_Number'] ?? __('Serial Number') }}
+                                                <th scope="col">{{ __('Name') }}</th>
+                                                <th scope="col">{{ __('Status') }}</th>
+                                                <th scope="col">{{ __('Serial Number') }}
                                                 </th>
-                                                <th scope="col">{{ $keywords['Actions'] ?? __('Actions') }}</th>
+                                                <th scope="col">{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -99,10 +99,10 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                                                                 onchange="document.getElementById('productForm{{ $ogateway->id }}').submit();">
                                                                 <option value="1"
                                                                     {{ $ogateway->status == 1 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Active'] ?? __('Active') }}</option>
+                                                                    {{ __('Active') }}</option>
                                                                 <option value="0"
                                                                     {{ $ogateway->status == 0 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Deactive'] ?? __('Deactive') }}
+                                                                    {{ __('Deactive') }}
                                                                 </option>
                                                             </select>
                                                         </form>
@@ -119,7 +119,7 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>
-                                                            {{ $keywords['Edit'] ?? __('Edit') }}
+                                                            {{ __('Edit') }}
                                                         </a>
 
                                                         <form class="deleteform d-inline-block"
@@ -132,7 +132,7 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-trash"></i>
                                                                 </span>
-                                                                {{ $keywords['Delete'] ?? __('Delete') }}
+                                                                {{ __('Delete') }}
                                                             </button>
                                                         </form>
                                                     </td>

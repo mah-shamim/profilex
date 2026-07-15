@@ -69,14 +69,13 @@ class CheckoutController extends Controller
             $transaction_details = "Trial";
             $user = $this->store($request->all(), $transaction_id, $transaction_details, $request->price, $be, $request->password);
 
-
-
             $lastMemb = $user->memberships()->orderBy('id', 'DESC')->first();
             $activation = Carbon::parse($lastMemb->start_date);
             $expire = Carbon::parse($lastMemb->expire_date);
             $file_name = $this->makeInvoice($request->all(), "membership", $user, $request->password, $request['price'], "Trial", $request['phone'], $be->base_currency_symbol_position, $be->base_currency_symbol, $be->base_currency_text, $transaction_id, $package->title);
 
             $mailer = new MegaMailer();
+          
             $data = [
                 'toMail' => $user->email,
                 'toName' => $user->fname,
@@ -92,7 +91,7 @@ class CheckoutController extends Controller
             ];
             $mailer->mailFromAdmin($data);
 
-            session()->flash('success', __('successful_payment'));
+            session()->flash('success', __('successful payment'));
             return redirect()->route('membership.trial.success');
         } elseif ($request->price == 0) {
             $package = Package::find($request['package_id']);
@@ -125,7 +124,7 @@ class CheckoutController extends Controller
             $mailer->mailFromAdmin($data);
 
 
-            session()->flash('success', __('successful_payment'));
+            session()->flash('success', __('successful payment'));
             return redirect()->route('success.page');
         } elseif ($request->payment_method == "Paypal") {
             $amount = round(($request->price / $be->base_currency_rate), 2);
@@ -171,7 +170,7 @@ class CheckoutController extends Controller
                 return redirect()->back()->with('error', __('only_instamojo_INR'))->withInput($request->all());
             }
             if ($request->price < 9) {
-                session()->flash('warning', 'Minimum 10 INR required for this payment gateway');
+                session()->flash('warning', __('Minimum 10 INR required for this payment gateway') . '.');
                 return back()->withInput($request->all());
             }
             $amount = $request->price;
@@ -275,21 +274,25 @@ class CheckoutController extends Controller
                 'country' => $request["country"] ? $request["country"] : null,
                 'verification_link' => $token,
             ]);
-            $deLang = User\Language::firstOrFail();
-            $langCount = User\Language::where('user_id', $user->id)->where('is_default', 1)->count();
+                $langCount = User\Language::where('user_id', $user->id)->where('is_default', 1)->count();
+            $adminLangs = Language::get();
+
             if ($langCount == 0) {
-                $language =  User\Language::create([
-                    'name' => $deLang->name,
-                    'code' => $deLang->code,
-                    'is_default' => 1,
-                    'rtl' => $deLang->rtl,
-                    'user_id' => $user->id,
-                    'keywords' => $deLang->keywords
-                ]);
-                HomePageText::create([
-                    'user_id' => $user->id,
-                    'language_id' => $language->id
-                ]);
+                foreach ($adminLangs as $lang) {
+                    $language =  User\Language::create([
+                        'name' => $lang->name,
+                        'code' => $lang->code,
+                        'is_default' => $lang->is_default,
+                        'rtl' => $lang->rtl,
+                        'user_id' => $user->id,
+                        'type'=>'admin',
+                        'keywords' => $lang->customer_keywords
+                    ]);
+                    HomePageText::create([
+                        'user_id' => $user->id,
+                        'language_id' => $language->id
+                    ]);
+                }
             }
             $mailer = new MegaMailer();
             $data = [
@@ -339,7 +342,7 @@ class CheckoutController extends Controller
                 'website_title' => $user->username,
                 'from_name' => $user->username,
             ]);
-           
+
             // create Day table 
             $days = [
                 'Sunday' => 0,
@@ -417,16 +420,17 @@ class CheckoutController extends Controller
     public function coupon(Request $request)
     {
         if (session()->has('coupon')) {
-            return 'Coupon already applied';
+            return __('Coupon already applied');
         }
         $coupon = Coupon::where('code', $request->coupon)->first();
+      
         if (empty($coupon)) {
-            return 'This coupon does not exist';
+            return __('This coupon does not exist');
         }
         $coupon_count = $coupon->total_uses;
         if ($coupon->maximum_uses_limit != 999999) {
             if ($coupon_count >= $coupon->maximum_uses_limit) {
-                return 'This coupon reached maximum limit';
+                return __('This coupon reached maximum limit');
             }
         }
         $start = Carbon::parse($coupon->start_date);
@@ -436,7 +440,7 @@ class CheckoutController extends Controller
         $packages = json_decode($packages, true);
         $packages = !empty($packages) ? $packages : [];
         if (!in_array($request->package_id, $packages)) {
-            return 'This coupon is not valid for this package';
+            return __('This coupon is not valid for this package');
         }
 
         if ($today->greaterThanOrEqualTo($start) && $today->lessThanOrEqualTo($end)) {
@@ -450,8 +454,9 @@ class CheckoutController extends Controller
             Session::put('coupon', $request->coupon);
             Session::put('coupon_amount', round($cAmount, 2));
             return "success";
+            // return response()->json(['message' => __('Coupon applied successfully')], 200);
         } else {
-            return 'This coupon does not exist';
+            return __('This coupon does not exist');
         }
     }
 }

@@ -41,7 +41,7 @@
             <div class="card">
                 <div class="card-header">
                     <div class="card-title d-inline-block">{{ __('Edit Admin') }}</div>
-                    <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('admin.user.index') }}">
+                    <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('admin.user.index') . '?language=' . $default->code }}">
                         <span class="btn-label">
                             <i class="fas fa-backward"></i>
                         </span>

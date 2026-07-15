@@ -30,6 +30,7 @@ class Controller extends BaseController
                 $mail->Port = $be->smtp_port;
                 $mail->setFrom($be->from_mail, $be->from_name);
                 $mail->addAddress($email, $name);
+                $mail->CharSet = "UTF-8";
                 if ($file_name) {
                     $mail->addAttachment(public_path('assets/front/invoices/' . $file_name));
                 }
@@ -69,12 +70,16 @@ class Controller extends BaseController
 
     public function makeInvoice($request, $key, $member, $password, $amount, $payment_method, $phone, $base_currency_symbol_position, $base_currency_symbol, $base_currency_text, $order_id, $package_title)
     {
+        $currentLangCode = app()->getLocale();
+        $currentLang = Language::where('code', $currentLangCode)->first();
+        $isRtl = $currentLang->rtl == 1 ? 'rtl' : 'ltr';
+
         $file_name = uniqid($key) . ".pdf";
         $pdf = PDF::setOptions([
             'isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true,
             'logOutputFile' => storage_path('logs/log.htm'),
             'tempDir' => storage_path('logs/')
-        ])->loadView('pdf.membership', compact('request', 'member', 'password', 'amount', 'payment_method', 'phone', 'base_currency_symbol_position', 'base_currency_symbol', 'base_currency_text', 'order_id', 'package_title'));
+        ])->loadView('pdf.membership', compact('request', 'member', 'password', 'amount', 'payment_method', 'phone', 'base_currency_symbol_position', 'base_currency_symbol', 'base_currency_text', 'order_id', 'package_title', 'isRtl'));
         $output = $pdf->output();
         @mkdir(public_path('assets/front/invoices/'), 0775, true);
         file_put_contents(public_path('assets/front/invoices/' . $file_name), $output);
@@ -103,6 +108,7 @@ class Controller extends BaseController
                 $mail->isHTML(true);
                 $mail->Subject = $subject;
                 $mail->Body = $body;
+                $mail->CharSet = "UTF-8";
                 $mail->send();
             } catch (Exception $e) {
                 session()->flash('error', $e->getMessage());
@@ -141,12 +147,25 @@ class Controller extends BaseController
     // tanent user invoice 
     public function userMakeInvoice($request, $member, $appointment, $category, $amount, $payment_method, $base_currency_symbol_position, $base_currency_symbol, $base_currency_text, $order_id)
     {
+        $user = getUser();
+        $tenantWebsiteLangCode = app()->getLocale();
+        $query = UserLanguage::where('user_id', $user->id);
+
+        if ($tenantWebsiteLangCode) {
+            $query->where('code', $tenantWebsiteLangCode);
+        } else {
+            $query->where('is_default', 1);
+        }
+
+        $currentLang = $query->select('rtl')->first();
+        $isRtl = $currentLang->rtl == 1 ? 'rtl' : 'ltr';
+
         $file_name = uniqid(8) . ".pdf";
         $pdf = PDF::setOptions([
             'isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true,
             'logOutputFile' => storage_path('logs/log.htm'),
             'tempDir' => storage_path('logs/')
-        ])->loadView('pdf.user_appointment', compact('request', 'member', 'appointment','category', 'amount', 'payment_method', 'base_currency_symbol_position', 'base_currency_symbol', 'base_currency_text', 'order_id'));
+        ])->loadView('pdf.user_appointment', compact('request', 'member', 'appointment','category', 'amount', 'payment_method', 'base_currency_symbol_position', 'base_currency_symbol', 'base_currency_text', 'order_id', 'isRtl'));
         $output = $pdf->output();
         @mkdir(public_path('assets/front/invoices/'), 0775, true);
         file_put_contents(public_path('assets/front/invoices/' . $file_name), $output);

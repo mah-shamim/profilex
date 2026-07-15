@@ -34,7 +34,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ __('Userful Links') }}</h4>
+        <h4 class="page-title">{{ __('Useful Links') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('admin.dashboard') . '?language=' . $default->code }}">

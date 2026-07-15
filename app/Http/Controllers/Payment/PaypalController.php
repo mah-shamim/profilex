@@ -155,7 +155,7 @@ class PaypalController extends Controller
                     'type' => 'registrationWithPremiumPackage'
                 ];
                 $mailer->mailFromAdmin($data);
-                session()->flash('success', __('successful_payment'));
+                session()->flash('success', __('successful payment'));
                 Session::forget('request');
                 Session::forget('paymentFor');
                 return redirect()->route('success.page');
@@ -184,7 +184,7 @@ class PaypalController extends Controller
                     'type' => 'membershipExtend'
                 ];
                 $mailer->mailFromAdmin($data);
-                session()->flash('success', __('successful_payment'));
+                session()->flash('success', __('successful payment'));
                 Session::forget('request');
                 Session::forget('paymentFor');
                 return redirect()->route('success.page');

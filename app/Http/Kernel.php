@@ -68,6 +68,10 @@ class Kernel extends HttpKernel
         'routeAccess' => \App\Http\Middleware\RouteAccess::class,
         'adminLang' => \App\Http\Middleware\AdminLocale::class,
         'activeCustomer' => \App\Http\Middleware\checkActiveCustomer::class,
+        'featureLimitsCheck' => \App\Http\Middleware\CheckPackageLimits::class,
+        'adminMenuCheck' => \App\Http\Middleware\MenuPermissionsCheck::class,
+        'userLang' => \App\Http\Middleware\UserLangLocale::class,
+        'userWebsiteLang' => \App\Http\Middleware\UserWebsiteLocale::class,
     ];
 
     /**

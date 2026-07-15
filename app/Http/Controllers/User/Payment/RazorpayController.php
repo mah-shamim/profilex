@@ -7,10 +7,12 @@ use Illuminate\Http\Request;
 use App\Models\User\UserPackage;
 use App\Models\User\BasicSetting;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Front\UsercheckoutController;
 use App\Models\User\UserPaymentGateway;
 use Illuminate\Support\Facades\Session;
 use App\Http\Helpers\UserPermissionHelper;
-use App\Http\Controllers\Front\UserCheckoutController;
+// use App\Http\Controllers\Front\UserCheckoutController;
+
 
 class RazorpayController extends Controller
 {

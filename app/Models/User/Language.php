@@ -16,8 +16,13 @@ class Language extends Model
         'code',
         'rtl',
         'user_id',
-        'keywords'
+        'keywords',
+        'type'
     ];
+    public function basic_setting()
+    {
+        return $this->hasOne('App\Models\BasicSetting');
+    }
 
     public function services()
     {
@@ -76,5 +81,4 @@ class Language extends Model
     {
         return $this->hasMany(FormInput::class, 'language_id')->where('user_id', Auth::id());
     }
- 
 }

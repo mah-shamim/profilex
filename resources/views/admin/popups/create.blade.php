@@ -76,7 +76,10 @@
                                                 class="img-thumbnail" width="170">
                                         </div>
                                         <input type="file" name="image" class="form-control image">
-                                        <p class="mb-0 text-warning">{{ __('Only png, jpg, jpeg image is allowed') }}</p>
+                                        <p class="mb-0 text-warning">
+                                            {{-- {{ __('Only png, jpg, jpeg image is allowed') }} --}}
+                                           {{ __('Only') . ' png, jpg, jpeg ' . __('images are allowed') }}
+                                        </p>
                                         <p id="errimage" class="mb-0 text-danger em"></p>
                                     </div>
                                 @endif

@@ -95,6 +95,24 @@ $(function ($) {
       $(".sidebar ul li.nav-item").addClass('d-block');
     }
   });
+  
+  // Capture Enter key and submit the form with language ID
+  $(".sidebar-search").on('keypress', function (e) {
+    if (e.which === 13) { // Check if Enter key is pressed
+      e.preventDefault(); // Prevent the default form submission
+
+      // Get the search term and language ID
+      const term = $(this).val();
+      const languageId = $('#languageId').val();
+
+      // Create a new form submission with the search term and language ID
+      const actionUrl = ''; // Set your form action URL here
+
+      // Redirect or submit the form with parameters
+      window.location.href = `${actionUrl}?term=${encodeURIComponent(term)}&language=${encodeURIComponent(languageId)}`;
+    }
+  });
+ 
 
 
 
@@ -183,6 +201,7 @@ $(function ($) {
             processData: false,
             success: function (data) {
               $summernote.summernote('insertImage', data);
+              console.log(data);
               $(".request-loader").removeClass('show');
             }
           });
@@ -191,8 +210,6 @@ $(function ($) {
       }
     });
   });
-
-
 
   $(document).on('click', ".note-video-btn", function () {
 
@@ -212,15 +229,12 @@ $(function ($) {
   ******************************************************/
 
 
-
-
   $('.icp-dd').iconpicker();
 
 
   /* ***************************************************
   ==========Summernote initialization end==========
   ******************************************************/
-
 
 
   /* ***************************************************
@@ -287,8 +301,8 @@ $(function ($) {
   $('.submitBtn').on('click', function (e) {
     let $theForm = $(e.target).data('form');
     $(e.target).attr('disabled', true);
-   $(".request-loader").addClass("show");
-   
+    $(".request-loader").addClass("show");
+
     let ajaxForm = document.getElementById($theForm);
     let fd = new FormData(ajaxForm);
     let url = $("#" + $theForm).attr('action');
@@ -318,13 +332,37 @@ $(function ($) {
         if (data == "success") {
           location.reload();
         }
+        if (data == "downgrade") {
+          $('.modal').modal('hide');
+
+          "use strict";
+          var content = {};
+
+          content.message = 'Your feature limit is over or down graded!';
+          content.title = "Warning";
+          content.icon = 'fa fa-bell';
+
+          $.notify(content, {
+            type: 'warning',
+            placement: {
+              from: 'top',
+              align: 'right'
+            },
+            showProgressbar: true,
+            time: 1000,
+            delay: 4000,
+          });
+          $("#allLimits").modal('show');
+        }
 
         // if error occurs
         else if (typeof data.error != 'undefined') {
+        
           for (let x in data) {
             if (x == 'error') {
               continue;
             }
+            console.log(document.getElementById('err' + x));
             document.getElementById('err' + x).innerHTML = data[x][0];
           }
         }
@@ -479,7 +517,16 @@ $(function ($) {
   ******************************************************/
   $('#basic-datatables').DataTable({
     responsive: true,
-    ordering: false
+    ordering: false,
+    language: {
+      search: search,
+      lengthMenu: lengthMenu,
+      info: info,
+      paginate: {
+        next: nextForDatatable,
+        previous: previousForDatatable,
+      },
+    }
   });
   /* ***************************************************
   ==========datatables end==========
@@ -490,7 +537,7 @@ $(function ($) {
   ==========Form Prepopulate After Clicking Edit Button Start==========
   ******************************************************/
   $(".editbtn").on('click', function () {
-
+ 
     let datas = $(this).data();
     delete datas['toggle'];
 
@@ -569,6 +616,29 @@ $(function ($) {
           location.reload();
         }
 
+        if (data == "downgrade") {
+          $('.modal').modal('hide');
+
+          "use strict";
+          var content = {};
+
+          content.message = 'Your feature limit is over or down graded!';
+          content.title = "Warning";
+          content.icon = 'fa fa-bell';
+
+          $.notify(content, {
+            type: 'warning',
+            placement: {
+              from: 'top',
+              align: 'right'
+            },
+            showProgressbar: true,
+            time: 1000,
+            delay: 4000,
+          });
+          $("#allLimits").modal('show');
+        }
+
         // if error occurs
         else if (typeof data.error != 'undefined') {
           for (let x in data) {
@@ -579,14 +649,14 @@ $(function ($) {
           }
         }
       },
-       error: function (error) {
+      error: function (error) {
 
         $(".em").each(function () {
           $(this).html('');
         })
         for (let x in error.responseJSON.errors) {
           document.getElementById('eerr' + x).innerHTML = error.responseJSON.errors[x][0];
-          
+
         }
         $(".request-loader").removeClass("show");
         $(e.target).attr('disabled', false);
@@ -867,19 +937,50 @@ $(function ($) {
 });
 
 
+// $(document).on('change', '.langBtn', function () {
+ 
+//   let $this = $(this);
+//   var $code = $(this).val();
+//   alert(curr_url);
+
+//   $.ajax({
+//     url: $("#setLocale").val(),
+//     method: 'get',
+//     data: {
+//       code: $code
+//     },
+//     success: function (data) {
+//       console.log(curr_url+$this.val())
+//       window.location = curr_url + $this.val();
+//     }
+//   });
+// })
+
 $(document).on('change', '.langBtn', function () {
   let $this = $(this);
   var $code = $(this).val();
 
+  // Get the current URL parameters
+  var urlParams = new URLSearchParams(window.location.search);
+  urlParams.set('language', $code); // Update the language parameter
+
+  // Construct the new URL with all parameters
+  var newUrl = curr_url + '?' + urlParams.toString();
+
+  // AJAX request to change the language
   $.ajax({
-    url: $("#setLocale").val(),
-    method: 'get',
+    url: $("#setLocale").val(), // Add your URL for the language change
+    method: 'GET',
     data: {
       code: $code
     },
     success: function (data) {
-      // console.log(curr_url+$this.val())
-      window.location = curr_url + $this.val();
+      // Redirect to the new URL after successful AJAX call
+      window.location = newUrl;
+    },
+    error: function (xhr, status, error) {
+      console.error("Error changing language:", error);
+      // Optionally handle the error
     }
   });
-})
+});

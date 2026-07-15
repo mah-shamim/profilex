@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Edit_Language'] ?? __('Edit Language') }}</h4>
+        <h4 class="page-title">{{  __('Edit Language') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -13,13 +13,13 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="{{ route('user.language.index') . '?language=' . request()->input('language') }}">{{ $keywords['Language_Management'] ?? __('Language Management') }}</a>
+                <a href="{{ route('user.language.index') . '?language=' . request()->input('language') }}">{{ __('Language Management') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Edit_Language'] ?? __('Edit Language') }}</a>
+                <a href="#">{{  __('Edit Language') }}</a>
             </li>
         </ul>
     </div>
@@ -27,13 +27,13 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title d-inline-block">{{ $keywords['Edit_Language'] ?? __('Edit Language') }}</div>
+                    <div class="card-title d-inline-block">{{ __('Edit Language') }}</div>
                     <a class="btn btn-info btn-sm float-right d-inline-block"
                         href="{{ route('user.language.index') . '?language=' . request()->input('language') }}">
                         <span class="btn-label">
                             <i class="fas fa-backward"></i>
                         </span>
-                        {{ $keywords['Back'] ?? __('Back') }}
+                        {{__('Back') }}
                     </a>
                 </div>
                 <div class="card-body pt-5 pb-5">
@@ -44,30 +44,30 @@
                                 @csrf
                                 <input type="hidden" name="language_id" value="{{ $language->id }}">
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Name'] ?? __('Name') }} **</label>
+                                    <label for="">{{ __('Name') }} **</label>
                                     <input type="text" class="form-control" name="name"
-                                        placeholder="{{ $keywords['Enter_Name'] ?? __('Enter name') }}"
+                                        placeholder="{{ __('Enter name') }}"
                                         value="{{ $language->name }}">
                                     <p id="errname" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Code'] ?? __('Code') }} **</label>
+                                    <label for="">{{ __('Code') }} **</label>
                                     <input readonly type="text" class="form-control" name="code"
-                                        placeholder="{{ $keywords['Enter_code'] ?? __('Enter code') }}"
+                                        placeholder="{{ __('Enter code') }}"
                                         value="{{ $language->code }}">
                                     <p id="errcode" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Direction'] ?? __('Direction') }} **</label>
+                                    <label for="">{{ __('Direction') }} **</label>
                                     <select name="direction" class="form-control">
                                         <option value="" selected disabled>
-                                            {{ $keywords['Select_a_Direction'] ?? __('Select a Direction') }}</option>
+                                            {{ __('Select a Direction') }}</option>
                                         <option value="0" {{ $language->rtl == 0 ? 'selected' : '' }}>
-                                            {{ $keywords['LTR'] ?? __('LTR') }}
-                                            ({{ $keywords['Left_to_Right'] ?? __('Left to Right') }})</option>
+                                            {{ __('LTR') }}
+                                            ({{ __('Left to Right') }})</option>
                                         <option value="1" {{ $language->rtl == 1 ? 'selected' : '' }}>
-                                            {{ $keywords['RTL'] ?? __('RTL') }}
-                                            ({{ $keywords['Right_to_Left'] ?? __('Right to Left') }})</option>
+                                            {{ __('RTL') }}
+                                            ({{ __('Right to Left') }})</option>
                                     </select>
                                     <p id="errdirection" class="mb-0 text-danger em"></p>
                                 </div>
@@ -80,7 +80,7 @@
                         <div class="form-group from-show-notify row">
                             <div class="col-12 text-center">
                                 <button type="submit" data-form="ajaxForm" id=""
-                                    class="submitBtn btn btn-success">{{ $keywords['Update'] ?? __('Update') }}</button>
+                                    class="submitBtn btn btn-success">{{ __('Update') }}</button>
                             </div>
                         </div>
                     </div>

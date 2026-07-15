@@ -102,7 +102,7 @@
                                                         {{ $created->subDays($diff)->diffForHumans() }}
                                                     </td>
                                                     <td>
-                                                        <a href="{{ route('admin.coupon.edit', $coupon->id) }}"
+                                                        <a href="{{ route('admin.coupon.edit', $coupon->id) . '?language=' . $default->code }}"
                                                             class="btn btn-warning btn-sm">{{ __('Edit') }}</a>
                                                         <form class="d-inline-block deleteform"
                                                             action="{{ route('admin.coupon.delete') }}" method="POST">
@@ -125,7 +125,7 @@
                 <div class="card-footer">
                     <div class="row">
                         <div class="d-inline-block mx-auto">
-                            {{ $coupons->links() }}
+                            {{ $coupons->appends(['language' => $default->code])->links() }}
                         </div>
                     </div>
                 </div>

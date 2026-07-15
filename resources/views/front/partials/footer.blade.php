@@ -15,7 +15,7 @@
                         <h4 class="widget-title">{{$bs->useful_links_title}}</h4>
 
                         @php
-                            $ulinks = App\Models\Ulink::where('language_id',$currentLang->id??1)->orderby('id','desc')->get();
+                            $ulinks = App\Models\Ulink::where('language_id',$currentLang->id)->orderby('id','desc')->get();
                         @endphp
                         <ul class="widget-link">
                             @foreach ($ulinks as $ulink)
@@ -37,7 +37,7 @@
                             <p id="erremail" class="text-danger mb-0 err-email"></p>
                         </form>
                         <ul class="social-link">
-                            @foreach ($socials??[] as $social)
+                            @foreach ($socials as $social)
                             <li><a href="{{$social->url}}" class="facebook"><i class="{{$social->icon}}"></i></a></li>
                             @endforeach
                         </ul>
@@ -48,7 +48,7 @@
     </div>
     @endif
 
-    @if ($bs->copyright_section == 1)
+    @if ($bs->copyright_section == 1)   
     <div class="copyright-area">
         <div class="container">
             <div class="col-lg-12">

@@ -72,6 +72,7 @@
                                     <li><a href="mailto:{{$vcard->email}}"><i class="fas fa-envelope"></i></a></li>
                                     @endif
                                 </ul>
+
                                 @if (is_array($prefs) && in_array('Share vCard', $prefs))
                                     <a href="#" data-toggle="modal" data-target="#socialMediaModal" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                 @endif

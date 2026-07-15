@@ -18,7 +18,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Edit_Skill'] ?? __('Edit Skill') }}</h4>
+        <h4 class="page-title">{{  __('Edit Skill') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -29,13 +29,13 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Skill_Page'] ?? __('Skill Page') }}</a>
+                <a href="#">{{ __('Skill Page') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Edit_Skill'] ?? __('Edit Skill') }}</a>
+                <a href="#">{{ __('Edit Skill') }}</a>
             </li>
         </ul>
     </div>
@@ -43,13 +43,13 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title d-inline-block">{{ $keywords['Edit_Skill'] ?? __('Edit Skill') }}</div>
+                    <div class="card-title d-inline-block">{{ __('Edit Skill') }}</div>
                     <a class="btn btn-info btn-sm float-right d-inline-block"
                         href="{{ route('user.skill.index') . '?language=' . $skill->language->code }}">
                         <span class="btn-label">
                             <i class="fas fa-backward"></i>
                         </span>
-                        {{ $keywords['Back'] ?? __('Back') }}
+                        {{ __('Back') }}
                     </a>
                 </div>
                 <div class="card-body pt-5 pb-5">
@@ -61,39 +61,39 @@
                                 <input type="hidden" name="skill_id" value="{{ $skill->id }}">
 
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Title'] ?? __('Title') }} **</label>
+                                    <label for="">{{ __('Title') }} **</label>
                                     <input type="text" class="form-control" name="title" value="{{ $skill->title }}"
-                                        placeholder="{{ $keywords['Enter_title'] ?? __('Enter title') }}">
+                                        placeholder="{{  __('Enter title') }}">
                                     <p id="errtitle" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
-                                    <label for="percentage">{{ $keywords['Percentage'] ?? __('Percentage') }}**</label>
+                                    <label for="percentage">{{ __('Percentage') }}**</label>
                                     <input id="percentage" type="number" class="form-control ltr" name="percentage"
                                         value="{{ $skill->percentage }}"
-                                        placeholder="{{ $keywords['Enter_skill_percentage'] ?? __('Enter skill percentage') }}"
+                                        placeholder="{{ __('Enter skill percentage') }}"
                                         min="1" max="100"
                                         onkeyup="if(parseInt(this.value)>100 || parseInt(this.value)<=0 ){this.value =100; return false;}">
                                     <p id="errpercentage" class="mb-0 text-danger em"></p>
                                     <p class="text-warning mb-0">
-                                        <small>{{ $keywords['skills_percentage_msg'] ?? __('The percentage should between 1 to 100') }}.</small>
+                                        <small>{{ __('The percentage should between 1 to 100') }}.</small>
                                     </p>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Color'] ?? __('Color') }} **</label>
+                                    <label for="">{{  __('Color') }} **</label>
                                     <input type="text" class="form-control ltr jscolor" name="color"
                                         value="#{{ $skill->color }}"
-                                        placeholder="{{ $keywords['Enter_Color'] ?? __('Enter Color') }}">
+                                        placeholder="{{ __('Enter Color') }}">
                                     <p id="errcolor" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Serial_Number'] ?? __('Serial Number') }}
+                                    <label for="">{{ __('Serial Number') }}
                                         **</label>
                                     <input type="number" class="form-control ltr" name="serial_number"
                                         value="{{ $skill->serial_number }}"
-                                        placeholder="{{ $keywords['Enter_Serial_Number'] ?? __('Enter Serial Number') }}">
+                                        placeholder="{{ __('Enter Serial Number') }}">
                                     <p id="errserial_number" class="mb-0 text-danger em"></p>
                                     <p class="text-warning">
-                                        <small>{{ $keywords['skill_serial_number_msg'] ?? __('The higher the serial number is, the later the Skill will be shown') }}.</small>
+                                        <small>{{ __('The higher the serial number is, the later the Skill will be shown') }}.</small>
                                     </p>
                                 </div>
                             </form>
@@ -105,7 +105,7 @@
                         <div class="form-group from-show-notify row">
                             <div class="col-12 text-center">
                                 <button type="submit" data-form="ajaxForm" id=""
-                                    class="submitBtn btn btn-success">{{ $keywords['Update'] ?? __('Update') }}</button>
+                                    class="submitBtn btn btn-success">{{ __('Update') }}</button>
                             </div>
                         </div>
                     </div>

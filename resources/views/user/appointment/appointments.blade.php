@@ -3,6 +3,7 @@
     $selLang = \App\Models\User\Language::where([['code', request()->input('language')], ['user_id', \Illuminate\Support\Facades\Auth::guard('web')->user()->id]])->first();
     $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Support\Facades\Auth::guard('web')->user()->id], ['is_default', 1]])->first();
     $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support\Facades\Auth::guard('web')->user()->id)->get();
+    // dd($selLang);
 @endphp
 @if (!empty($selLang) && $selLang->rtl == 1)
     @section('styles')
@@ -23,7 +24,7 @@
 @endif
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['All_Appointments'] ?? __('All Appointments') }}</h4>
+        <h4 class="page-title">{{ __('All Appointments') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -34,7 +35,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['All_Appointments'] ?? __('All Appointments') }}</a>
+                <a href="#">{{ __('All Appointments') }}</a>
             </li>
         </ul>
     </div>
@@ -45,27 +46,27 @@
                     <div class="row">
                         <div class="col-lg-2">
                             <div class="card-title d-inline-block">
-                                {{ $keywords['All_Appointments'] ?? __('All Appointments') }}</div>
+                                {{ __('All Appointments') }}</div>
                         </div>
                         <div class="col-lg-2">
                             <input type="text" id="_slno" class="form-control"
                                 value="{{ !empty(request()->input('sl_no')) ? request()->input('sl_no') : '' }}"
-                                placeholder="{{ $keywords['search_sl_no'] ?? 'Search SL.No.' }}">
+                                placeholder="{{  __('Search SL.No.') }}">
                         </div>
                         <div class="col-lg-2">
                             <input type="text" id="_date" class="form-control datepicker"
                                 value="{{ !empty(request()->input('date')) ? request()->input('date') : '' }}"
-                                placeholder="{{ $keywords['Search_Date'] ?? 'Search Date' }}">
+                                placeholder="{{   __('Search Date') }}">
                         </div>
                         <div class="col-lg-2">
                             <input type="text" id="_tID" class="form-control"
                                 value="{{ !empty(request()->input('t_id')) ? request()->input('t_id') : '' }}"
-                                placeholder="{{ $keywords['Search_transaction_id'] ?? 'Search Transaction ID' }}">
+                                placeholder="{{  __('Search Transaction ID') }}">
                         </div>
                         <div class="col-lg-2">
                             <input type="text" id="_name" class="form-control"
                                 value="{{ !empty(request()->input('name')) ? request()->input('name') : '' }}"
-                                placeholder="{{ $keywords['Search_Name'] ?? 'Search Name' }}">
+                                placeholder="{{   __('Search Name') }}">
                         </div>
                         <div class="col-lg-2 text-right">
                             <button id="resetBtn"
@@ -73,15 +74,15 @@
                                 class="btn btn-info btn-sm float-right">
                                 <i class="fas fa-retweet"></i>
                                 <span id="resetBtnTxt">
-                                    {{ $keywords['reset'] ?? __('Reset') }}
+                                    {{ __('Reset') }}
                                 </span>
-                                {{ $keywords['serial'] ?? __('Serial') }}
+                                {{ __('Serial') }}
                                 <form method="get" id="resetSerialForm" action="{{ route('user.reset-serial-number') }}">
                                 </form>
                             </button>
                             <button class="btn btn-danger float-right btn-sm mr-2 d-none bulk-delete"
                                 data-href="{{ route('user.bulk-delete-appointment') }}">
-                                <i class="flaticon-interface-5"></i> {{ $keywords['Delete'] ?? __('Delete') }}
+                                <i class="flaticon-interface-5"></i> {{  __('Delete') }}
                             </button>
                         </div>
                     </div>
@@ -100,7 +101,7 @@
                             @endif
                             @if (count($appointments) == 0)
                                 <h3 class="text-center">
-                                    {{ $keywords['No_Appointment_Found'] ?? __('No Appointment Found') }} !</h3>
+                                    {{  __('No Appointment Found') }} !</h3>
                             @else
                                 <div class="table-responsive">
                                     <table class="table table-striped mt-3">
@@ -109,20 +110,19 @@
                                                 <th scope="col">
                                                     <input type="checkbox" class="bulk-check" data-val="all">
                                                 </th>
-                                                <th scope="col">{{ $keywords['SL_No'] ?? __('SL. No') }} </th>
-                                                <th scope="col">
-                                                    {{ $keywords['Transaction_Id'] ?? __('Transaction ID') }} </th>
-                                                <th scope="col">{{ $keywords['Booking_Date'] ?? __('Booking date') }}
+                                                <th scope="col">{{ __('SL. No') }} </th>
+                                                <th scope="col">  {{ __('Transaction ID') }} </th>
+                                                <th scope="col">{{ __('Booking date') }}
                                                 </th>
-                                                <th scope="col">{{ $keywords['Time_Slots'] ?? __('Time slots') }} </th>
-                                                <th scope="col">{{ $keywords['Category'] ?? __('Category') }} </th>
+                                                <th scope="col">{{ __('Time slots') }} </th>
+                                                <th scope="col">{{ __('Category') }} </th>
                                                 <th scope="col">
-                                                    {{ $keywords['Name'] ?? __('Name') }} </th>
+                                                    {{  __('Name') }} </th>
                                                 <th scope="col">
-                                                    {{ $keywords['Status'] ?? __('Status') }} </th>
+                                                    {{ __('Status') }} </th>
                                                 <th scope="col">
-                                                    {{ $keywords['Payment_status'] ?? __('Payment status') }} </th>
-                                                <th scope="col">{{ $keywords['Actions'] ?? __('Actions') }}</th>
+                                                    {{ __('Payment Status') }} </th>
+                                                <th scope="col">{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -150,18 +150,18 @@
                                                                 onchange="document.getElementById('appointmentStatus{{ $appointment->id }}').submit();">
                                                                 <option value="1"
                                                                     {{ $appointment->status == 1 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Pending'] ?? __('Pending') }}</option>
+                                                                    {{  __('Pending') }}</option>
                                                                 <option value="2"
                                                                     {{ $appointment->status == 2 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Approved'] ?? __('Approved') }}
+                                                                    {{ __('Approved') }}
                                                                 </option>
                                                                 <option value="3"
                                                                     {{ $appointment->status == 3 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Completed'] ?? __('Completed') }}
+                                                                    {{  __('Completed') }}
                                                                 </option>
                                                                 <option value="4"
                                                                     {{ $appointment->status == 4 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Rejected'] ?? __('Rejected') }}
+                                                                    {{  __('Rejected') }}
                                                                 </option>
                                                             </select>
                                                             <input type="hidden" name="appointment_id"
@@ -180,20 +180,20 @@
                                                                 onchange="document.getElementById('appointmentPaymentStatus{{ $appointment->id }}').submit();">
                                                                 <option value="1"
                                                                     {{ $appointment->payment_status == 1 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Pending'] ?? __('Pending') }}
+                                                                    {{ __('Pending') }}
                                                                 </option>
                                                                 <option value="2"
                                                                     {{ $appointment->payment_status == 2 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Paid'] ?? __('Paid') }}
+                                                                    {{ __('Paid') }}
                                                                 </option>
                                                                 <option value="3"
                                                                     {{ $appointment->payment_status == 3 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Advanced'] ?? __('Advanced') }}
+                                                                    {{  __('Advanced') }}
                                                                 </option>
                                                                 @if ($appointment->transaction_details == 'offline')
                                                                     <option value="4"
                                                                         {{ $appointment->payment_status == 4 ? 'selected' : '' }}>
-                                                                        {{ $keywords['Rejected'] ?? __('Rejected') }}
+                                                                        {{ __('Rejected') }}
                                                                     </option>
                                                                 @endif
                                                             </select>
@@ -207,14 +207,14 @@
                                                             <span class="btn-label">
                                                                 <i class="fas fa-eye"></i>
                                                             </span>
-                                                            {{ $keywords['Details'] ?? __('Details') }}
+                                                            {{ __('Details') }}
                                                         </a>
                                                         <a href="{{ route('user.appointment.edit', ['appointment' => $appointment->id]) . '?language=' . request('language') }}"
                                                             type="submit" class="btn btn-primary btn-sm ">
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>
-                                                            {{ $keywords['Edit'] ?? __('Edit') }}
+                                                            {{ __('Edit') }}
                                                         </a>
                                                         <form class="deleteform d-inline-block"
                                                             action="{{ route('user.appointment.delete', ['appointment' => $appointment->id]) }}"
@@ -225,7 +225,7 @@
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-trash"></i>
                                                                 </span>
-                                                                {{ $keywords['Delete'] ?? __('Delete') }}
+                                                                {{ __('Delete') }}
                                                             </button>
                                                         </form>
                                                     </td>

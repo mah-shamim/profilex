@@ -30,10 +30,8 @@ class LanguageController extends Controller
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
         }
-        //    for  user {languages} file 
-        // $languages = Language::orderBy('id', 'asc')->limit(1)->get();
+
         $languages = Language::all();
-        // dd($request->all());
         foreach ($languages as $langkey => $language) {
             $jsonData = $language->keywords;
             $keywords = json_decode($jsonData, true);
@@ -47,7 +45,7 @@ class LanguageController extends Controller
             $language->keywords  =  $jsonData;
             $language->save();
         }
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
     public function store(Request $request)
@@ -81,6 +79,7 @@ class LanguageController extends Controller
         $in['code'] = $request->code;
         $in['rtl'] = $request->direction;
         $in['keywords'] = $deLang->keywords;
+        $in['type'] = 'user';
         $in['user_id'] = Auth::guard('web')->user()->id;
 
 
@@ -98,14 +97,14 @@ class LanguageController extends Controller
             'language_id' => $language->id
         ]);
 
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
 
     public function edit(Language $language)
     {
         if ($language->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', 'Authorization Failed');
+            Session::flash('warning',  __('Authorization Failed'));
             return back();
         }
         $data['language'] = $language;
@@ -116,7 +115,7 @@ class LanguageController extends Controller
 
     public function update(Request $request)
     {
-        
+
         $language = Language::findOrFail($request->language_id);
 
         if ($language->user_id != Auth::guard('web')->user()->id) {
@@ -132,7 +131,7 @@ class LanguageController extends Controller
                     $langs = Language::where('user_id', Auth::guard('web')->user()->id)->where('id', '<>', $language->id)->get();
                     foreach ($langs as $key => $lang) {
                         if ($lang->code == $request->code) {
-                            return $fail("Language code have to be unique.");
+                            return $fail(__('Language code have to be unique') . ".");
                         }
                     }
                 }
@@ -152,14 +151,14 @@ class LanguageController extends Controller
         $language->user_id = Auth::guard('web')->user()->id;
         $language->save();
 
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
     public function editKeyword(Language $language)
     {
         if ($language->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', toastrMsg('Authorization_Failed'));
+            Session::flash('warning', __('Authorization Failed'));
             return back();
         }
         $data['la'] = $language;
@@ -176,7 +175,7 @@ class LanguageController extends Controller
         $keywords = $request->except('_token');
         $lang->keywords = json_encode($keywords);
         $lang->save();
-         Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return 'success';
     }
 
@@ -184,7 +183,7 @@ class LanguageController extends Controller
     {
         $la = Language::where('user_id', Auth::user()->id)->where('id', $id)->firstOrFail();
         if ($la->is_default == 1) {
-            return back()->with('warning', toastrMsg('Default_language_cannot_be_deleted!'));
+            return back()->with('warning', __('Default language cannot be deleted') . '!');
         }
         if (session()->get('lang') == $la->code) {
             session()->forget('lang');
@@ -338,9 +337,14 @@ class LanguageController extends Controller
 
 
         // if the the deletable language is the currently selected language in frontend then forget the selected language from session
+
         session()->forget('lang');
+        session()->forget('admin_lang');
+        session()->forget('currentLangCode');
+        session()->forget('userDashboardLang');
+        session()->forget('user_lang');
         $la->delete();
-        return back()->with('success', toastrMsg('Deleted_Successfully!'));
+        return back()->with('success', __('Deleted Successfully') . '!');
     }
 
 
@@ -350,7 +354,7 @@ class LanguageController extends Controller
         $lang = Language::find($id);
         $lang->is_default = 1;
         $lang->save();
-        return back()->with('success', $lang->name . ' language is set as default.');
+        return back()->with('success', $lang->name . ' ' .__('language is set as default') . '.');
     }
 
     public function rtlcheck($langid)

@@ -7,7 +7,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Testimonial'] ?? __('Testimonials') }}</h4>
+        <h4 class="page-title">{{ __('Testimonials') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user.testimonials.index') }}">
@@ -18,13 +18,13 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Testimonial_Page'] ?? __('Testimonial Page') }}</a>
+                <a href="#">{{ __('Testimonial Page') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Testimonial'] ?? __('Testimonials') }}</a>
+                <a href="#">{{ __('Testimonials') }}</a>
             </li>
         </ul>
     </div>
@@ -34,19 +34,19 @@
                 <div class="card-header">
                     <div class="row">
                         <div class="col-lg-4">
-                            <div class="card-title d-inline-block">{{ $keywords['Testimonial'] ?? __('Testimonials') }}
+                            <div class="card-title d-inline-block">{{ __('Testimonials') }}
                             </div>
                         </div>
                         <div class="col-lg-3">
-
+                            @includeif('user.partials.language')
                         </div>
                         <div class="col-lg-4 offset-lg-1 mt-2 mt-lg-0">
                             <a href="#" class="btn btn-primary float-right btn-sm" data-toggle="modal"
                                 data-target="#createModal"><i class="fas fa-plus"></i>
-                                {{ $keywords['Add_Testimonial'] ?? __('Add Testimonial') }}</a>
+                                {{ __('Add Testimonial') }}</a>
                             <button class="btn btn-danger float-right btn-sm mr-2 d-none bulk-delete"
                                 data-href="{{ route('user.testimonial.bulk.delete') }}"><i class="flaticon-interface-5"></i>
-                                {{ $keywords['Delete'] ?? __('Delete') }}</button>
+                                {{ __('Delete') }}</button>
                         </div>
                     </div>
                 </div>
@@ -54,12 +54,12 @@
                     <div class="row">
                         <div class="col-lg-12">
                             @if (is_null($userDefaultLang))
-                                <h3 class="text-center">{{ $keywords['NO_LANGUAGE_FOUND'] ?? __('NO LANGUAGE FOUND') }}
+                                <h3 class="text-center">{{ __('NO LANGUAGE FOUND') }}
                                 </h3>
                             @else
                                 @if (count($testimonials) == 0)
                                     <h3 class="text-center">
-                                        {{ $keywords['NO_TESTIMONIAL_FOUND'] ?? __('NO TESTIMONIAL FOUND') }}</h3>
+                                        {{  __('NO TESTIMONIAL FOUND') }}</h3>
                                 @else
                                     <div class="table-responsive">
                                         <table class="table table-striped mt-3" id="basic-datatables">
@@ -68,21 +68,20 @@
                                                     <th scope="col">
                                                         <input type="checkbox" class="bulk-check" data-val="all">
                                                     </th>
-                                                    <th scope="col">{{ $keywords['Image'] ?? __('Image') }}</th>
-                                                    <th scope="col">{{ $keywords['Name'] ?? __('Name') }}</th>
+                                                    <th scope="col">{{__('Image') }}</th>
+                                                    <th scope="col">{{ __('Name') }}</th>
                                                     <th scope="col">
-                                                        {{ $keywords['Publish_Date'] ?? __('Publish Date') }} </th>
+                                                        {{ __('Publish Date') }} </th>
                                                     <th scope="col">
-                                                        {{ $keywords['Serial_Number'] ?? __('Serial Number') }} </th>
-                                                    <th scope="col">{{ $keywords['Actions'] ?? __('Actions') }}</th>
+                                                        {{ __('Serial Number') }} </th>
+                                                    <th scope="col">{{ __('Actions') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 @foreach ($testimonials as $key => $testimonial)
                                                     <tr>
                                                         <td>
-                                                            <input type="checkbox" class="bulk-check"
-                                                                data-val="{{ $testimonial->id }}">
+                                                            <input type="checkbox" class="bulk-check" data-val="{{ $testimonial->id }}">
                                                         </td>
                                                         <td><img src="{{ asset('assets/front/img/user/testimonials/' . $testimonial->image) }}"
                                                                 alt="" width="80"></td>
@@ -101,7 +100,7 @@
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-edit"></i>
                                                                 </span>
-                                                                {{ $keywords['Edit'] ?? __('Edit') }}
+                                                                {{ __('Edit') }}
                                                             </a>
                                                             <form class="deleteform d-inline-block"
                                                                 action="{{ route('user.testimonial.delete') }}"
@@ -114,7 +113,7 @@
                                                                     <span class="btn-label">
                                                                         <i class="fas fa-trash"></i>
                                                                     </span>
-                                                                    {{ $keywords['Delete'] ?? __('Delete') }}
+                                                                    {{ __('Delete') }}
                                                                 </button>
                                                             </form>
                                                         </td>
@@ -128,7 +127,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
@@ -139,7 +137,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLongTitle">
-                        {{ $keywords['Add_Testimonial'] ?? __('Add Testimonial') }}</h5>
+                        {{ __('Add Testimonial') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -153,7 +151,7 @@
                                 <div class="form-group">
                                     <div class="col-12 mb-2">
                                         <label
-                                            for="image"><strong>{{ $keywords['Image'] ?? __('Image') }}*</strong></label>
+                                            for="image"><strong>{{ __('Image') }}*</strong></label>
                                     </div>
                                     <div class="col-md-12 showImage mb-3">
                                         <img src="{{ asset('assets/admin/img/noimage.jpg') }}" alt="..."
@@ -165,10 +163,10 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="">{{ $keywords['Language'] ?? __('Language') }} **</label>
+                            <label for="">{{ __('Language') }} **</label>
                             <select name="user_language_id" class="form-control">
                                 <option value="" selected disabled>
-                                    {{ $keywords['Select_a_language'] ?? __('Select a language') }}</option>
+                                    {{ __('Select a language') }}</option>
                                 @foreach ($userLanguages as $lang)
                                     <option value="{{ $lang->id }}">{{ $lang->name }}</option>
                                 @endforeach
@@ -176,43 +174,40 @@
                             <p id="erruser_language_id" class="mb-0 text-danger em"></p>
                         </div>
                         <div class="form-group">
-                            <label for="">{{ $keywords['Name'] ?? __('Name') }} **</label>
+                            <label for="">{{ __('Name') }} **</label>
                             <input type="text" class="form-control" name="name"
-                                placeholder="{{ $keywords['Enter_Name'] ?? __('Enter Name') }}" value="">
+                                placeholder="{{ __('Enter name') }}" value="">
                             <p id="errname" class="mb-0 text-danger em"></p>
                         </div>
                         <div class="form-group">
-                            <label for="">{{ $keywords['Occupation'] ?? __('Occupation') }}</label>
+                            <label for="">{{ __('Occupation') }}</label>
                             <input type="text" class="form-control" name="occupation"
-                                placeholder="{{ $keywords['Enter_Occupation'] ?? __('Enter Occupation') }}"
+                                placeholder="{{ __('Enter occupation') }}"
                                 value="">
                             <p id="erroccupation" class="mb-0 text-danger em"></p>
                         </div>
                         <div class="form-group">
-                            <label for="">{{ $keywords['Feedback'] ?? __('Feedback') }} **</label>
+                            <label for="">{{ __('Feedback') }} **</label>
                             <textarea class="form-control" name="content" rows="5"
-                                placeholder="{{ $keywords['Enter_Feedback'] ?? __('Enter Feedback') }}"></textarea>
+                                placeholder="{{ __('Enter Feedback') }}"></textarea>
                             <p id="errcontent" class="mb-0 text-danger em"></p>
                         </div>
-
                         <div class="form-group">
-                            <label for="">{{ $keywords['Serial_Number'] ?? __('Serial Number') }} **</label>
+                            <label for="">{{ __('Serial Number') }} **</label>
                             <input type="number" class="form-control ltr" name="serial_number" value=""
-                                placeholder="{{ $keywords['Enter_Serial_Number'] ?? __('Enter Serial Number') }}">
+                                placeholder="{{  __('Enter Serial Number') }}">
                             <p id="errserial_number" class="mb-0 text-danger em"></p>
                             <p class="text-warning mb-0">
-                                <small>{{ $keywords['Testimonial_Serial_Number_msg'] ??
-                                    __('The higher the serial number is, the later the testimonial will be
-                                                                                              shown') }}.</small>
+                                <small>{{ __('The higher the serial number is, the later the testimonial will be shown')  . '.'}}</small>
                             </p>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary"
-                        data-dismiss="modal">{{ $keywords['Close'] ?? __('Close') }}</button>
+                        data-dismiss="modal">{{ __('Close') }}</button>
                     <button id="" data-form="ajaxForm" type="button"
-                        class="submitBtn btn btn-primary">{{ $keywords['Submit'] ?? __('Submit') }}</button>
+                        class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
                 </div>
             </div>
         </div>

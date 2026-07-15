@@ -6,8 +6,21 @@
     var removeUrl = "";
     var rmvdbUrl = "";
     var audio = new Audio("{{ asset('assets/front/files/new-order-notification.mp3') }}");
-    var curr_url = "{{ url()->current() . '?language=' }}";
+    // var curr_url = "{{ url()->current() . '?language=' }}";
+     var curr_url = "{{ url()->current() }}"; // Current URL without query parameters
+
 </script>
+
+<script>
+    let search = "{{ __('Search:') }}";
+    let lengthMenu = "{{ __('Show') }} _MENU_ {{ __('Entries') }}";
+    let info = "{{ __('Showing') }} _START_ {{ __('to') }} _END_ {{ __('of') }} _TOTAL_ {{ __('Entries') }}";
+    let nextForDatatable = "{{ __('Next') }}";
+    let previousForDatatable = "{{ __('Previous') }}";
+    let warningMsg = "{{ __('Warning') }}";
+    let successMsg = "{{ __('Success') }}";
+</script>
+
 <!--   Core JS Files   -->
 <script src="{{ asset('assets/admin/js/core/jquery-3.4.1.min.js') }}"></script>
 <script src="{{ asset('assets/admin/js/plugin/vue/vue.js') }}"></script>
@@ -73,7 +86,7 @@
 @yield('vuescripts')
 <script>
     let $delete_title = "{{ __('Are you sure?') }}";
-    let $delete_subtitle = "{{ __('You won not be able to revert this!') }}";
+    let $delete_subtitle = "{{ __('You will not be able to revert this!') }}";
     let $delete_btntext = "{{ __('Yes delete it!') }}";
     let $cancel_btntext = "{{ __('Cancel') }}";
 </script>
@@ -84,8 +97,8 @@
         "use strict";
         var content = {};
 
-        content.message = '{{ session('success') }}';
-        content.title = '{{__('success')}}';
+        content.message = "{{ session('success') }}";
+        content.title = "{{__('success')}}";
         content.icon = 'fa fa-bell';
 
         $.notify(content, {
@@ -107,8 +120,8 @@
         "use strict";
         var content = {};
 
-        content.message = '{{ session('warning') }}';
-        content.title = 'Warning!';
+        content.message = "{{ session('warning') }}";
+        content.title = warningMsg;
         content.icon = 'fa fa-bell';
 
         $.notify(content, {

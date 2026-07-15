@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Sections'] ?? __('Sections') }}</h4>
+        <h4 class="page-title">{{  __('Sections') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -13,7 +13,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="{{ route('user.cv') }}">{{ $keywords['CV_Management'] ?? __('CVs Management') }}</a>
+                <a href="{{ route('user.cv') }}">{{ __('CVs Management') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
@@ -25,7 +25,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Sections'] ?? __('Sections') }}</a>
+                <a href="#">{{ __('Sections') }}</a>
             </li>
         </ul>
     </div>
@@ -35,13 +35,13 @@
                 <div class="card-header">
                     <div class="row">
                         <div class="col-lg-4">
-                            <div class="card-title d-inline-block">{{ $keywords['Sections'] ?? __('Sections') }}</div>
+                            <div class="card-title d-inline-block">{{ __('Sections') }}</div>
                         </div>
                         <div class="col-lg-4">
                         </div>
                         <div class="col-lg-4 mt-2 mt-lg-0">
                             <a class="btn btn-primary float-right text-white" data-toggle="modal"
-                                data-target="#createModal">{{ $keywords['Add_Section'] ?? __('Add Section') }}</a>
+                                data-target="#createModal">{{ __('Add Section') }}</a>
                         </div>
                     </div>
                 </div>
@@ -49,11 +49,11 @@
                     <div class="row">
                         <div class="col-lg-12">
                             @if (count($sections) == 0)
-                                <h3 class="text-center">{{ $keywords['NO_SECTION_FOUND'] ?? __('NO SECTION FOUND') }}</h3>
+                                <h3 class="text-center">{{ __('NO SECTION FOUND') }}</h3>
                             @else
                                 <div>
                                     <p class="text-warning mb-0">**
-                                        {{ $keywords['Drag_and_Drop_the_sections_to_change_the_order'] ?? __('Drag & Drop the sections to change the order') }}
+                                        {{ __('Drag & Drop the sections to change the order') }}
                                     </p>
                                     <table class="table table-striped mt-3">
                                         <thead>
@@ -61,14 +61,14 @@
                                                 <th scope="col">
                                                     #
                                                 </th>
-                                                <th scope="col">{{ $keywords['Icon'] ?? __('Icon') }}</th>
-                                                <th scope="col">{{ $keywords['Section_Name'] ?? __('Section Name') }}
+                                                <th scope="col">{{ __('Icon') }}</th>
+                                                <th scope="col">{{ __('Section Name') }}
                                                 </th>
                                                 @if ($cv->template == 1)
                                                     <th scope="col">
-                                                        {{ $keywords['Column_Side'] ?? __('Column Side') }}</th>
+                                                        {{ __('Column Side') }}</th>
                                                 @endif
-                                                <th scope="col">{{ $keywords['Actions'] ?? __('Actions') }}</th>
+                                                <th scope="col">{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody id="sortable">
@@ -91,14 +91,14 @@
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>
-                                                            {{ $keywords['Edit'] ?? __('Edit') }}
+                                                            {{ __('Edit') }}
                                                         </a>
                                                         <a class="btn btn-secondary btn-sm text-white"
                                                             href="{{ route('user.cv.section.content', $section->id) . '?language=' . request('language') }}">
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>
-                                                            {{ $keywords['Section_Content'] ?? __('Section Content') }}
+                                                            {{ __('Section Content') }}
                                                         </a>
                                                         <form class="deleteform d-inline-block"
                                                             action="{{ route('user.cv.section.delete') }}" method="post">
@@ -109,7 +109,7 @@
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-trash"></i>
                                                                 </span>
-                                                                {{ $keywords['Delete'] ?? __('Delete') }}
+                                                                {{ __('Delete') }}
                                                             </button>
                                                         </form>
                                                     </td>
@@ -133,7 +133,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLongTitle">
-                        {{ $keywords['Add_Section'] ?? __('Add Section') }}</h5>
+                        {{ __('Add Section') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -142,11 +142,10 @@
                     @if ($cv->direction == 2)
                         <div class="col-12">
                             <div class="alert alert-info text-dark">
-                                If you want to enter <strong>LTR word / text</strong> in <strong>Section Name</strong>
-                                field, then wrap that <strong>word / text</strong> with
+                                {{ __('If you want to enter') }} <strong>{{ __('LTR word / text') }}</strong> {{ __('in') }} <strong>{{ __('Section Name') }}</strong> {{ __('field, then wrap that') }}<strong>{{ __('word / text') }}</strong> {{ __('with') }}
                                 <strong><code>{{ '<span dir="ltr"></span>' }}</code></strong>
                                 <br>
-                                For example,
+                                {{ __('For example,') }}
                                 <div class="row">
                                     <div class="col-6">
                                         <ul class="pl-3">
@@ -175,7 +174,7 @@
                         <div class="row">
                             <div class="col-lg-6">
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Icon'] ?? __('Icon') }} **</label>
+                                    <label for="">{{ __('Icon') }} **</label>
                                     <div class="btn-group d-block">
                                         <button type="button" class="btn btn-primary iconpicker-component"><i
                                                 class="fas fa-heart"></i></button>
@@ -190,7 +189,7 @@
                             </div>
                             <div class="col-lg-6">
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Section_Name'] ?? __('Section Name') }}
+                                    <label for="">{{ __('Section Name') }}
                                         **</label>
                                     <input type="text" class="form-control {{ $cv->direction == 2 ? 'rtl' : '' }}"
                                         name="name" value="">
@@ -202,15 +201,15 @@
                             <div class="row">
                                 <div class="col-12">
                                     <div class="form-group">
-                                        <label for="">{{ $keywords['Which_Column'] ?? __('Which Column') }}
+                                        <label for="">{{ __('Which Column') }}
                                             **</label>
                                         <select name="column" id="" class="form-control">
                                             <option value="" selected disabled>
-                                                {{ $keywords['Select_a_Column'] ?? __('Select a Column') }}</option>
+                                                {{ __('Select a Column') }}</option>
                                             <option value="1">
-                                                {{ $keywords['Left_Column_in_CV'] ?? __('Left Column in CV') }}</option>
+                                                {{ __('Left Column in CV') }}</option>
                                             <option value="2">
-                                                {{ $keywords['Right_Column_in_CV'] ?? __('Right Column in CV') }}
+                                                {{ __('Right Column in CV') }}
                                             </option>
                                         </select>
                                         <p id="errcolumn" class="em text-danger mb-0"></p>
@@ -222,9 +221,9 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary"
-                        data-dismiss="modal">{{ $keywords['Close'] ?? __('Close') }}</button>
+                        data-dismiss="modal">{{ __('Close') }}</button>
                     <button id="" data-form="ajaxForm" type="button"
-                        class="submitBtn btn btn-primary">{{ $keywords['Submit'] ?? __('Submit') }}</button>
+                        class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
                 </div>
             </div>
         </div>

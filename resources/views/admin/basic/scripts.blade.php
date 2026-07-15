@@ -43,6 +43,46 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="card-title">
+                                    {{ __('Google Analytics') }}
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label>{{ __('Google Analytics Status') }}</label>
+                                    <div class="selectgroup w-100">
+                                        <label class="selectgroup-item">
+                                            <input type="radio" name="analytics_status" value="1"
+                                                class="selectgroup-input"
+                                                {{ $data->analytics_status == 1 ? 'checked' : '' }}>
+                                            <span class="selectgroup-button">{{ __('Active') }}</span>
+                                        </label>
+                                        <label class="selectgroup-item">
+                                            <input type="radio" name="analytics_status" value="0"
+                                                class="selectgroup-input"
+                                                {{ $data->analytics_status == 0 ? 'checked' : '' }}>
+                                            <span class="selectgroup-button">{{ __('Deactive') }}</span>
+                                        </label>
+                                    </div>
+                                    @if ($errors->has('analytics_status'))
+                                        <p class="mb-0 text-danger">{{ $errors->first('analytics_status') }}</p>
+                                    @endif
+                                </div>
+                                <div class="form-group">
+                                    <label>{{ __('Measurement ID') }}</label>
+                                    <input class="form-control" name="measurement_id" value="{{ $data->measurement_id }}">
+                                    @if ($errors->has('measurement_id'))
+                                        <p class="mb-0 text-danger">{{ $errors->first('measurement_id') }}</p>
+                                    @endif
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
                                     {{ __('Google Recaptcha') }}
                                 </div>
                             </div>
@@ -184,7 +224,7 @@
                             </div>
                             <div class="card-body">
                                 <div class="form-group">
-                                    <label>{{__('Status')}}</label>
+                                    <label>{{ __('Status') }}</label>
                                     <div class="selectgroup w-100">
                                         <label class="selectgroup-item">
                                             <input type="radio" name="is_whatsapp" value="1"

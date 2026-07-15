@@ -50,19 +50,20 @@ class SubscriberController extends Controller
         if ($be->is_smtp == 1) {
             try {
                 //Server settings
-                $mail->isSMTP();                                            // Send using SMTP
-                $mail->Host       = $be->smtp_host;                    // Set the SMTP server to send through
-                $mail->SMTPAuth   = true;                                   // Enable SMTP authentication
-                $mail->Username   = $be->smtp_username;                     // SMTP username
-                $mail->Password   = $be->smtp_password;                               // SMTP password
-                $mail->SMTPSecure = $be->encryption;         // Enable TLS encryption; `PHPMailer::ENCRYPTION_SMTPS` encouraged
-                $mail->Port       = $be->smtp_port;                                    // TCP port to connect to, use 465 for `PHPMailer::ENCRYPTION_SMTPS` above
+                $mail->isSMTP();                                            
+                $mail->Host       = $be->smtp_host;                  
+                $mail->SMTPAuth   = true;                                   
+                $mail->Username   = $be->smtp_username;                     
+                $mail->Password   = $be->smtp_password;                              
+                $mail->SMTPSecure = $be->encryption;         
+                $mail->Port       = $be->smtp_port;
+                $mail->CharSet = "UTF-8";                                   
 
                 //Recipients
                 $mail->setFrom($be->from_mail, $be->from_name);
 
                 foreach ($subscs as $key => $subsc) {
-                    $mail->addAddress($subsc->email);     // Add a recipient
+                    $mail->addAddress($subsc->email);  
                 }
             } catch (Exception $e) {
             }

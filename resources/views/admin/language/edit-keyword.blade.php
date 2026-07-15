@@ -59,7 +59,7 @@
             <div class="card">
                 <div class="card-header">
                     <div class="card-title d-inline-block">{{ __('Edit Language Keyword') }}</div>
-                    <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('admin.language.index') }}">
+                    <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('admin.language.index') . '?language=' . $default->code  }}">
                         <span class="btn-label">
                             <i class="fas fa-backward"></i>
                         </span>
@@ -134,9 +134,15 @@
                         @csrf
                         <div class="form-group">
                             <label for="">{{ __('Keyword') }}*</label>
-                            <input type="text" class="form-control" name="front_keyword"
-                                placeholder="{{ __('Enter Keyword') }}">
-                            <p id="errkeyword" class="mb-0 text-danger em"></p>
+                            @if ($isAdmin == 1)
+                                <input type="text" class="form-control" name="keyword"
+                                    placeholder="{{ __('Enter Keyword') }}" style="direction: {{ @$default->rtl == 0 ? 'ltr' : 'rtl' }};">
+                                <p id="errkeyword" class="mb-0 text-danger em"></p>
+                            @else
+                                <input type="text" class="form-control" name="front_keyword"
+                                    placeholder="{{ __('Enter Keyword') }}" style="direction: {{ @$default->rtl == 0 ? 'ltr' : 'rtl' }};">
+                                <p id="errfront_keyword" class="mb-0 text-danger em"></p>
+                            @endif
                         </div>
                     </form>
                 </div>

@@ -65,11 +65,12 @@
                             class="animate-float-bob-y lazy" alt="About Image">
                     </div>
                 </div>
+
                 <div class="col-lg-6 col-md-10">
                     <div class="about-content">
                         <div class="common-heading mb-30">
-                            <span class="tagline">{{ $home_text->about_title ?? 'My Resume' }}</span>
-                            <h2 class="title">{{ $home_text->about_subtitle ?? 'About Me' }}</h2>
+                            <span class="tagline">{{ $home_text->about_title ?? $keywords['My Resume'] }}</span>
+                            <h2 class="title">{{ $home_text->about_subtitle ?? $keywords['About Me'] }}</h2>
                         </div>
                         <p class="mb-30">{!! nl2br($home_text->about_content ?? '') !!}
                         </p>
@@ -132,8 +133,8 @@
         <section class="service-section section-gap bg-offwhite-color" id="service">
             <div class="container">
                 <div class="common-heading text-center mb-20">
-                    <span class="tagline">{{ $home_text->service_title ?? __('Services') }}</span>
-                    <h2 class="title">{{ $home_text->service_subtitle ?? __('What I Do ?') }}</h2>
+                    <span class="tagline">{{ $home_text->service_title ??  $keywords['Services'] }}</span>
+                    <h2 class="title">{{ $home_text->service_subtitle ?? $keywords['What I Do'] . '?' }}</h2>
                 </div>
 
                 <div class="row service-boxes justify-content-center">
@@ -168,6 +169,7 @@
     @endif
 
     @if (is_array($userPermissions) && in_array('Experience', $userPermissions))
+   
         <!--====== Experience Section Start ======-->
         <section class="experience-section section-gap" id="experience">
             <div class="container">
@@ -175,7 +177,7 @@
                     <div class="col-lg-6 col-md-9">
                         <div class="common-heading text-center mb-50">
                             <span class="tagline">{{ $home_text->experience_title ?? __('Experience') }}</span>
-                            <h2 class="title">{{ $home_text->experience_subtitle ?? __('Experience') }}</h2>
+                            <h2 class="title">{{ $home_text->experience_subtitle ?? $keywords['Experience']}}</h2>
                         </div>
                     </div>
                 </div>
@@ -187,7 +189,7 @@
                                     <span><img class="lazy"
                                             data-src="{{ asset('assets/front/img/profile1/education.png') }}"
                                             alt=""></span>
-                                    {{ $keywords['Education'] ?? 'Education' }}
+                                    {{ $keywords['Education'] ?? __('Education') }}
                                 </h4>
                                 <div class="experience-list">
                                     @foreach ($educations as $education)
@@ -272,13 +274,12 @@
         <section class="portfolio-section section-gap" id="portfolio">
             <div class="container">
                 <div class="common-heading text-center mb-50">
-                    <span class="tagline">{{ $home_text->portfolio_title ?? __('Portfolios') }}</span>
-                    <h2 class="title">{{ $home_text->portfolio_subtitle ?? __('Portfolios') }}</h2>
+                    <span class="tagline">{{ $home_text->portfolio_title ?? $keywords['Portfolios'] }}</span>
+                    <h2 class="title">{{ $home_text->portfolio_subtitle ?? $keywords['Portfolios'] }}</h2>
                 </div>
-
                 <div class="portfolio-filter-wrap mb-20">
                     <ul class="portfolio-filter">
-                        <li><a href="#" data-filter="*" class="filter-active">All</a></li>
+                        <li><a href="#" data-filter="*" class="filter-active">{{ $keywords['All'] }}</a></li>
                         @foreach ($portfolio_categories as $portfolio_category)
                             <li><a href="#"
                                     data-filter=".cat-{{ $portfolio_category->id }}">{{ $portfolio_category->name }}</a>
@@ -317,8 +318,8 @@
         <section class="testimonial-section section-gap bg-offwhite-color">
             <div class="container">
                 <div class="common-heading text-center mb-50">
-                    <span class="tagline">{{ $home_text->testimonial_title ?? __('Testimonials') }}</span>
-                    <h2 class="title">{{ $home_text->testimonial_subtitle ?? __('Testimonials') }}</h2>
+                    <span class="tagline">{{ $home_text->testimonial_title ?? $keywords['Testimonials'] }}</span>
+                    <h2 class="title">{{ $home_text->testimonial_subtitle ?? $keywords['Testimonials'] }}</h2>
                 </div>
 
                 <div class="row testimonial-slider">
@@ -358,8 +359,8 @@
         <section class="latest-blog-section section-gap-top" id="blog">
             <div class="container">
                 <div class="common-heading mb-20">
-                    <span class="tagline">{{ $home_text->blog_title ?? __('Blogs') }}</span>
-                    <h2 class="title">{{ $home_text->blog_subtitle ?? 'Blogs' }}</h2>
+                    <span class="tagline">{{ $home_text->blog_title ?? $keywords['Blogs']  }}</span>
+                    <h2 class="title">{{ $home_text->blog_subtitle ?? $keywords['Blogs'] }}</h2>
                 </div>
 
                 <div class="row justify-content-center">
@@ -398,8 +399,8 @@
         <section class="contact-section section-gap" id="contact">
             <div class="container">
                 <div class="common-heading mb-50">
-                    <span class="tagline">{{ $home_text->contact_title ?? __('Get in touch') }}</span>
-                    <h2 class="title">{{ $home_text->contact_subtitle ?? __('Get in touch') }}</h2>
+                    <span class="tagline">{{ $home_text->contact_title ?? $keywords['Get in touch'] }}</span>
+                    <h2 class="title">{{ $home_text->contact_subtitle ?? $keywords['Get in touch'] }}</h2>
                 </div>
 
                 <div class="contact-form-one">

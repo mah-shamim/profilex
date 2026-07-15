@@ -1,7 +1,7 @@
 @extends('user.layout')
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['vCards_Management'] ?? __('vCards Management') }}</h4>
+        <h4 class="page-title">{{  __('vCards Management') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('admin.dashboard') }}">
@@ -12,13 +12,13 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['vCards_Management'] ?? __('vCards Management') }}</a>
+                <a href="#">{{  __('vCards Management') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['vCards'] ?? __('vCards') }}</a>
+                <a href="#">{{ __('vCards') }}</a>
             </li>
         </ul>
     </div>
@@ -33,27 +33,19 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title d-inline-block">{{ $keywords['vCards'] ?? __('vCards') }}</div>
+                    <div class="card-title d-inline-block">{{ __('vCards') }}</div>
                     <button class="btn btn-danger float-right btn-sm mr-2 d-none bulk-delete"
                         data-href="{{ route('user.vcard.bulk.delete') }}"><i class="flaticon-interface-5"></i>
-                        {{ $keywords['Delete'] ?? __('Delete') }}</button>
+                        {{ __('Delete') }}</button>
                     <a href="{{ route('user.vcard.create') . '?language=' . request('language') }}"
-                        class="btn btn-sm btn-primary float-right">{{ $keywords['Add_vCard'] ?? __('Add vCard') }}</a>
+                        class="btn btn-sm btn-primary float-right">{{ __('Add vCard') }}</a>
                 </div>
                 <div class="card-body">
-                    <div class="alert alert-warning">
-                        @if ($totalVcard->count() >= $vcard_limit)
-                            {{ $keywords['You added maximum number of vCard in your list'] ?? __('You added maximum number of vCard in your list') }}
-                            <br>
-                        @endif
-                        {{ $keywords['Your_current_package_vCard_limit'] ?? __('Your current package vCard limit') }} :
-                        {{ $vcard_limit }} <br>
-                        {{ $keywords['Your_total_vCard'] ?? __('Your total vCard') }} : {{ $totalVcard->count() }} <br>
-                    </div>
+
                     <div class="row">
                         <div class="col-lg-12">
                             @if (count($vcards) == 0)
-                                <h3 class="text-center">{{ $keywords['NO_VCARD_FOUND'] ?? __('NO VCARD FOUND') }}</h3>
+                                <h3 class="text-center">{{ __('NO VCARD FOUND') }}</h3>
                             @else
                                 <div class="table-responsive">
                                     <table class="table table-striped mt-3" id="basic-datatables">
@@ -62,10 +54,10 @@
                                                 <th scope="col">
                                                     <input type="checkbox" class="bulk-check" data-val="all">
                                                 </th>
-                                                <th scope="col">{{ $keywords['vCard_Name'] ?? __('vCard Name') }}</th>
-                                                <th scope="col">{{ $keywords['Preview'] ?? __('Preview') }}</th>
-                                                <th scope="col">{{ $keywords['Direction'] ?? __('Direction') }}</th>
-                                                <th scope="col">{{ $keywords['Actions'] ?? __('Actions') }}</th>
+                                                <th scope="col">{{ __('vCard Name') }}</th>
+                                                <th scope="col">{{ __('Preview') }}</th>
+                                                <th scope="col">{{ __('Direction') }}</th>
+                                                <th scope="col">{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -82,9 +74,9 @@
                                                         <button class="btn btn-primary btn-sm" data-toggle="modal"
                                                             data-target="#urlsModal{{ $vcard->id }}"><i
                                                                 class="fas fa-link"></i>
-                                                            {{ $keywords['URLs'] ?? __('URLs') }}</button>
+                                                            {{ __('URLs') }}</button>
                                                     </td>
-                                                    <td>{{ $vcard->direction == 1 ? $keywords['Left_to_Right'] ?? __('Left to Right') : $keywords['Right_to_Left'] ?? __('Right to Left') }}
+                                                    <td>{{ $vcard->direction == 1 ?  __('Left to Right') :  __('Right to Left') }}
                                                     </td>
                                                     <td>
                                                         <div class="dropdown show d-inline-block mr-2">
@@ -92,26 +84,26 @@
                                                                 href="#" role="button" id="dropdownMenuLink"
                                                                 data-toggle="dropdown" aria-haspopup="true"
                                                                 aria-expanded="false">
-                                                                {{ $keywords['Manage'] ?? __('Manage') }}
+                                                                {{  __('Manage') }}
                                                             </a>
 
                                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                                                                 <a target="_blank"
-                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.edit', $vcard->id) . '?language=' . request('language') }}" @endif>{{ $keywords['Infromation'] ?? __('Infromation') }}</a>
+                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.edit', $vcard->id) . '?language=' . request('language') }}" @endif>{{ __('Information') }}</a>
                                                                 <a target="_blank"
-                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.color', $vcard->id) . '?language=' . request('language') }}" @endif>{{ $keywords['Colors'] ?? __('Colors') }}</a>
+                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.color', $vcard->id) . '?language=' . request('language') }}" @endif>{{  __('Colors') }}</a>
                                                                 <a target="_blank"
-                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.preferences', $vcard->id) . '?language=' . request('language') }}" @endif>{{ $keywords['Preferences'] ?? __('Preferences') }}</a>
+                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.preferences', $vcard->id) . '?language=' . request('language') }}" @endif>{{  __('Preferences') }}</a>
                                                                 <a target="_blank"
-                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.services', $vcard->id) . '?language=' . request('language') }}" @endif>{{ $keywords['Services'] ?? __('Services') }}</a>
+                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.services', $vcard->id) . '?language=' . request('language') }}" @endif>{{ __('Services') }}</a>
                                                                 <a target="_blank"
-                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.projects', $vcard->id) . '?language=' . request('language') }}" @endif>{{ $keywords['Projects'] ?? __('Projects') }}</a>
+                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.projects', $vcard->id) . '?language=' . request('language') }}" @endif>{{  __('Projects') }}</a>
                                                                 <a target="_blank"
-                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.testimonials', $vcard->id) . '?language=' . request('language') }}" @endif>{{ $keywords['Testimonials'] ?? __('Testimonials') }}</a>
+                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.testimonials', $vcard->id) . '?language=' . request('language') }}" @endif>{{  __('Testimonials') }}</a>
                                                                 <a target="_blank"
-                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.about', $vcard->id) . '?language=' . request('language') }}" @endif>{{ $keywords['About_and_video'] ?? __('About & Video') }}</a>
+                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.about', $vcard->id) . '?language=' . request('language') }}" @endif>{{  __('About & Video') }}</a>
                                                                 <a target="_blank"
-                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.keywords', $vcard->id) . '?language=' . request('language') }}" @endif>{{ $keywords['Translate_Keywords'] ?? __('Translate Keywords') }}
+                                                                    @if ($totalVcard->count() >= $vcard_limit) class="dropdown-item text-muted" @else class="dropdown-item" href="{{ route('user.vcard.keywords', $vcard->id) . '?language=' . request('language') }}" @endif>{{  __('Translate Keywords') }}
                                                                 </a>
                                                             </div>
                                                         </div>
@@ -135,7 +127,7 @@
                                                         <div class="modal-content">
                                                             <div class="modal-header">
                                                                 <h5 class="modal-title" id="urlsModalLabel">
-                                                                    {{ $keywords['vCard_URLs'] ?? __('vCard URLs') }}</h5>
+                                                                    {{  __('vCard URLs') }}</h5>
                                                                 <button type="button" class="close" data-dismiss="modal"
                                                                     aria-label="Close">
                                                                     <span aria-hidden="true">&times;</span>
@@ -148,7 +140,7 @@
                                                                             $pathUrl = env('WEBSITE_HOST') . '/' . Auth::user()->username . '/vcard/' . $vcard->id;
                                                                         @endphp
                                                                         <strong
-                                                                            class="mr-2">{{ $keywords['Path_Based_URL'] ?? __('Path Based URL') }}:</strong>
+                                                                            class="mr-2">{{ __('Path Based URL') }}:</strong>
                                                                         <a target="_blank"
                                                                             href="//{{ $pathUrl }}">{{ $pathUrl }}</a>
                                                                     </li>
@@ -158,7 +150,7 @@
                                                                                 $subUrl = Auth::user()->username . '.' . env('WEBSITE_HOST') . '/vcard/' . $vcard->id;
                                                                             @endphp
                                                                             <strong
-                                                                                class="mr-2">{{ $keywords['Subdomain_Based_URL'] ?? __('Subdomain Based URL') }}:</strong>
+                                                                                class="mr-2">{{ __('Subdomain Based URL') }}:</strong>
                                                                             <a target="_blank"
                                                                                 href="//{{ $subUrl }}">{{ $subUrl }}</a>
                                                                         </li>
@@ -174,7 +166,7 @@
                                                                         @if (!empty($domUrl))
                                                                             <li>
                                                                                 <strong
-                                                                                    class="mr-2">{{ $keywords['Domain_Based_URL'] ?? __('Domain Based URL') }}:</strong>
+                                                                                    class="mr-2">{{ __('Domain Based URL') }}:</strong>
                                                                                 <a target="_blank"
                                                                                     href="//{{ $domUrl->requested_domain }}/vcard/{{ $vcard->id }}">{{ $domUrl->requested_domain }}/vcard/{{ $vcard->id }}</a>
                                                                             </li>
@@ -184,7 +176,7 @@
                                                             </div>
                                                             <div class="modal-footer">
                                                                 <button type="button" class="btn btn-secondary"
-                                                                    data-dismiss="modal">{{ $keywords['Close'] ?? __('Close') }}</button>
+                                                                    data-dismiss="modal">{{ __('Close') }}</button>
                                                             </div>
                                                         </div>
                                                     </div>

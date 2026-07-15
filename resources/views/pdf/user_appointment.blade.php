@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Appointment</title>
+    <title>{{ $keywords['Appointment'] ?? __('Appointment') }}</title>
     <link rel="stylesheet" href="{{ asset('assets/front/css/membership-pdf.css') }}">
 </head>
 
@@ -22,24 +22,24 @@
                             class="d-inline-block">
                     @endif
                 </td>
-                <td class="text-right strong invoice-heading">{{ __('Appointment') }}</td>
+                <td class="text-right strong invoice-heading">{{ rtlAwareText($keywords['Appointment'] , $isRtl) ?? __('Appointment') }}</td>
             </tr>
         </table>
         <div class="header">
             <div class="ml-20">
                 <table class="text-left">
                     <tr>
-                        <td class="strong small gry-color">Customer:</td>
+                        <td class="strong small gry-color">{{ rtlAwareText($keywords['Customer'] , $isRtl) ?? __('Customer') }}:</td>
                     </tr>
                     <tr>
-                        <td class="strong">{{ ucfirst($appointment->name) }}</td>
+                        <td class="strong">{{rtlAwareText(ucfirst($appointment->name) , $isRtl) }}</td>
                     </tr>
                     <tr>
-                        <td class="gry-color small"><strong>Email: </strong> {{ $appointment->email }}</td>
+                        <td class="gry-color small"><strong>{{ rtlAwareText($keywords['Email'] , $isRtl) ?? __('Email') }}: </strong> {{ $appointment->email }}</td>
                     </tr>
                     @if (!empty($category))
                         <tr>
-                            <td class="gry-color small"><strong>Category: </strong> {{ $category }}</td>
+                            <td class="gry-color small"><strong>{{ rtlAwareText($keywords['Category'] , $isRtl) ?? __('Category') }}: </strong> {{ rtlAwareText($category , $isRtl)}}</td>
                         </tr>
                     @endif
                 </table>
@@ -47,24 +47,24 @@
             <div class="order-details ">
                 <table class="text-right">
                     <tr>
-                        <td class="gry-color small"><strong>{{ __('Transaction ID') }}:</strong> #{{ $order_id }}
+                        <td class="gry-color small"><strong>{{ rtlAwareText($keywords['Transaction ID'] , $isRtl) ?? __('Transaction ID') }}:</strong> #{{ $order_id }}
                         </td>
                     </tr>
                     <tr>
-                        <td class="gry-color small"><strong>{{ __('Amount') }}:</strong>
-                            {{ $amount == 0 ? __('Free') : $amount }} {{ $appointment->currency }}</td>
+                        <td class="gry-color small"><strong>{{ rtlAwareText($keywords['Amount'] , $isRtl) ?? __('Amount') }}:</strong>
+                            {{ $amount == 0 ?  rtlAwareText($keywords['Free'] , $isRtl) ?? __('Free')   : $amount }} {{ $appointment->currency }}</td>
                     </tr>
                     <tr>
-                        <td class="gry-color small"><strong>{{ __('Payment Method') }}:</strong>
-                            {{ $request['payment_method'] }}</td>
+                        <td class="gry-color small"><strong>{{ rtlAwareText($keywords['Payment Method'] , $isRtl) ?? __('Payment Method') }}:</strong>
+                             {{rtlAwareText($keywords[$request['payment_method']] , $isRtl) ?? __($request['payment_method']) }}</td>
                     </tr>
                     <tr>
                         <td class="gry-color small">
-                            <strong>{{ __('Payment Status') }}:</strong>{{ __('Completed') }}
+                            <strong>{{ rtlAwareText($keywords['Payment Status'] , $isRtl) ?? __('Payment Status') }}:</strong>{{ rtlAwareText($keywords['Completed'] , $isRtl) ?? __('Completed') }}
                         </td>
                     </tr>
                     <tr>
-                        <td class="gry-color small"><strong>{{ __('Booking Date') }}:</strong>
+                        <td class="gry-color small"><strong>{{ rtlAwareText($keywords['Booking_Date'] , $isRtl) ?? __('Booking Date') }}:</strong>
                             {{ \Illuminate\Support\Carbon::now()->format('d/m/Y') }}</td>
                     </tr>
                 </table>
@@ -75,9 +75,9 @@
             <table class="padding text-left small border-bottom">
                 <thead>
                     <tr class="gry-color info-titles">
-                        <th width="20%">{{ __('Serial No.') }}</th>
-                        <th width="20%">{{ __('Time Slot') }}</th>
-                        <th width="20%">{{ __('Date') }}</th>
+                        <th width="20%">{{ rtlAwareText($keywords['Serial No.'] , $isRtl) ?? __('Serial No.') }}</th>
+                        <th width="20%">{{ rtlAwareText($keywords['Time Slot'] , $isRtl) ?? __('Time Slot') }}</th>
+                        <th width="20%">{{ rtlAwareText($keywords['Date'] , $isRtl) ?? __('Date') }}</th>
                     </tr>
                 </thead>
                 @php
@@ -94,14 +94,14 @@
         </div>
         <table class="mt-80">
             <tr>
-                <td class="gry-color small text-right regards"><strong>{{ __('Total Amount') }}:</strong>
+                <td class="gry-color small text-right regards"><strong>{{ rtlAwareText($keywords['Total Amount'] , $isRtl) ?? __('Total Amount') }}:</strong>
                     {{ $base_currency_symbol_position == 'left' ? $base_currency_symbol : '' }}
                     {{ $appointment->total_amount }}
                     {{ $base_currency_symbol_position == 'right' ? $base_currency_symbol : '' }}
                 </td>
             </tr>
             <tr>
-                <td class="gry-color small text-right regards"><strong>{{ __('Paid Amount') }}:</strong>
+                <td class="gry-color small text-right regards"><strong>{{ rtlAwareText($keywords['Paid Amount'] , $isRtl) ?? __('Paid Amount') }}:</strong>
                     {{ $base_currency_symbol_position == 'left' ? $base_currency_symbol : '' }}
                     {{ $appointment->amount }}
                     {{ $base_currency_symbol_position == 'right' ? $base_currency_symbol : '' }}
@@ -109,7 +109,7 @@
             </tr>
             @if (!empty($appointment->due_amount))
                 <tr>
-                    <td class="gry-color small text-right regards"><strong>{{ __('Due Amount') }}:</strong>
+                    <td class="gry-color small text-right regards"><strong>{{ rtlAwareText($keywords['Due Amount'] , $isRtl) ?? __('Due Amount') }}:</strong>
                         {{ $base_currency_symbol_position == 'left' ? $base_currency_symbol : '' }}
                         {{ $appointment->due_amount }}
                         {{ $base_currency_symbol_position == 'right' ? $base_currency_symbol : '' }}
@@ -117,10 +117,10 @@
                 </tr>
             @endif
             <tr>
-                <td class="text-right regards">{{ __('Thanks & Regards') }},</td>
+                <td class="text-right regards">{{ rtlAwareText($keywords['Thanks & Regards'] , $isRtl)?? __('Thanks & Regards') }},</td>
             </tr>
             <tr>
-                <td class="text-right strong regards">{{ $bs->website_title }}</td>
+                <td class="text-right strong regards">{{ rtlAwareText(__($bs->website_title) , $isRtl)  }}</td>
             </tr>
         </table>
     </div>

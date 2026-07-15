@@ -7,8 +7,18 @@ if (!app()->runningInConsole()) {
         $domain = 'www.' . env('WEBSITE_HOST');
     }
 }
+// Route::get('migrate', function () {
+//     try {
+//         \Artisan::call('migrate');
+//     } catch (\Exception $e) {
+//         return back()->with('warning', $e->getMessage());
+//     }
+
+//     return back()->with('success', "Successfully Migrate Database");
+// });
 
 Route::fallback(function () {
+
     return view('errors.404');
 });
 
@@ -21,17 +31,21 @@ Route::fallback(function () {
     Route::post('/push', 'Front\PushController@store');
 
     Route::group(['middleware' => 'setlang'], function () {
-        Route::get('/', 'Front\FrontendController@index')->name('front.index');
+        Route::group(['middleware' => 'adminMenuCheck'], function () {
+
+            Route::get('/', 'Front\FrontendController@index')->name('front.index');
+            Route::get('/users', 'Front\FrontendController@users')->name('front.user.view');
+            Route::get('/contact', 'Front\FrontendController@contactView')->name('front.contact');
+            Route::get('/faqs', 'Front\FrontendController@faqs')->name('front.faq.view');
+            Route::get('/blogs', 'Front\FrontendController@blogs')->name('front.blogs');
+            Route::get('/pricing', 'Front\FrontendController@pricing')->name('front.pricing');
+            Route::get('/blog/{slug}/{id}', 'Front\FrontendController@blogdetails')->name('front.blogdetails');
+            Route::get('/p/{slug}', 'Front\FrontendController@dynamicPage')->name('front.dynamicPage');
+        });
+
         Route::post('/subscribe', 'Front\FrontendController@subscribe')->name('front.subscribe');
-        Route::get('/users', 'Front\FrontendController@users')->name('front.user.view');
-        Route::get('/contact', 'Front\FrontendController@contactView')->name('front.contact');
-        Route::get('/faqs', 'Front\FrontendController@faqs')->name('front.faq.view');
-        Route::get('/blogs', 'Front\FrontendController@blogs')->name('front.blogs');
-        Route::get('/pricing', 'Front\FrontendController@pricing')->name('front.pricing');
-        Route::get('/blog/{slug}/{id}', 'Front\FrontendController@blogdetails')->name('front.blogdetails');
         Route::get('/registration/step-1/{status}/{id}', 'Front\FrontendController@step1')->name('front.register.view');
         Route::get('/check/{username}/username', 'Front\FrontendController@checkUsername')->name('front.username.check');
-        Route::get('/p/{slug}', 'Front\FrontendController@dynamicPage')->name('front.dynamicPage');
         Route::view('/success', 'front.success')->name('success.page');
     });
 
@@ -58,9 +72,10 @@ Route::fallback(function () {
     ******************** User Dashboard Routes **********************
     =======================================================*/
 
-    Route::group(['prefix' => 'user', 'middleware' => ['auth', 'userstatus']], function () {
+    Route::group(['prefix' => 'user', 'middleware' => ['auth', 'userstatus', 'userLang']], function () {
         // user theme change
         Route::get('/change-theme', 'User\UserController@changeTheme')->name('user.theme.change');
+        Route::get('/change-language', 'User\UserController@changeLanguage')->name('user.change.language');
         // RTL check
         Route::get('/rtlcheck/{langid}', 'User\LanguageController@rtlcheck')->name('user.rtlcheck');
 
@@ -88,7 +103,7 @@ Route::fallback(function () {
         Route::group(['middleware' => 'checkUserPermission:Follow/Unfollow'], function () {
             Route::get('/follower-list', 'User\FollowerController@follower')->name('user.follower.list');
             Route::get('/following-list', 'User\FollowerController@following')->name('user.following.list');
-            Route::get('/follow/{id}', 'User\FollowerController@follow')->name('user.follow');
+            Route::get('/follow/{id}', 'User\FollowerController@follow')->name('user.follow')->middleware('setlang');
             Route::get('/unfollow/{id}', 'User\FollowerController@unfollow')->name('user.unfollow');
         });
 
@@ -96,42 +111,42 @@ Route::fallback(function () {
         Route::group(['middleware' => 'checkUserPermission:vCard'], function () {
             Route::get('/vcard', 'User\VcardController@vcard')->name('user.vcard');
             Route::get('/vcard/create', 'User\VcardController@create')->name('user.vcard.create');
-            Route::post('/vcard/store', 'User\VcardController@store')->name('user.vcard.store');
+            Route::post('/vcard/store', 'User\VcardController@store')->name('user.vcard.store')->middleware('featureLimitsCheck:vcards,store');
             Route::get('/vcard/{uservcard}/edit', 'User\VcardController@edit')->name('user.vcard.edit');
-            Route::post('/vcard/update', 'User\VcardController@update')->name('user.vcard.update');
+            Route::post('/vcard/update', 'User\VcardController@update')->name('user.vcard.update')->middleware('featureLimitsCheck:vcards,update');
             Route::post('/vcard/delete', 'User\VcardController@delete')->name('user.vcard.delete');
             Route::post('/vcard/bulk/delete', 'User\VcardController@bulkDelete')->name('user.vcard.bulk.delete');
             Route::get('/vcard/{id}/information', 'User\VcardController@information')->name('user.vcard.information');
 
             Route::get('/vcard/{uservcard}/services', 'User\VcardController@services')->name('user.vcard.services');
-            Route::post('/vcard/service/store', 'User\VcardController@serviceStore')->name('user.vcard.serviceStore');
-            Route::post('/vcard/service/update', 'User\VcardController@serviceUpdate')->name('user.vcard.serviceUpdate');
+            Route::post('/vcard/service/store', 'User\VcardController@serviceStore')->name('user.vcard.serviceStore')->middleware('featureLimitsCheck:vcards,store');
+            Route::post('/vcard/service/update', 'User\VcardController@serviceUpdate')->name('user.vcard.serviceUpdate')->middleware('featureLimitsCheck:vcards,update');
             Route::post('/vcard/service/delete', 'User\VcardController@serviceDelete')->name('user.vcard.serviceDelete');
             Route::post('/vcard/bulk/service/delete', 'User\VcardController@bulkServiceDelete')->name('user.vcard.bulkServiceDelete');
 
             Route::get('/vcard/{id}/projects', 'User\VcardController@projects')->name('user.vcard.projects');
-            Route::post('/vcard/project/store', 'User\VcardController@projectStore')->name('user.vcard.projectStore');
-            Route::post('/vcard/project/update', 'User\VcardController@projectUpdate')->name('user.vcard.projectUpdate');
+            Route::post('/vcard/project/store', 'User\VcardController@projectStore')->name('user.vcard.projectStore')->middleware('featureLimitsCheck:vcards,store');
+            Route::post('/vcard/project/update', 'User\VcardController@projectUpdate')->name('user.vcard.projectUpdate')->middleware('featureLimitsCheck:vcards,update');
             Route::post('/vcard/project/delete', 'User\VcardController@projectDelete')->name('user.vcard.projectDelete');
             Route::post('/vcard/bulk/project/delete', 'User\VcardController@bulkProjectDelete')->name('user.vcard.bulkProjectDelete');
 
             Route::get('/vcard/{id}/testimonials', 'User\VcardController@testimonials')->name('user.vcard.testimonials');
-            Route::post('/vcard/testimonial/store', 'User\VcardController@testimonialStore')->name('user.vcard.testimonialStore');
-            Route::post('/vcard/testimonial/update', 'User\VcardController@testimonialUpdate')->name('user.vcard.testimonialUpdate');
+            Route::post('/vcard/testimonial/store', 'User\VcardController@testimonialStore')->name('user.vcard.testimonialStore')->middleware('featureLimitsCheck:vcards,store');
+            Route::post('/vcard/testimonial/update', 'User\VcardController@testimonialUpdate')->name('user.vcard.testimonialUpdate')->middleware('featureLimitsCheck:vcards,update');
             Route::post('/vcard/testimonial/delete', 'User\VcardController@testimonialDelete')->name('user.vcard.testimonialDelete');
             Route::post('/vcard/bulk/testimonial/delete', 'User\VcardController@bulkTestimonialDelete')->name('user.vcard.bulkTestimonialDelete');
 
             Route::get('/vcard/{id}/about', 'User\VcardController@about')->name('user.vcard.about');
-            Route::post('/vcard/aboutUpdate', 'User\VcardController@aboutUpdate')->name('user.vcard.aboutUpdate');
+            Route::post('/vcard/aboutUpdate', 'User\VcardController@aboutUpdate')->name('user.vcard.aboutUpdate')->middleware('featureLimitsCheck:vcards,update');
 
             Route::get('/vcard/{id}/preferences', 'User\VcardController@preferences')->name('user.vcard.preferences');
-            Route::post('/vcard/{id}/prefUpdate', 'User\VcardController@prefUpdate')->name('user.vcard.prefUpdate');
+            Route::post('/vcard/{id}/prefUpdate', 'User\VcardController@prefUpdate')->name('user.vcard.prefUpdate')->middleware('featureLimitsCheck:vcards,update');
 
             Route::get('/vcard/{id}/color', 'User\VcardController@color')->name('user.vcard.color');
-            Route::post('/vcard/{id}/colorUpdate', 'User\VcardController@colorUpdate')->name('user.vcard.colorUpdate');
+            Route::post('/vcard/{id}/colorUpdate', 'User\VcardController@colorUpdate')->name('user.vcard.colorUpdate')->middleware('featureLimitsCheck:vcards,update');
 
             Route::get('/vcard/{id}/keywords', 'User\VcardController@keywords')->name('user.vcard.keywords');
-            Route::post('/vcard/{id}/keywordsUpdate', 'User\VcardController@keywordsUpdate')->name('user.vcard.keywordsUpdate');
+            Route::post('/vcard/{id}/keywordsUpdate', 'User\VcardController@keywordsUpdate')->name('user.vcard.keywordsUpdate')->middleware('featureLimitsCheck:vcards,update');
         });
 
         // User CVs Routes
@@ -146,7 +161,6 @@ Route::fallback(function () {
             Route::get('/cv/{id}/getinfos', 'User\CvController@getinfos')->name('user.cv.getinfos');
             Route::post('/cv/update/information', 'User\CvController@updateInfo')->name('user.cv.update.info');
             Route::post('/cv/update/contact_title', 'User\CvController@updateContactTitle')->name('user.cv.contact_title');
-
 
             Route::get('/cv/{cv}/sections', 'User\CvSectionController@index')->name('user.cv.section.index');
             Route::post('/section/store', 'User\CvSectionController@store')->name('user.cv.section.store');
@@ -200,6 +214,8 @@ Route::fallback(function () {
             Route::post('/bulk-delete-appointment', 'User\AppointmentController@appointmentBulkDestroy')->name('user.bulk-delete-appointment');
             Route::get('/details/{appointment}', 'User\AppointmentController@appointmentDetails')->name('user.appointment.view');
             Route::get('/edit/{appointment}', 'User\AppointmentController@appointmentEdit')->name('user.appointment.edit');
+            Route::get('/fetch-timeslot', 'User\AppointmentController@fetchTimeslots')->name('user.appointment.fetchTimeslots');
+            Route::get('/check-timeslot', 'User\AppointmentController@checkTheTimeslot')->name('user.appointment.check_timeslot');
             Route::post('/update/{appointment}', 'User\AppointmentController@appointmentUpdate')->name('user.appointment.update');
             // booked appointment end
             // holidays start
@@ -255,14 +271,14 @@ Route::fallback(function () {
         Route::get('/languages', 'User\LanguageController@index')->name('user.language.index');
         Route::get('/language/{language}/edit', 'User\LanguageController@edit')->name('user.language.edit');
         Route::get('/language/{language}/edit/keyword', 'User\LanguageController@editKeyword')->name('user.language.editKeyword');
-        Route::post('/language/{id}/update/keyword', 'User\LanguageController@updateKeyword')->name('user.language.updateKeyword');
-        Route::post('/language/store', 'User\LanguageController@store')->name('user.language.store');
-        Route::post('/language/upload', 'User\LanguageController@upload')->name('user.language.upload');
-        Route::post('/language/{id}/uploadUpdate', 'User\LanguageController@uploadUpdate')->name('user.language.uploadUpdate');
-        Route::post('/language/{id}/default', 'User\LanguageController@default')->name('user.language.default');
+        Route::post('/language/{id}/update/keyword', 'User\LanguageController@updateKeyword')->name('user.language.updateKeyword')->middleware('featureLimitsCheck:languages,update');
+        Route::post('/language/store', 'User\LanguageController@store')->name('user.language.store')->middleware('featureLimitsCheck:languages,store');
+        Route::post('/language/upload', 'User\LanguageController@upload')->name('user.language.upload')->middleware('featureLimitsCheck:languages,store');
+        Route::post('/language/{id}/uploadUpdate', 'User\LanguageController@uploadUpdate')->name('user.language.uploadUpdate')->middleware('featureLimitsCheck:languages,update');
+        Route::post('/language/{id}/default', 'User\LanguageController@default')->name('user.language.default')->middleware('featureLimitsCheck:languages,update');
         Route::post('/language/{id}/delete', 'User\LanguageController@delete')->name('user.language.delete');
-        Route::post('/add-keyword', 'User\LanguageController@addKeyword')->name('user.language_management.add_keyword');
-        Route::post('/language/update', 'User\LanguageController@update')->name('user.language.update');
+        Route::post('/add-keyword', 'User\LanguageController@addKeyword')->name('user.language_management.add_keyword')->middleware('featureLimitsCheck:languages,store');
+        Route::post('/language/update', 'User\LanguageController@update')->name('user.language.update')->middleware('featureLimitsCheck:languages,update');
 
         //user color
         Route::get('color', 'User\ColorController@index')->name('user.color.index');
@@ -276,14 +292,12 @@ Route::fallback(function () {
         Route::get('/basic-settings/general-settings', 'User\BasicSettingController@information')->name('user.basic_settings.general-settings');
         Route::post('/basic-settings/update-info', 'User\BasicSettingController@updateInfo')->name('user.basic_settings.update_info');
 
-
         Route::get('/theme/version', 'User\BasicController@themeVersion')->name('user.theme.version');
         Route::post('/theme/update_version', 'User\BasicController@updateThemeVersion')->name('user.theme.update');
 
         //user favicon routes
         Route::get('/favicon', 'User\BasicController@favicon')->name('user.favicon');
         Route::post('/favicon/post', 'User\BasicController@updatefav')->name('user.favicon.update');
-
 
         // user logo routes
 
@@ -294,7 +308,6 @@ Route::fallback(function () {
 
         Route::get('/preloader', 'User\BasicController@preloader')->name('user.preloader');
         Route::post('/preloader/post', 'User\BasicController@updatepreloader')->name('user.preloader.update');
-
 
         // basic settings plugins route start
         Route::get('/plugins', 'User\BasicController@plugins')->name('user.plugins');
@@ -329,21 +342,21 @@ Route::fallback(function () {
         Route::post('/social/delete', 'User\SocialController@delete')->name('user.social.delete');
 
 
-        Route::group(['middleware' => 'checkUserPermission:Blog'], function () {
+        Route::group(['middleware' => ['checkUserPermission:Blog']], function () {
             //user blog categories
             Route::get('/blog-categories', 'User\BlogCategoryController@index')->name('user.blog.category.index');
-            Route::post('/blog-category/store', 'User\BlogCategoryController@store')->name('user.blog.category.store');
-            Route::post('/blog-category/update', 'User\BlogCategoryController@update')->name('user.blog.category.update');
+            Route::post('/blog-category/store', 'User\BlogCategoryController@store')->name('user.blog.category.store')->middleware('featureLimitsCheck:blogCategories,store');
+            Route::post('/blog-category/update', 'User\BlogCategoryController@update')->name('user.blog.category.update')->middleware('featureLimitsCheck:blogCategories,update');
             Route::post('/blog-category/delete', 'User\BlogCategoryController@delete')->name('user.blog.category.delete');
             Route::post('/blog-category/bulk-delete', 'User\BlogCategoryController@bulkDelete')->name('user.blog.category.bulk.delete');
 
             //user blogs
             Route::get('/blogs', 'User\BlogController@index')->name('user.blog.index');
-            Route::post('/blog/upload', 'User\BlogController@upload')->name('user.blog.upload');
-            Route::post('/blog/store', 'User\BlogController@store')->name('user.blog.store');
+            Route::post('/blog/upload', 'User\BlogController@upload')->name('user.blog.upload')->middleware('featureLimitsCheck:blogs,store');
+            Route::post('/blog/store', 'User\BlogController@store')->name('user.blog.store')->middleware('featureLimitsCheck:blogs,store');
             Route::get('/blog/{blog}/edit', 'User\BlogController@edit')->name('user.blog.edit');
-            Route::post('/blog/update', 'User\BlogController@update')->name('user.blog.update');
-            Route::post('/blog/{id}/uploadUpdate', 'User\BlogController@uploadUpdate')->name('user.blog.uploadUpdate');
+            Route::post('/blog/update', 'User\BlogController@update')->name('user.blog.update')->middleware('featureLimitsCheck:blogs,update');
+            Route::post('/blog/{id}/uploadUpdate', 'User\BlogController@uploadUpdate')->name('user.blog.uploadUpdate')->middleware('featureLimitsCheck:blogs,update');
             Route::post('/blog/delete', 'User\BlogController@delete')->name('user.blog.delete');
             Route::post('/blog/bulk-delete', 'User\BlogController@bulkDelete')->name('user.blog.bulk.delete');
             Route::get('/blog/{langid}/getcats', 'User\BlogController@getcats')->name('user.blog.getcats');
@@ -356,11 +369,11 @@ Route::fallback(function () {
         //user skills
         Route::group(['middleware' => 'checkUserPermission:Skill'], function () {
             Route::get('/skills', 'User\SkillController@index')->name('user.skill.index');
-            Route::post('/skill/upload', 'User\SkillController@upload')->name('user.skill.upload');
-            Route::post('/skill/store', 'User\SkillController@store')->name('user.skill.store');
+            Route::post('/skill/upload', 'User\SkillController@upload')->name('user.skill.upload')->middleware('featureLimitsCheck:skills,store');
+            Route::post('/skill/store', 'User\SkillController@store')->name('user.skill.store')->middleware('featureLimitsCheck:skills,store');
             Route::get('/skill/{skill}/edit', 'User\SkillController@edit')->name('user.skill.edit');
-            Route::post('/skill/update', 'User\SkillController@update')->name('user.skill.update');
-            Route::post('/skill/{id}/uploadUpdate', 'User\SkillController@uploadUpdate')->name('user.skill.uploadUpdate');
+            Route::post('/skill/update', 'User\SkillController@update')->name('user.skill.update')->middleware('featureLimitsCheck:skills,update');
+            Route::post('/skill/{id}/uploadUpdate', 'User\SkillController@uploadUpdate')->name('user.skill.uploadUpdate')->middleware('featureLimitsCheck:skills,update');
             Route::post('/skill/delete', 'User\SkillController@delete')->name('user.skill.delete');
             Route::post('/skill/bulk-delete', 'User\SkillController@bulkDelete')->name('user.skill.bulk.delete');
         });
@@ -379,22 +392,22 @@ Route::fallback(function () {
         Route::group(['middleware' => 'checkUserPermission:Portfolio'], function () {
             //user portfolio categories
             Route::get('/portfolio-categories', 'User\PortfolioCategoryController@index')->name('user.portfolio.category.index');
-            Route::post('/portfolio-category/store', 'User\PortfolioCategoryController@store')->name('user.portfolio.category.store');
-            Route::post('/portfolio-category/update', 'User\PortfolioCategoryController@update')->name('user.portfolio.category.update');
+            Route::post('/portfolio-category/store', 'User\PortfolioCategoryController@store')->name('user.portfolio.category.store')->middleware('featureLimitsCheck:portfolioCategories,store');
+            Route::post('/portfolio-category/update', 'User\PortfolioCategoryController@update')->name('user.portfolio.category.update')->middleware('featureLimitsCheck:portfolioCategories,update');
             Route::post('/portfolio-category/delete', 'User\PortfolioCategoryController@delete')->name('user.portfolio.category.delete');
             Route::post('/portfolio-category/bulk-delete', 'User\PortfolioCategoryController@bulkDelete')->name('user.portfolio.category.bulk.delete');
 
             //user portfolios
 
             Route::get('/portfolios', 'User\PortfolioController@index')->name('user.portfolio.index');
-            Route::post('/portfolio/store', 'User\PortfolioController@store')->name('user.portfolio.store');
-            Route::post('/portfolio/sliderstore', 'User\PortfolioController@sliderstore')->name('user.portfolio.sliderstore');
-            Route::post('/portfolio/sliderupdate', 'User\PortfolioController@sliderupdate')->name('user.portfolio.sliderupdate');
-            Route::post('/portfolio/sliderrmv', 'User\PortfolioController@sliderrmv')->name('user.portfolio.sliderrmv');
+            Route::post('/portfolio/store', 'User\PortfolioController@store')->name('user.portfolio.store')->middleware('featureLimitsCheck:portfolios,store');
+            Route::post('/portfolio/sliderstore', 'User\PortfolioController@sliderstore')->name('user.portfolio.sliderstore')->middleware('featureLimitsCheck:portfolios,store');
+            Route::post('/portfolio/sliderupdate', 'User\PortfolioController@sliderupdate')->name('user.portfolio.sliderupdate')->middleware('featureLimitsCheck:portfolios,update');
+            Route::post('/portfolio/sliderrmv', 'User\PortfolioController@sliderrmv')->name('user.portfolio.sliderrmv')->middleware('featureLimitsCheck:portfolios,update');
             Route::get('/portfolio/{portfolio}/edit', 'User\PortfolioController@edit')->name('user.portfolio.edit');
             Route::get('/portfolio/{id}/images', 'User\PortfolioController@images')->name('user.portfolio.images');
-            Route::post('/portfolio/sliderupdate', 'User\PortfolioController@sliderupdate')->name('user.portfolio.sliderupdate');
-            Route::post('/portfolio/update', 'User\PortfolioController@update')->name('user.portfolio.update');
+            Route::post('/portfolio/sliderupdate', 'User\PortfolioController@sliderupdate')->name('user.portfolio.sliderupdate')->middleware('featureLimitsCheck:portfolios,update');
+            Route::post('/portfolio/update', 'User\PortfolioController@update')->name('user.portfolio.update')->middleware('featureLimitsCheck:portfolios,update');
             Route::post('/portfolio/delete', 'User\PortfolioController@delete')->name('user.portfolio.delete');
             Route::post('/portfolio/bulk-delete', 'User\PortfolioController@bulkDelete')->name('user.portfolio.bulk.delete');
             Route::get('/portfolio/{langid}/getcats', 'User\PortfolioController@getcats')->name('user.portfolio.getcats');
@@ -403,9 +416,9 @@ Route::fallback(function () {
         Route::group(['middleware' => 'checkUserPermission:Service'], function () {
             //Services
             Route::get('/services', 'User\ServiceController@index')->name('user.services.index');
-            Route::post('/service/store', 'User\ServiceController@store')->name('user.service.store');
+            Route::post('/service/store', 'User\ServiceController@store')->name('user.service.store')->middleware('featureLimitsCheck:services,store');
             Route::get('/service/{service}/edit', 'User\ServiceController@edit')->name('user.service.edit');
-            Route::post('/service/update', 'User\ServiceController@update')->name('user.service.update');
+            Route::post('/service/update', 'User\ServiceController@update')->name('user.service.update')->middleware('featureLimitsCheck:services,update');
             Route::post('/service/delete', 'User\ServiceController@delete')->name('user.service.delete');
             Route::post('/service/bulk-delete', 'User\ServiceController@bulkDelete')->name('user.service.bulk.delete');
         });
@@ -431,20 +444,20 @@ Route::fallback(function () {
             //user job experience
 
             Route::get('/job-experiences', 'User\JobExperienceController@index')->name('user.job.experiences.index');
-            Route::post('/job-experience/store', 'User\JobExperienceController@store')->name('user.job.experience.store');
+            Route::post('/job-experience/store', 'User\JobExperienceController@store')->name('user.job.experience.store')->middleware('featureLimitsCheck:jobExpriences,store');
             Route::get('/job-experience/{experience}/edit', 'User\JobExperienceController@edit')->name('user.job.experience.edit');
-            Route::post('/job-experience/update', 'User\JobExperienceController@update')->name('user.job.experience.update');
+            Route::post('/job-experience/update', 'User\JobExperienceController@update')->name('user.job.experience.update')->middleware('featureLimitsCheck:jobExpriences,update');
             Route::post('/job-experience/delete', 'User\JobExperienceController@delete')->name('user.job.experience.delete');
             Route::post('/job-experience/bulk-delete', 'User\JobExperienceController@bulkDelete')->name('user.job.experience.bulk.delete');
 
             //user educational experiences
 
             Route::get('/experiences', 'User\EducationController@index')->name('user.experience.index');
-            Route::post('/experience/upload', 'User\EducationController@upload')->name('user.experience.upload');
-            Route::post('/experience/store', 'User\EducationController@store')->name('user.experience.store');
+            Route::post('/experience/upload', 'User\EducationController@upload')->name('user.experience.upload')->middleware('featureLimitsCheck:educations,store');
+            Route::post('/experience/store', 'User\EducationController@store')->name('user.experience.store')->middleware('featureLimitsCheck:educations,store');
             Route::get('/experience/{education}/edit', 'User\EducationController@edit')->name('user.experience.edit');
-            Route::post('/experience/update', 'User\EducationController@update')->name('user.experience.update');
-            Route::post('/experience/{id}/uploadUpdate', 'User\EducationController@uploadUpdate')->name('user.experience.uploadUpdate');
+            Route::post('/experience/update', 'User\EducationController@update')->name('user.experience.update')->middleware('featureLimitsCheck:educations,update');
+            Route::post('/experience/{id}/uploadUpdate', 'User\EducationController@uploadUpdate')->name('user.experience.uploadUpdate')->middleware('featureLimitsCheck:educations,update');
             Route::post('/experience/delete', 'User\EducationController@delete')->name('user.experience.delete');
             Route::post('/experience/bulk-delete', 'User\EducationController@bulkDelete')->name('user.experience.bulk.delete');
         });
@@ -478,7 +491,7 @@ Route::fallback(function () {
     ******************** Admin Dashboard Routes **********************
     =======================================================*/
 
-    Route::group(['prefix' => 'admin', 'middleware' => ['guest:admin']], function () {
+    Route::group(['prefix' => 'admin', 'middleware' => ['guest:admin', 'adminLang']], function () {
         Route::get('/', 'Admin\LoginController@login')->name('admin.login');
         Route::post('/login', 'Admin\LoginController@authenticate')->name('admin.auth');
         Route::get('/mail-form', 'Admin\ForgetController@mailForm')->name('admin.forget.form');
@@ -506,13 +519,11 @@ Route::fallback(function () {
             Route::get('/dashboard', 'Admin\DashboardController@dashboard')->name('admin.dashboard');
         });
 
-
         // Admin Profile Routes
         Route::get('/changePassword', 'Admin\ProfileController@changePass')->name('admin.changePass');
         Route::post('/profile/updatePassword', 'Admin\ProfileController@updatePassword')->name('admin.updatePassword');
         Route::get('/profile/edit', 'Admin\ProfileController@editProfile')->name('admin.editProfile');
         Route::post('/profile/update', 'Admin\ProfileController@updateProfile')->name('admin.updateProfile');
-
 
         Route::group(['middleware' => 'checkpermission:Settings'], function () {
 
@@ -532,7 +543,6 @@ Route::fallback(function () {
             Route::get('/basicinfo', 'Admin\BasicController@basicinfo')->name('admin.basicinfo');
             Route::post('/basicinfo/post', 'Admin\BasicController@updatebasicinfo')->name('admin.basicinfo.update');
 
-
             // Admin Email Settings Routes
             Route::get('/mail-from-admin', 'Admin\EmailController@mailFromAdmin')->name('admin.mailFromAdmin');
             Route::post('/mail-from-admin/update', 'Admin\EmailController@updateMailFromAdmin')->name('admin.mailfromadmin.update');
@@ -550,7 +560,6 @@ Route::fallback(function () {
             Route::get('/script', 'Admin\BasicController@script')->name('admin.script');
             Route::post('/script/update', 'Admin\BasicController@updatescript')->name('admin.script.update');
 
-
             // Admin Social Routes
             Route::get('/social', 'Admin\SocialController@index')->name('admin.social.index');
             Route::post('/social/store', 'Admin\SocialController@store')->name('admin.social.store');
@@ -558,11 +567,9 @@ Route::fallback(function () {
             Route::post('/social/update', 'Admin\SocialController@update')->name('admin.social.update');
             Route::post('/social/delete', 'Admin\SocialController@delete')->name('admin.social.delete');
 
-
             // Admin Maintanance Mode Routes
             Route::get('/maintainance', 'Admin\BasicController@maintainance')->name('admin.maintainance');
             Route::post('/maintainance/update', 'Admin\BasicController@updatemaintainance')->name('admin.maintainance.update');
-
 
             // Admin Section Customization Routes
             Route::get('/sections', 'Admin\BasicController@sections')->name('admin.sections.index');
@@ -578,7 +585,6 @@ Route::fallback(function () {
             Route::post('/seo/update', 'Admin\BasicController@updateSEO')->name('admin.seo.update');
         });
 
-
         Route::group(['middleware' => 'checkpermission:Subscribers'], function () {
             // Admin Subscriber Routes
             Route::get('/subscribers', 'Admin\SubscriberController@index')->name('admin.subscriber.index');
@@ -588,7 +594,6 @@ Route::fallback(function () {
             Route::post('/subscriber/bulk-delete', 'Admin\SubscriberController@bulkDelete')->name('admin.subscriber.bulk.delete');
         });
 
-
         Route::group(['middleware' => 'checkpermission:Push Notification'], function () {
             // Admin Push Notification Routes
             Route::get('/pushnotification/settings', 'Admin\PushController@settings')->name('admin.pushnotification.settings');
@@ -597,12 +602,10 @@ Route::fallback(function () {
             Route::post('/push', 'Admin\PushController@push')->name('admin.pushnotification.push');
         });
 
-
         Route::group(['middleware' => 'checkpermission:Menu Builder'], function () {
             Route::get('/menu-builder', 'Admin\MenuBuilderController@index')->name('admin.menu_builder.index');
             Route::post('/menu-builder/update', 'Admin\MenuBuilderController@update')->name('admin.menu_builder.update');
         });
-
 
         Route::group(['middleware' => 'checkpermission:Home Page'], function () {
 
@@ -610,14 +613,12 @@ Route::fallback(function () {
             Route::get('/herosection/imgtext', 'Admin\HerosectionController@imgtext')->name('admin.herosection.imgtext');
             Route::post('/herosection/{langid}/update', 'Admin\HerosectionController@update')->name('admin.herosection.update');
 
-
             // Admin Feature Routes
             Route::get('/features', 'Admin\FeatureController@index')->name('admin.feature.index');
             Route::post('/feature/store', 'Admin\FeatureController@store')->name('admin.feature.store');
             Route::get('/feature/{id}/edit', 'Admin\FeatureController@edit')->name('admin.feature.edit');
             Route::post('/feature/update', 'Admin\FeatureController@update')->name('admin.feature.update');
             Route::post('/feature/delete', 'Admin\FeatureController@delete')->name('admin.feature.delete');
-
 
             // Admin Work Process Routes
             Route::get('/process', 'Admin\ProcessController@index')->name('admin.process.index');
@@ -630,7 +631,6 @@ Route::fallback(function () {
             Route::get('/introsection', 'Admin\IntrosectionController@index')->name('admin.introsection.index');
             Route::post('/introsection/{langid}/update', 'Admin\IntrosectionController@update')->name('admin.introsection.update');
             Route::post('/introsection/remove/image', 'Admin\IntrosectionController@removeImage')->name('admin.introsection.img.rmv');
-
 
             // Admin Testimonial Routes
             Route::get('/testimonials', 'Admin\TestimonialController@index')->name('admin.testimonial.index');
@@ -655,7 +655,6 @@ Route::fallback(function () {
             Route::post('/partner/delete', 'Admin\PartnerController@delete')->name('admin.partner.delete');
         });
 
-
         Route::group(['middleware' => 'checkpermission:Pages'], function () {
             // Menu Manager Routes
             Route::get('/pages', 'Admin\PageController@index')->name('admin.page.index');
@@ -667,13 +666,11 @@ Route::fallback(function () {
             Route::post('/page/bulk-delete', 'Admin\PageController@bulkDelete')->name('admin.page.bulk.delete');
         });
 
-
         Route::group(['middleware' => 'checkpermission:Footer'], function () {
             // Admin Footer Logo Text Routes
             Route::get('/footers', 'Admin\FooterController@index')->name('admin.footer.index');
             Route::post('/footer/{langid}/update', 'Admin\FooterController@update')->name('admin.footer.update');
             Route::post('/footer/remove/image', 'Admin\FooterController@removeImage')->name('admin.footer.rmvimg');
-
 
             // Admin Ulink Routes
             Route::get('/ulinks', 'Admin\UlinkController@index')->name('admin.ulink.index');
@@ -683,7 +680,6 @@ Route::fallback(function () {
             Route::post('/ulink/update', 'Admin\UlinkController@update')->name('admin.ulink.update');
             Route::post('/ulink/delete', 'Admin\UlinkController@delete')->name('admin.ulink.delete');
         });
-
 
         // Announcement Popup Routes
         Route::group(['middleware' => 'checkpermission:Announcement Popup'], function () {
@@ -698,10 +694,11 @@ Route::fallback(function () {
             Route::post('popup/update', 'Admin\PopupController@update')->name('admin.popup.update');;
         });
 
-
         Route::group(['middleware' => ['checkpermission:Registered Users', 'adminLang']], function () {
             // Register User start
             Route::get('register/users', 'Admin\RegisterUserController@index')->name('admin.register.user');
+            Route::get('register/users/settings', 'Admin\RegisterUserController@settings')->name('admin.register.user.settings');
+            Route::post('register/users/{id}/settings/update', 'Admin\RegisterUserController@settingsUpdate')->name('admin.register.user.settings.update');
             Route::post('register/user/store', 'Admin\RegisterUserController@store')->name('register.user.store');
             Route::post('admin//chnage/user/online/status/{id}', 'Admin\RegisterUserController@changeOnlineStatus')->name('user.online.status.change');
             Route::post('register/users/ban', 'Admin\RegisterUserController@userban')->name('register.user.ban');
@@ -725,7 +722,6 @@ Route::fallback(function () {
 
         });
 
-
         Route::group(['middleware' => 'checkpermission:FAQ Management'], function () {
             // Admin FAQ Routes
             Route::get('/faqs', 'Admin\FaqController@index')->name('admin.faq.index');
@@ -736,7 +732,6 @@ Route::fallback(function () {
             Route::post('/faq/bulk-delete', 'Admin\FaqController@bulkDelete')->name('admin.faq.bulk.delete');
         });
 
-
         Route::group(['middleware' => ['checkpermission:Blogs', 'adminLang']], function () {
             // Admin Blog Category Routes
             Route::get('/bcategorys', 'Admin\BcategoryController@index')->name('admin.bcategory.index');
@@ -745,9 +740,9 @@ Route::fallback(function () {
             Route::post('/bcategory/delete', 'Admin\BcategoryController@delete')->name('admin.bcategory.delete');
             Route::post('/bcategory/bulk-delete', 'Admin\BcategoryController@bulkDelete')->name('admin.bcategory.bulk.delete');
 
-
             // Admin Blog Routes
             Route::get('/blogs', 'Admin\BlogController@index')->name('admin.blog.index');
+
             Route::post('/blog/upload', 'Admin\BlogController@upload')->name('admin.blog.upload');
             Route::post('/blog/store', 'Admin\BlogController@store')->name('admin.blog.store');
             Route::get('/blog/{id}/edit', 'Admin\BlogController@edit')->name('admin.blog.edit');
@@ -758,7 +753,6 @@ Route::fallback(function () {
             Route::get('/blog/{langid}/getcats', 'Admin\BlogController@getcats')->name('admin.blog.getcats');
         });
 
-
         Route::group(['middleware' => 'checkpermission:Sitemap'], function () {
 
             Route::get('/sitemap', 'Admin\SitemapController@index')->name('admin.sitemap.index');
@@ -768,13 +762,11 @@ Route::fallback(function () {
             Route::post('/sitemap/download', 'Admin\SitemapController@download')->name('admin.sitemap.download');
         });
 
-
         Route::group(['middleware' => 'checkpermission:Contact Page'], function () {
             // Admin Contact Routes
             Route::get('/contact', 'Admin\ContactController@index')->name('admin.contact.index');
             Route::post('/contact/{langid}/post', 'Admin\ContactController@update')->name('admin.contact.update');
         });
-
 
         Route::group(['middleware' => 'checkpermission:Payment Gateways'], function () {
             // Admin Online Gateways Routes
@@ -822,6 +814,10 @@ Route::fallback(function () {
             Route::get('/language/{id}/edit', 'Admin\LanguageController@edit')->name('admin.language.edit');
             Route::get('/language/{id}/edit/keyword', 'Admin\LanguageController@editKeyword')->name('admin.language.editKeyword');
             Route::get('/language/{id}/edit/admin-keyword', 'Admin\LanguageController@editAdminKeyword')->name('admin.language.editAdminKeyword');
+            Route::get('/language/{id}/edit/user-keyword', 'Admin\LanguageController@editUserKeyword')->name('admin.language.editUserKeyword');
+            Route::post('/language/{id}/update/user/keyword', 'Admin\LanguageController@updateUserDashboardKeyword')->name('admin.language.updateUserDashboardKeyword');
+            Route::get('/language/{id}/edit/customer-keyword', 'Admin\LanguageController@editCustomerKeyword')->name('admin.language.editCustomerKeyword');
+            Route::post('/language/{id}/update/customer/keyword', 'Admin\LanguageController@updateCustomerKeyword')->name('admin.language.updateCustomerKeyword');
             Route::post('/language/store', 'Admin\LanguageController@store')->name('admin.language.store');
             Route::post('/language/upload', 'Admin\LanguageController@upload')->name('admin.language.upload');
             Route::post('/language/{id}/uploadUpdate', 'Admin\LanguageController@uploadUpdate')->name('admin.language.uploadUpdate');
@@ -834,13 +830,14 @@ Route::fallback(function () {
             Route::post('/user-language/update', 'Admin\LanguageController@userlanguageupdate')->name('admin.userlanguage.update');
             Route::post('/user-language/update/keyword', 'Admin\LanguageController@updateUserKeyword')->name('admin.userlanguage.updateKeyword');
             Route::post('/add-keyword', 'Admin\LanguageController@addKeyword')->name('admin.language_management.add_keyword');
-            Route::post('/add-frontend-keyword', 'Admin\LanguageController@addFrontKeyword')->name('admin.language_management.add_front_keyword');
+            Route::post('/add-user-dashboard-keyword', 'Admin\LanguageController@addTenantDashboardKeyword')->name('admin.language_management.user.add_keyword');
+            Route::post('/add-frontend-keyword', 'Admin\LanguageController@addAdminFrontKeyword')->name('admin.language_management.add_front_keyword');
 
             Route::post('/user/add-keyword', 'Admin\LanguageController@useraddKeyword')->name('admin.userlanguage.add_keyword');
         });
         // Admin Cache Clear Routes
         Route::get('/cache-clear', 'Admin\CacheController@clear')->name('admin.cache.clear');
-        Route::group(['middleware' => 'checkpermission:Packages'], function () {
+        Route::group(['middleware' => ['checkpermission:Packages']], function () {
             // Package Settings routes
             Route::get('/package/settings', 'Admin\PackageController@settings')->name('admin.package.settings');
             Route::post('/package/settings/update', 'Admin\PackageController@updateSettings')->name('admin.package.settings.update');
@@ -886,7 +883,7 @@ Route::fallback(function () {
             Route::post('/subdomain/mail', 'Admin\SubdomainController@mail')->name('admin.subdomain.mail');
         });
     });
-    Route::group(['middleware' => ['web']], function () {
+    Route::group(['middleware' => ['web', 'setlang']], function () {
         Route::post('/coupon', 'Front\CheckoutController@coupon')->name('front.membership.coupon');
         Route::post('/membership/checkout', 'Front\CheckoutController@checkout')->name('front.membership.checkout');
         Route::post('/payment/instructions', 'Front\FrontendController@paymentInstruction')->name('front.payment.instructions');
@@ -916,6 +913,7 @@ Route::fallback(function () {
 //});
 
 $parsedUrl = parse_url(url()->current());
+
 // dd($parsedUrl);
 // Output:
 // array:3 [▼
@@ -944,15 +942,17 @@ if (array_key_exists('host', $parsedUrl)) {
     }
 }
 
+
 Route::group(['domain' => $domain, 'prefix' => $prefix], function () {
 
-    Route::get('success',function(){
+
+    Route::get('success', function () {
         return view('user-front.online-success');
     });
     // customer start
-    Route::post('/checkout', 'Front\UsercheckoutController@userCheckout')->name('customer.checkout');
-    Route::get('/checkout/payment', 'Front\UsercheckoutController@checkoutFinal')->name('customer.payment');
-    Route::post('/appointment/checkout', 'Front\UsercheckoutController@checkout')->name('front.user.appointment.checkout');
+    Route::post('/checkout', 'Front\UsercheckoutController@userCheckout')->name('customer.checkout')->middleware('userWebsiteLang');
+    Route::get('/checkout/payment', 'Front\UsercheckoutController@checkoutFinal')->name('customer.payment')->middleware('userWebsiteLang');
+    Route::post('/appointment/checkout', 'Front\UsercheckoutController@checkout')->name('front.user.appointment.checkout')->middleware('userWebsiteLang');
     // payment for appointment start
     Route::prefix('appointment')->group(function () {
         Route::get('/online/success/{appointment}', 'Front\UsercheckoutController@customerSuccess')->name('customer.success.page');
@@ -979,7 +979,7 @@ Route::group(['domain' => $domain, 'prefix' => $prefix], function () {
     // payment for appointment end
 
     // user redirect to dashboard route
-    Route::prefix('/user')->middleware(['auth:customer', 'activeCustomer'])->group(function () {
+    Route::prefix('/user')->middleware(['auth:customer', 'activeCustomer', 'userWebsiteLang'])->group(function () {
         // customer checkout start
         Route::get('/dashboard', 'Front\CustomerController@redirectToDashboard')->name('customer.dashboard');
         Route::get('/change-password',  'Front\CustomerController@changePassword')->name('customer.change_password');
@@ -995,8 +995,8 @@ Route::group(['domain' => $domain, 'prefix' => $prefix], function () {
         Route::post('/update-profile', 'Front\CustomerController@updateProfile')->name('customer.update_profile');
         Route::get('/logout',  'Front\CustomerController@logoutSubmit')->name('customer.logout');
     });
-    Route::prefix('/user')->middleware(['guest:customer'])->group(function () {
-        // customer checkout end
+    Route::prefix('/user')->middleware(['guest:customer', 'userWebsiteLang'])->group(function () {
+
         // user redirect to login page route
         Route::get('/login',  'Front\CustomerController@login')->name('customer.login');
         // user login submit route
@@ -1030,7 +1030,7 @@ Route::group(['domain' => $domain, 'prefix' => $prefix], function () {
         Route::get('/experience', 'Front\FrontendController@userExperience')->name('front.user.experience');
     });
 
-    Route::group(['middleware' => ['routeAccess:Contact']], function () {
+    Route::group(['middleware' => ['routeAccess:Contact', 'userWebsiteLang']], function () {
         Route::get('/contact', 'Front\FrontendController@userContact')->name('front.user.contact');
         Route::post('/contact/message', 'Front\FrontendController@contactMessage')->name('front.contact.message');
     });
@@ -1042,7 +1042,7 @@ Route::group(['domain' => $domain, 'prefix' => $prefix], function () {
         Route::get('/blogs', 'Front\FrontendController@userBlogs')->name('front.user.blogs');
         Route::get('/blog/{slug}/{id}', 'Front\FrontendController@userBlogDetail')->name('front.user.blog.detail');
     });
-    Route::group(['middleware' => ['routeAccess:Appointment']], function () {
+    Route::group(['middleware' => ['routeAccess:Appointment', 'userWebsiteLang']], function () {
         Route::get('/appointment', 'Front\FrontendController@appointment')->name('front.user.appointment');
         Route::get('/appointment/form/{cat?}', 'Front\FrontendController@appointmentForm')->name('front.user.appointment.form');
         Route::post('/appointment/booking/step1', 'Front\FrontendController@appointmentBookingStep1')->name('front.user.appointment.booking.step1');

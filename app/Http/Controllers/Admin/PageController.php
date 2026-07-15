@@ -29,21 +29,31 @@ class PageController extends Controller
 
     public function store(Request $request)
     {
+
         $slug = make_slug($request->name);
 
-        $messages = [
-            'language_id.required' => 'The language field is required',
-        ];
 
         $rules = [
             'language_id' => 'required',
             'name' => 'required',
             'title' => 'required',
-            'body' => 'required',
             'status' => 'required',
+            'body' => [
+                'required',
+                'string',
+                function ($attribute, $value, $fail) {
+                    // Sanitize the message for validation
+                    $sanitizedMessage = strip_tags(trim($value));
+
+                    // Check if the sanitized message is empty
+                    if (empty($sanitizedMessage)) {
+                        $fail(__('The message field cannot be empty') . '.');
+                    }
+                },
+            ],
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -77,8 +87,20 @@ class PageController extends Controller
         $rules = [
             'name' => 'required',
             'title' => 'required',
-            'body' => 'required',
-            'status' => 'required'
+            'status' => 'required',
+            'body' => [
+                'required',
+                'string',
+                function ($attribute, $value, $fail) {
+                    // Sanitize the message for validation
+                    $sanitizedMessage = strip_tags(trim($value));
+
+                    // Check if the sanitized message is empty
+                    if (empty($sanitizedMessage)) {
+                        $fail(__('The message field cannot be empty') . '.');
+                    }
+                },
+            ],
         ];
 
         $validator = Validator::make($request->all(), $rules);

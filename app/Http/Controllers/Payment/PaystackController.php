@@ -106,7 +106,7 @@ class PaystackController extends Controller
                 ];
                 $mailer->mailFromAdmin($data);
 
-                session()->flash('success', __('successful_payment'));
+                session()->flash('success', __('successful payment'));
                 Session::forget('request');
                 Session::forget('paymentFor');
                 return redirect()->route('success.page');
@@ -140,7 +140,7 @@ class PaystackController extends Controller
                 $mailer->mailFromAdmin($data);
 
 
-                session()->flash('success', __('successful_payment'));
+                session()->flash('success', __('successful payment'));
                 Session::forget('request');
                 Session::forget('paymentFor');
                 return redirect()->route('success.page');

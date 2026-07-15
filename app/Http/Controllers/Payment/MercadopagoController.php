@@ -22,14 +22,17 @@ class MercadopagoController extends Controller
 
     public function __construct()
     {
+        
         $data = PaymentGateway::whereKeyword('mercadopago')->first();
         $paydata = $data->convertAutoData();
+      
         $this->access_token = $paydata['token'];
         $this->sandbox = $paydata['sandbox_check'];
     }
 
     public function paymentProcess(Request $request, $_amount, $_success_url, $_cancel_url, $email, $_title, $_description, $bex)
     {
+        
         $return_url = $_success_url;
         $cancel_url = $_cancel_url;
         $notify_url = $_success_url;
@@ -58,10 +61,12 @@ class MercadopagoController extends Controller
             'auto_return' => 'approved',
 
         ];
+       
 
         $httpHeader = [
             "Content-Type: application/json",
         ];
+       
         $url = "https://api.mercadopago.com/checkout/preferences?access_token=".$this->access_token;
         $opts = [
             CURLOPT_URL => $url,
@@ -76,7 +81,9 @@ class MercadopagoController extends Controller
         curl_setopt_array($curl, $opts);
         $response = curl_exec($curl);
         $payment = json_decode($response, true);
+        
         $err = curl_error($curl);
+        
         curl_close($curl);
 
 
@@ -85,6 +92,7 @@ class MercadopagoController extends Controller
         Session::put('cancel_url', $_cancel_url);
 
         if ($this->sandbox == 1) {
+           
             return redirect($payment['sandbox_init_point']);
         } else {
             return redirect($payment['init_point']);
@@ -122,6 +130,7 @@ class MercadopagoController extends Controller
 
     public function successPayment(Request $request)
     {
+
         $requestData = Session::get('request');
         if (session()->has('lang')) {
             $currentLang = Language::where('code', session()->get('lang'))->first();
@@ -169,7 +178,7 @@ class MercadopagoController extends Controller
                 ];
                 $mailer->mailFromAdmin($data);
 
-                session()->flash('success', __('successful_payment'));
+                session()->flash('success', __('successful payment'));
                 Session::forget('request');
                 Session::forget('paymentFor');
                 return redirect()->route('success.page');
@@ -202,7 +211,7 @@ class MercadopagoController extends Controller
                 ];
                 $mailer->mailFromAdmin($data);
 
-                session()->flash('success', __('successful_payment'));
+                session()->flash('success', __('successful payment'));
                 Session::forget('request');
                 Session::forget('paymentFor');
                 return redirect()->route('success.page');

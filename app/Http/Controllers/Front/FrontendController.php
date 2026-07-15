@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers\Front;
 
-require_once __DIR__.'/../../../../vendor/Transliterator/Transliterator.php';
-require_once __DIR__.'/../../../../vendor/vcard/VCard.php';
+require_once __DIR__ . '/../../../../vendor/Transliterator/Transliterator.php';
+require_once __DIR__ . '/../../../../vendor/vcard/VCard.php';
 
-use App\Models\BasicSetting;
-use App\Models\Menu;
 use Config;
 use Validator;
 use Carbon\Carbon;
@@ -47,6 +45,7 @@ use Illuminate\Support\Facades\Session;
 use App\Http\Helpers\UserPermissionHelper;
 use App\Models\User\Language as UserLanguage;
 use App\Models\User\UserDay;
+use App\Models\User\UserOfflinePaymentGateway;
 
 class FrontendController extends Controller
 {
@@ -66,9 +65,14 @@ class FrontendController extends Controller
 
     public function index()
     {
+        $currentLang = null;
+
         if (session()->has('lang')) {
             $currentLang = Language::where('code', session()->get('lang'))->first();
-        } else {
+        }
+
+        // If $lang is still null, fallback to the default language
+        if (is_null($currentLang)) {
             $currentLang = Language::where('is_default', 1)->first();
         }
         $lang_id = $currentLang->id;
@@ -124,7 +128,6 @@ class FrontendController extends Controller
         $be = BasicExtended::select('package_features')->firstOrFail();
         $allPfeatures = $be->package_features ? $be->package_features : "[]";
         $data['allPfeatures'] = json_decode($allPfeatures, true);
-
         return view('front.index', $data);
     }
 
@@ -143,8 +146,7 @@ class FrontendController extends Controller
         $subsc = new Subscriber;
         $subsc->email = $request->email;
         $subsc->save();
-
-        return "success";
+        return response()->json(['message' => __('You are subscribed successfully')], 200);
     }
 
     public function loginView()
@@ -186,7 +188,6 @@ class FrontendController extends Controller
 
     public function step2(Request $request)
     {
-
 
         $data = $request->session()->get('data');
 
@@ -265,6 +266,7 @@ class FrontendController extends Controller
     // blog section start
     public function blogs(Request $request)
     {
+
         if (session()->has('lang')) {
             $currentLang = Language::where('code', session()->get('lang'))->first();
         } else {
@@ -294,6 +296,7 @@ class FrontendController extends Controller
             ->when($currentLang, function ($query, $currentLang) {
                 return $query->where('language_id', $currentLang->id);
             })->orderBy('serial_number', 'ASC')->paginate(3);
+
         return view('front.blogs', $data);
     }
 
@@ -310,6 +313,8 @@ class FrontendController extends Controller
 
         $data['blog'] = Blog::findOrFail($id);
         $data['bcats'] = Bcategory::where('status', 1)->where('language_id', $lang_id)->orderBy('serial_number', 'ASC')->get();
+
+
         return view('front.blog-details', $data);
     }
 
@@ -350,7 +355,6 @@ class FrontendController extends Controller
 
     public function users(Request $request)
     {
-
 
         if (session()->has('lang')) {
             $currentLang = Language::where('code', session()->get('lang'))->first();
@@ -444,7 +448,8 @@ class FrontendController extends Controller
 
 
         $data['home_text'] = User\HomePageText::query()->where([
-            ['user_id', $user->id], ['language_id', $userCurrentLang->id]
+            ['user_id', $user->id],
+            ['language_id', $userCurrentLang->id]
         ])->first();
         $data['portfolios'] = $user->portfolios()->where('language_id', $userCurrentLang->id)->where('featured', 1)->orderBy('serial_number', 'ASC')->get() ?? collect([]);
         $data['portfolio_categories'] = $user->portfolioCategories()
@@ -535,14 +540,19 @@ class FrontendController extends Controller
         $offline = OfflineGateway::where('name', $request->name)
             ->select('short_description', 'instructions', 'is_receipt')
             ->first();
+            // dd($offline);
         return response()->json([
             'description' => $offline->short_description,
-            'instructions' => $offline->instructions, 'is_receipt' => $offline->is_receipt
+            'instructions' => $offline->instructions,
+            'is_receipt' => $offline->is_receipt
         ]);
     }
 
     public function contactMessage($domain, Request $request)
     {
+        $user = getUser();
+        $keywords = getUserLanguageKeywords($user);
+
         $rules = [
             'fullname' => 'required',
             'email' => 'required|email:rfc,dns',
@@ -550,27 +560,43 @@ class FrontendController extends Controller
             'message' => 'required'
         ];
 
+        $messages = [
+            'fullname.required' => $keywords['fullname_required'] ?? __('Full Name is required') . '.',
+            'email.required' => $keywords['email_required'] ?? __('Email is required') . '.',
+            'email.email' => $keywords['email_invalid'] ?? __('Please enter a valid email address') . '.',
+            'subject.required' => $keywords['subject_required'] ?? __('Subject is required') . '.',
+            'message.required' => $keywords['message_required'] ?? __('Message is required') . '.',
+        ];
 
-        $request->validate($rules);
 
+        $request->validate($rules, $messages);
 
         if (!empty($request->type) && $request->type == 'vcard') {
+
             $data['toMail'] = $request->to_mail;
             $data['toName'] = $request->to_name;
         } else {
+
             $toUser = User::query()->findOrFail($request->id);
+
             $data['toMail'] = $toUser->email;
             $data['toName'] = $toUser->username;
         }
+
+
         $data['subject'] = $request->subject;
         $data['body'] = "<div>$request->message</div><br>
                          <strong>For further contact with the enquirer please use the below information:</strong><br>
                          <strong>Enquirer Name:</strong> $request->fullname <br>
                          <strong>Enquirer Mail:</strong> $request->email <br>
                          ";
+
         $mailer = new MegaMailer();
         $mailer->mailContactMessage($data);
-        Session::flash('success', 'Mail sent successfully');
+
+        $message = isset($keywords['Mail_sent_successfully']) ? $keywords['Mail_sent_successfully'] . '!' : __('Mail sent successfully!');
+        Session::flash('success',  $message);
+
         return back();
     }
 
@@ -584,41 +610,49 @@ class FrontendController extends Controller
         ];
 
         $bs = BS::select('is_recaptcha')->first();
-
         if ($bs->is_recaptcha == 1) {
             $rules['g-recaptcha-response'] = 'required|captcha';
         }
         $messages = [
-            'g-recaptcha-response.required' => 'Please verify that you are not a robot.',
-            'g-recaptcha-response.captcha' => 'Captcha error! try again later or contact site admin.',
+            'g-recaptcha-response.required' => __('Please verify that you are not a robot') . '.',
+            'g-recaptcha-response.captcha' => __('Captcha error') . '! ' . __('try again later or contact site admin') . '.',
         ];
 
         $request->validate($rules, $messages);
-
-
         $be =  BE::firstOrFail();
         $from = $request->email;
         $to = $be->to_mail;
         $subject = $request->subject;
         $message = $request->message;
-
         try {
-
             $mail = new PHPMailer(true);
-            $mail->setFrom($from, $request->name);
-            $mail->addAddress($to);     // Add a recipient
 
-            // Content
-            $mail->isHTML(true);  // Set email format to HTML
+            // SMTP Configuration
+            $mail->isSMTP();
+            $mail->Host = $be->smtp_host;
+            $mail->SMTPAuth = true;
+            $mail->Username = $be->smtp_username;
+            $mail->Password = $be->smtp_password;
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+            $mail->Port = 587;
+
+            // Set From and To addresses
+            $mail->setFrom($from, $request->name);
+            $mail->addAddress($to);
+            // Email content
+            $mail->isHTML(true);
             $mail->Subject = $subject;
             $mail->Body    = $message;
+            $mail->CharSet = "UTF-8";
 
+            // Send the email
             $mail->send();
+            Session::flash('success', __('Message sent successfully'));
         } catch (\Exception $e) {
+
             Session::flash('success', $e->getMessage());
         }
 
-        Session::flash('success', 'Message sent successfully');
         return back();
     }
 
@@ -937,22 +971,34 @@ class FrontendController extends Controller
     {
 
         $user = getUser();
+        $keywords = getUserLanguageKeywords($user);
+
         $id = $user->id;
         if (empty($request->category_id)) {
             $data['inputs'] = FormInput::where('user_id', $id)->where('category_id', null)->get();
         } else {
             $data['inputs'] = FormInput::where('user_id', $id)->where('category_id', $request->category_id)->get();
         }
+
         $fields = [];
         $messages = [];
         $rules = [];
         $rules['name'] = 'required';
         $rules['email'] = 'required';
-        $messages['name.required'] = 'The name field is required';;
-        $messages['email.required'] = 'The email field is required';;
+
+        // Custom messages for name and email required fields
+        $messages['name.required'] = $keywords['name_required'] ?? __('The name field is required') . '.';
+        $messages['email.required'] = $keywords['email_required'] ?? __('The email field is required') . '.';
+
         foreach ($data['inputs'] as $input) {
             if ($input->required == 1) {
                 $rules["$input->name"] = 'required';
+
+
+                $label = str_replace('_', ' ', $input->name);
+                $formInputMessage = ($keywords['the'] ?? __('The')) . ' ' . $label . ' ' . ($keywords['field_is_required'] ?? __('field is required')) . '.';
+
+                $messages[$input->name . '.required'] = $formInputMessage;
             }
             // check if input type is 3, then check for minimum 1 selected
             if ($input->type == 3) {
@@ -963,16 +1009,25 @@ class FrontendController extends Controller
                 if ($request->hasFile("$input->name")) {
                     $ext = $request->file("$input->name")->getClientOriginalExtension();
                     $allowedExts = explode(',', $request->file_extensions);
+
+                    $onlyText = $keywords['only'] ?? __('Only');
+                    $filesAreAllowedText = $keywords['files_are_allowed'] ?? __('files are allowed');
+
                     $rules["$input->name"] = [
-                        function ($attribute, $value, $fail) use ($allowedExts, $ext, $request) {
+                        function ($attribute, $value, $fail) use ($allowedExts, $ext, $request, $keywords, $onlyText, $filesAreAllowedText) {
                             if (!in_array($ext, $allowedExts)) {
-                                $fail("Only " . $request->file_extensions . " files are allowed");
+                                $fail($onlyText . ' ' . $request->file_extensions . ' ' . $filesAreAllowedText);
                             }
                         }
                     ];
                 };
             }
-            $messages[$input->name . '.required'] = 'The ' . str_replace("_", " ", $input->name) . ' field is required';
+
+            $label = str_replace('_', ' ', $input->name);
+            $formInputMessage = ($keywords['the'] ?? __('The')) . ' ' . $label . ' ' . ($keywords['field_is_required'] ?? __('field is required')) . '.';
+
+            $messages[$input->name . '.required'] = $formInputMessage;
+
             $in_name = $input->name;
             // if the input is file, then move it to 'files' folder
             if ($input->type == 5) {
@@ -1034,6 +1089,7 @@ class FrontendController extends Controller
 
     public function appointmentBookingStep2($domain)
     {
+
         $user = getUser();
 
         $data['user'] = $user;
@@ -1061,7 +1117,6 @@ class FrontendController extends Controller
             $data['folder'] = "profile";
         }
 
-
         // get today
         $data['today'] = date('Y-m-d');
         // get toDay Name
@@ -1072,14 +1127,13 @@ class FrontendController extends Controller
             ->where('date', date('m/d/Y'))->first();
         // check if todays is weekend.
         $isWeekend =  UserDay::where('day', $day)->where('user_id', $user->id)->first();
+
         $data['timeSlots']  = [];
         // if today is not holiday get todays timeslots
-        if (empty($holidays) && ($isWeekend->weekend == 0)) {
+        if (empty($holidays) && ($isWeekend && $isWeekend->weekend == 0)) {
             // get toDay's timeslots
             $data['timeSlots'] = UserTimeSlot::where('user_id', $user->id)->where('day', $day)->get();
-            // return $timeSlots;
         }
-        // dd($data);
         return view('user.profile-common.appointment-booking', $data);
     }
     public function getTimeSlot($domain, Request $request)
@@ -1267,7 +1321,7 @@ class FrontendController extends Controller
                 session()->put('user_lang', $userCurrentLang->code);
             }
         } else {
-            $userCurrentLang = UserLanguage::where('is_default', 1)->where('user_id', $user->id)->first();
+            $userCurrentLang = Language::where('is_default', 1)->first();
         }
 
         $data['home_text'] = User\HomePageText::query()
@@ -1295,6 +1349,7 @@ class FrontendController extends Controller
     public function changeUserLanguage(Request $request, $domain)
     {
         session()->put('user_lang', $request->code);
+        app()->setlocale($request->code);
         return redirect()->route('front.user.detail.view', $domain);
     }
 

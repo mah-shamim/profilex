@@ -1,4 +1,15 @@
 @extends('admin.layout')
+@if (Session::has('admin_lang'))
+    @php
+        $admin_lang = Session::get('admin_lang');
+        $cd = str_replace('admin_', '', $admin_lang);
+        $default = \App\Models\Language::where('code', $cd)->first();
+    @endphp
+@else
+    @php
+        $default = \App\Models\Language::where('is_default', 1)->first();
+    @endphp
+@endif
 
 @section('content')
   <div class="page-header">
@@ -64,38 +75,38 @@
                         <tr>
                           <td>{{ $loop->iteration }}</td>
                           <td >
-                              {{ $template->email_type }}
+                              {{ __($template->email_type) }}
                               @if ($template->email_type == 'custom_domain_connected')
                                 <p class="mb-0">
-                                    <small class="text-secondary">(After Admin connects a custom domain with server & change the status to 'connected' for that domain request)</small>
+                                    <small class="text-secondary">{{ '(' .__("After Admin connects a custom domain with server & change the status to 'connected' for that domain request") . ')' }}</small>
                                 </p>
                               @endif
                               @if ($template->email_type == 'custom_domain_rejected')
                                 <p class="mb-0">
-                                    <small class="text-secondary">(After Admin change the status to 'rejected' for a custom domain request)</small>
+                                    <small class="text-secondary">{{'(' . __("After Admin change the status to 'rejected' for a custom domain request") . ')' }}</small>
                                 </p>
                               @endif
                               @if ($template->email_type == 'registration_with_premium_package')
                                 <p class="mb-0">
-                                    <small class="text-secondary">(After user registers with a premium package using online payment gateway)</small>
+                                    <small class="text-secondary">{{ '('.__("After user registers with a premium package using online payment gateway"). ')' }}</small>
                                 </p>
                               @endif
                               @if ($template->email_type == 'registration_with_trial_package')
                                 <p class="mb-0">
-                                    <small class="text-secondary">(After user registers with a trial package)</small>
+                                    <small class="text-secondary">{{ '('. __("After user registers with a trial package") .')' }}</small>
                                 </p>
                               @endif
                               @if ($template->email_type == 'registration_with_free_package')
                                 <p class="mb-0">
-                                    <small class="text-secondary">(After user registers with a free package)</small>
+                                    <small class="text-secondary">{{ '('. __("After user registers with a free package") .')' }}</small>
                                 </p>
                               @endif
                           </td>
-                          <td>{{ $template->email_subject }}</td>
+                          <td>{{ __($template->email_subject) }}</td>
                           <td>
                             <a
                               class="btn btn-secondary btn-sm"
-                              href="{{ route('admin.edit_mail_template', ['id' => $template->id]) }}"
+                              href="{{ route('admin.edit_mail_template', ['id' => $template->id, 'language' => $default->code]) }}"
                             >
                               <span class="btn-label">
                                 <i class="fas fa-edit"></i>

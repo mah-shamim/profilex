@@ -26,7 +26,7 @@
                         $designations = explode(",",$home_text->designation ?? "");
                         @endphp
                         @if (!empty($designations))
-                        <h3>{{$keywords["I am"] ?? "I am"}} <span id="typed"></span></h3>
+                        <h3>{{$keywords["I_am"] ?? "I am"}} <span id="typed"></span></h3>
                         <div class="type-string">
                             @foreach($designations as $designation)
                             <p>{{$designation}}</p>

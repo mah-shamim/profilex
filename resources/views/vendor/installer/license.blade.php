@@ -35,7 +35,7 @@
                     <label for="email">
                         Email Address
                     </label>
-                    <input type="text" name="email" id="email" value="" placeholder="Enter random Mail Address" />
+                    <input type="text" name="email" id="email" value="" placeholder="Your Mail Address" />
                     <p>This Mail Address will be used to inform you about Urgent Notices, Announcements, Offers / Sales etc...</p>
                     @if ($errors->has('email'))
                         <span class="error-block">
@@ -49,7 +49,7 @@
                     <label for="username">
                         Envato Username
                     </label>
-                    <input type="text" name="username" id="username" value="" placeholder="Enter random value" />
+                    <input type="text" name="username" id="username" value="" placeholder="Username of Your Envato Account" />
                     @if ($errors->has('username'))
                         <span class="error-block">
                             <i class="fa fa-fw fa-exclamation-triangle" aria-hidden="true"></i>
@@ -62,7 +62,7 @@
                     <label for="purchase_code">
                         Purchase Code
                     </label>
-                    <input type="text" name="purchase_code" id="purchase_code" value="" placeholder="Enter random value" />
+                    <input type="text" name="purchase_code" id="purchase_code" value="" placeholder="Your Item Purchase Code" />
                     @if ($errors->has('purchase_code'))
                         <span class="error-block">
                             <i class="fa fa-fw fa-exclamation-triangle" aria-hidden="true"></i>

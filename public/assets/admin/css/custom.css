@@ -1,3 +1,6 @@
+.rtl {
+    direction: rtl !important;
+}
 .wrapper .pignose-calendar .icon-arrow-left, .wrapper .pignose-calendar .icon-arrow-right{
     font-family: 'Font Awesome 5 Solid' !important;
 }

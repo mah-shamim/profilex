@@ -22,7 +22,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Appointment_Settings'] ?? __('Appointment Settings') }}</h4>
+        <h4 class="page-title">{{ __('Appointment Settings') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -34,13 +34,13 @@
             </li>
             <li class="nav-item">
                 <a href="{{ route('user.forminput') . '?language=' . request('language') }}">
-                    {{ $keywords['Form_Builder'] ?? __('Form Builder') }}</a>
+                    {{ __('Form Builder') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Edit'] ?? __('Edit') }}</a>
+                <a href="#">{{ __('Edit') }}</a>
             </li>
         </ul>
     </div>
@@ -51,11 +51,11 @@
             <div class="card-title">
                 <div class="row">
                     <div class="col-lg-6">
-                        {{ $keywords['Edit_Input'] ?? __('Edit Input') }}
+                        {{ __('Edit Input') }}
                     </div>
                     <div class="col-lg-6 text-right">
                         <a class="btn btn-primary"
-                            href="{{ route('user.forminput', ['id' => $input->category_id]) . '?language=' . request()->input('language') }}">{{ $keywords['Back'] ?? __('Back') }}</a>
+                            href="{{ route('user.forminput', ['id' => $input->category_id]) . '?language=' . request()->input('language') }}">{{ __('Back') }}</a>
                     </div>
                 </div>
             </div>
@@ -72,24 +72,24 @@
                         <input type="hidden" name="type" value="{{ $input->type }}">
 
                         <div class="form-group">
-                            <label>{{ $keywords['Required'] ?? __('Required') }}</label>
+                            <label>{{__('Required') }}</label>
                             <div class="selectgroup w-100">
                                 <label class="selectgroup-item">
                                     <input type="radio" name="required" value="1" class="selectgroup-input"
                                         {{ $input->required == 1 ? 'checked' : '' }}>
-                                    <span class="selectgroup-button">{{ $keywords['Yes'] ?? __('Yes') }}</span>
+                                    <span class="selectgroup-button">{{ __('Yes') }}</span>
                                 </label>
                                 <label class="selectgroup-item">
                                     <input type="radio" name="required" value="0" class="selectgroup-input"
                                         {{ $input->required == 0 ? 'checked' : '' }}>
-                                    <span class="selectgroup-button">{{ $keywords['No'] ?? __('No') }}</span>
+                                    <span class="selectgroup-button">{{ __('No') }}</span>
                                 </label>
                             </div>
                             <p id="errrequired" class="mb-0 text-danger em"></p>
                         </div>
                         <div class="form-group">
                             <label
-                                for=""><strong>{{ $keywords['Label_Name'] ?? __('Label Name') }}</strong></label>
+                                for=""><strong>{{ __('Label Name') }}</strong></label>
                             <div class="">
                                 <input type="text" class="form-control" name="label" value="{{ $input->label }}">
                             </div>
@@ -98,7 +98,7 @@
                         @if ($input->type != 3 && $input->type != 5)
                             <div class="form-group">
                                 <label
-                                    for=""><strong>{{ $keywords['Placeholder'] ?? __('Placeholder') }}</strong></label>
+                                    for=""><strong>{{ __('Placeholder') }}</strong></label>
                                 <div class="">
                                     <input type="text" class="form-control" name="placeholder"
                                         value="{{ $input->placeholder }}">
@@ -109,21 +109,21 @@
                         @if ($input->type == 5)
                             <div class="form-group">
                                 <label
-                                    for=""><strong>{{ $keywords['file_extensions'] ?? __('File Extensions') }}</strong></label>
+                                    for=""><strong>{{  __('File Extensions') }}</strong></label>
                                 <input type="text" class="form-control" name="file_extensions" data-role="tagsinput"
                                     value="{{ $input->file_extensions }}"
-                                    placeholder="{{ __('use comma to separate extensions.') }}">
+                                    placeholder="{{ __('use comma to separate extensions') . '.' }}">
                                 <p id="errextensions" class="mb-0 text-danger em"></p>
                             </div>
                         @endif
                         @if ($input->type == 2 || $input->type == 3)
                             <div class="form-group">
-                                <label for=""><strong>{{ $keywords['Options'] ?? __('Options') }}</strong></label>
+                                <label for=""><strong>{{  __('Options') }}</strong></label>
                                 <div class="row mb-2 counterrow" v-for="n in counter" :id="'counterrow' + n">
                                     <div class="col-md-11">
                                         <input class="form-control optionin" type="text" name="options[]"
                                             :value="names[n - 1]"
-                                            placeholder="{{ $keywords['Option_label'] ?? __('Option label') }}">
+                                            placeholder="{{ __('Option label') }}">
                                     </div>
                                     <div class="col-md-1">
                                         <button type="button" class="btn btn-danger btn-sm  text-white"
@@ -132,14 +132,14 @@
                                 </div>
                                 <button type="button" class="btn btn-success btn-sm text-white" @click="addOption()"><i
                                         class="fa fa-plus"></i>
-                                    {{ $keywords['Add_Option'] ?? __('Add Option') }}</button>
+                                    {{ __('Add Option') }}</button>
                                 <p id="erroptions" class="mb-2 text-danger em"></p>
                                 <p id="erroptions.3" class="mb-2 text-danger em"></p>
                             </div>
                         @endif
                         <div class="text-center form-group">
                             <button id="" data-form="ajaxForm" type="submit"
-                                class="submitBtn btn btn-primary">{{ $keywords['UPDATE_FIELD'] ?? __('UPDATE FIELD') }}</button>
+                                class="submitBtn btn btn-primary">{{ __('UPDATE FIELD') }}</button>
                         </div>
                     </form>
                 </div>

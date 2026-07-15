@@ -23,6 +23,7 @@ class PaymentLogController extends Controller
         ->where('user_id', Auth::user()->id)
         ->orderBy('id', 'DESC')
         ->paginate(10);
+       
         return view('user.payment_log', $data);
     }
 }

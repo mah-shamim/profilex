@@ -22,19 +22,19 @@ class PortfolioController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->has('language')) {
+        $userId = Auth::guard('web')->user()->id;
+        if (session()->has('userDashboardLang')) {
             $lang = Language::where([
-                ['code', $request->language],
-                ['user_id', Auth::id()]
+                ['code', session()->get('userDashboardLang')],
+                ['user_id', $userId]
             ])->first();
-            Session::put('currentLangCode', $request->language);
+            session()->put('currentLangCode', session()->get('userDashboardLang'));
         } else {
             $lang = Language::where([
                 ['is_default', 1],
-                ['user_id', Auth::id()]
-            ])
-                ->first();
-            Session::put('currentLangCode', $lang->code);
+                ['user_id', $userId]
+            ])->first();
+            session()->put('currentLangCode', $lang->code);
         }
         $data['portfolios'] = Portfolio::where([
             ['language_id', '=', $lang->id],
@@ -64,7 +64,7 @@ class PortfolioController extends Controller
                 function ($attribute, $value, $fail) use ($img, $allowedExts) {
                     $ext = $img->getClientOriginalExtension();
                     if (!in_array($ext, $allowedExts)) {
-                        return $fail("Only png, jpg, jpeg images are allowed");
+                        return $fail(__('Only') . ' ' . 'png, jpg, jpeg ' . __('images are allowed'));
                     }
                 },
             ]
@@ -114,14 +114,6 @@ class PortfolioController extends Controller
     {
         $img = $request->file('image');
         $allowedExts = array('jpg', 'png', 'jpeg');
-        $messages = [
-            'user_language_id.required' => 'The language field is required',
-            'title.required' => 'The title field is required',
-            'category.required' => 'The category field is required',
-            'content.required' => 'The content field is required',
-            'serial_number.required' => 'The serial number field is required',
-            'image.required' => 'The image field is required',
-        ];
 
         $slug = make_slug($request->title);
         $rules = [
@@ -136,7 +128,7 @@ class PortfolioController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
@@ -144,7 +136,7 @@ class PortfolioController extends Controller
             'slider_images' => 'required',
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -181,7 +173,7 @@ class PortfolioController extends Controller
             @unlink(public_path('assets/front/img/user/portfolios/' . $exSlider->image));
         }
 
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') .'!');
         return "success";
     }
 
@@ -206,7 +198,7 @@ class PortfolioController extends Controller
     {
 
         if ($portfolio->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', 'Authorization Failed');
+            Session::flash('warning', __('Authorization Failed'));
             return back();
         }
         $data['portfolio'] = $portfolio;
@@ -243,7 +235,7 @@ class PortfolioController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
@@ -271,7 +263,7 @@ class PortfolioController extends Controller
         if (!isset($request->featured)) $input["featured"] = "0";
         $input['content'] = Purifier::clean($request->content);
         $portfolio->update($input);
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully'). '!');
         return "success";
     }
 
@@ -301,7 +293,7 @@ class PortfolioController extends Controller
         }
         @unlink(public_path('assets/front/img/user/portfolios/' . $portfolio->image));
         $portfolio->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 
@@ -317,7 +309,7 @@ class PortfolioController extends Controller
             @unlink(public_path('assets/front/img/user/portfolios/' . $portfolio->image));
             $portfolio->delete();
         }
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully') . '!');
         return "success";
     }
 

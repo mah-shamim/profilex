@@ -18,13 +18,13 @@ class PackageController extends Controller
 {
     public function settings()
     {
-      $data['abe'] = BasicExtended::first();
-      return view('admin.packages.settings', $data);
+        $data['abe'] = BasicExtended::first();
+        return view('admin.packages.settings', $data);
     }
-  
+
     public function updateSettings(Request $request)
     {
-        
+
         $rules = [
             'expiration_reminder' => 'required',
         ];
@@ -37,32 +37,32 @@ class PackageController extends Controller
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
         }
-      $be = BasicExtended::first();
-      $be->expiration_reminder = $request->expiration_reminder;
-      $be->save();
-  
-      $request->session()->flash('success', __('Updated successfully!'));
-      return 'success';
+        $be = BasicExtended::first();
+        $be->expiration_reminder = $request->expiration_reminder;
+        $be->save();
+
+        $request->session()->flash('success', __('Updated successfully!'));
+        return 'success';
     }
     public function features()
     {
-      $be = BasicExtended::first();
-      $features = json_decode($be->package_features, true);
-      $data['features'] = $features;
-      return view('admin.packages.features', $data);
+        $be = BasicExtended::first();
+        $features = json_decode($be->package_features, true);
+        $data['features'] = $features;
+        return view('admin.packages.features', $data);
     }
-  
+
     public function updateFeatures(Request $request)
     {
-      $features = $request->features ? json_encode($request->features) : NULL;
-      $bes = BasicExtended::all();
-      foreach ($bes as $key => $be) {
-          $be->package_features = $features;
-          $be->save();
-      }
-  
-      $request->session()->flash('success', __('Updated successfully!'));
-      return 'success';
+        $features = $request->features ? json_encode($request->features) : NULL;
+        $bes = BasicExtended::all();
+        foreach ($bes as $key => $be) {
+            $be->package_features = $features;
+            $be->save();
+        }
+
+        $request->session()->flash('success', __('Updated successfully!'));
+        return 'success';
     }
 
     /**
@@ -105,21 +105,26 @@ class PackageController extends Controller
      */
     public function store(PackageStoreRequest $request)
     {
+        // dd($request->all());
         try {
             if (!isset($request->featured)) $request["featured"] = "0";
             $features = json_encode($request->features);
-            return DB::transaction(function () use ($request,$features) {
-                Package::create($request->except('features') + [
-                        'slug' => make_slug($request->title),
-                        'features' => $features,
-                    ]);
+
+            if (!isset($request->themes)) $request["themes"] = "0";
+            $themes = json_encode($request->themes);
+
+            return DB::transaction(function () use ($request, $features, $themes) {
+                Package::create($request->except('features', 'themes') + [
+                    'slug' => make_slug($request->title),
+                    'features' => $features,
+                    'themes' => $themes,
+                ]);
                 Session::flash('success', __("Store successfully!"));
                 return "success";
             });
         } catch (\Throwable $e) {
             return $e;
         }
-
     }
 
     /**
@@ -149,7 +154,6 @@ class PackageController extends Controller
             }
             $data['bex'] = $currentLang->basic_extended;
             $data['package'] = Package::query()->findOrFail($id);
-
             return view("admin.packages.edit", $data);
         } catch (ModelNotFoundException $e) {
             return $e;
@@ -166,18 +170,26 @@ class PackageController extends Controller
     public function update(PackageUpdateRequest $request)
     {
         try {
-            if(!array_key_exists('is_trial',$request->all())){
+            if (!array_key_exists('is_trial', $request->all())) {
                 $request['is_trial'] = "0";
                 $request['trial_days'] = 0;
             }
+            if (!isset($request->themes)) $request["themes"] = "0";
+            $themes = json_encode($request->themes);
+
             if (!isset($request->featured)) $request["featured"] = "0";
             $features = json_encode($request->features);
-            return DB::transaction(function () use ($request,$features) {
+
+
+
+
+            return DB::transaction(function () use ($request, $features, $themes) {
                 Package::query()->findOrFail($request->package_id)
-                    ->update($request->except('features') + [
-                            'slug' => make_slug($request->title),
-                            'features' => $features,
-                        ]);
+                    ->update($request->except('features', 'themes') + [
+                        'slug' => make_slug($request->title),
+                        'features' => $features,
+                        'themes' => $themes,
+                    ]);
                 Session::flash('success', __("Updated successfully!"));
                 return "success";
             });

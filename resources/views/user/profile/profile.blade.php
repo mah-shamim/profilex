@@ -76,8 +76,8 @@
                 <div class="col-lg-6">
                     <div class="section-title mb-15">
                         <span
-                            class="span">{{$home_text->about_title ?? 'My Resume'}}</span>
-                        <h2>{{$home_text->about_subtitle ?? 'About Me'}}</h2>
+                            class="span">{{$home_text->about_title ?? $keywords['My Resume']}}</span>
+                        <h2>{{$home_text->about_subtitle ?? $keywords['About Me']}}</h2>
                     </div>
                     <div class="about-content-box">
                         <p>{!! nl2br($home_text->about_content ?? "") !!}</p>
@@ -100,8 +100,8 @@
                 <div class="col-lg-6">
                     <div class="section-title mb-25">
                         <span
-                            class="span">{{$home_text->skills_title ?? __('Skills')}}</span>
-                        <h2>{{$home_text->skills_subtitle ?? __('Technical Skills')}}</h2>
+                            class="span">{{$home_text->skills_title ?? $keywords['Skills']}}</span>
+                        <h2>{{$home_text->skills_subtitle ?? $keywords['Technical Skills']}}</h2>
                     </div>
                     <div class="skills-content-box">
                         <p>{!! nl2br($home_text->skills_content ?? "") !!}</p>
@@ -138,8 +138,8 @@
                 <div class="col-lg-8">
                     <div class="section-title mb-30">
                         <span
-                            class="span">{{$home_text->service_title ?? __('Services')}}</span>
-                        <h2>{{$home_text->service_subtitle ?? __('What I Do ?')}}</h2>
+                            class="span">{{$home_text->service_title ?? $keywords['Services']}}</span>
+                        <h2>{{$home_text->service_subtitle ?? $keywords['What I Do'] . '?'}}</h2>
                     </div>
                 </div>
             </div>
@@ -178,8 +178,8 @@
                 <div class="col-lg-6">
                     <div class="section-title mb-30">
                         <span
-                            class="span">{{$home_text->experience_title ?? __('Experience')}}</span>
-                        <h2>{{$home_text->experience_subtitle ?? __('Experience')}}</h2>
+                            class="span">{{$home_text->experience_title ?? $keywords['Experience']}}</span>
+                        <h2>{{$home_text->experience_subtitle ?? $keywords['Experience']}}</h2>
                     </div>
                 </div>
             </div>
@@ -257,8 +257,8 @@
                 <div class="col-lg-6">
                     <div class="section-title mb-40">
                         <span
-                            class="span">{{$home_text->achievement_title ??__('Achievements')}}</span>
-                        <h2>{{$home_text->achievement_subtitle ?? __('Achievements')}}</h2>
+                            class="span">{{$home_text->achievement_title ?? $keywords['Achievements']}}</span>
+                        <h2>{{$home_text->achievement_subtitle ?? $keywords['Achievements']}}</h2>
                     </div>
                 </div>
             </div>
@@ -288,8 +288,8 @@
                 <div class="col-lg-8">
                     <div class="section-title mb-35">
                         <span
-                            class="span">{{$home_text->portfolio_title ?? __('Portfolios')}}</span>
-                        <h2>{{$home_text->portfolio_subtitle ??  __('Portfolios')}}</h2>
+                            class="span">{{$home_text->portfolio_title ?? $keywords['Portfolios']}}</span>
+                        <h2>{{$home_text->portfolio_subtitle ?? $keywords['Portfolios']}}</h2>
                     </div>
                 </div>
             </div>
@@ -333,8 +333,8 @@
                 <div class="col-lg-8">
                     <div class="section-title mb-30">
                         <span
-                            class="span">{{$home_text->testimonial_title ?? __('Testimonials')}}</span>
-                        <h2>{{$home_text->testimonial_subtitle ?? __('Testimonials')}}</h2>
+                            class="span">{{$home_text->testimonial_title ?? $keywords['Testimonials']}}</span>
+                        <h2>{{$home_text->testimonial_subtitle ?? $keywords['Testimonials']}}</h2>
                     </div>
                 </div>
             </div>
@@ -371,8 +371,8 @@
                 <div class="col-lg-8">
                     <div class="section-title mb-35">
                         <span
-                            class="span">{{$home_text->blog_title ?? __('Blogs')}}</span>
-                        <h2>{{$home_text->blog_subtitle ?? "Blogs"}}</h2>
+                            class="span">{{$home_text->blog_title ?? $keywords['Blogs']}}</span>
+                        <h2>{{$home_text->blog_subtitle ?? $keywords['Blogs']}}</h2>
                     </div>
                 </div>
             </div>
@@ -412,8 +412,8 @@
                 <div class="col-lg-6">
                     <div class="section-title mb-45">
                         <span
-                            class="span">{{$home_text->contact_title ??  __('Get in touch')}}</span>
-                        <h2>{{$home_text->contact_subtitle ?? __('Get in touch')}}</h2>
+                            class="span">{{$home_text->contact_title ??  $keywords['Get in touch']}}</span>
+                        <h2>{{$home_text->contact_subtitle ?? $keywords['Get in touch']}}</h2>
                     </div>
                 </div>
             </div>

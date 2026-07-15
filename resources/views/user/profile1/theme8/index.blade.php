@@ -86,9 +86,9 @@
                 <div class="col-lg-6 col-md-10">
                     <div class="about-text">
                         <div class="section-heading mb-25">
-                            <span class="tagline">{{ $home_text->about_title ?? 'My Resume' }}</span>
+                            <span class="tagline">{{ $home_text->about_title ?? $keywords['My Resume'] }}</span>
                             <h2 class="title">
-                                {{ $home_text->about_subtitle ?? 'About Me' }}
+                                {{ $home_text->about_subtitle ?? $keywords['About Me'] }}
                             </h2>
                         </div>
                         <p>{!! nl2br($home_text->about_content ?? '') !!}</p>
@@ -103,8 +103,8 @@
         <section class="skill-section lazy" data-bg="{{ asset('assets/front/css/profile/theme6-8/skill-bg.jpg') }}">
             <div class="container">
                 <div class="section-heading heading-white text-center text-xl-center mb-15">
-                    <span class="tagline">{{ $home_text->skills_subtitle ?? __('Technical Skills') }}</span>
-                    <h2 class="title">{{ $home_text->skills_subtitle ?? __('Technical Skills') }}</h2>
+                    <span class="tagline">{{ $home_text->skills_subtitle ?? $keywords['Skills'] }}</span>
+                    <h2 class="title">{{ $home_text->skills_subtitle ?? $keywords['Technical Skills'] }}</h2>
                 </div>
                 <div class="row justify-content-xl-start justify-content-center">
                     @foreach ($skills as $skill)
@@ -133,8 +133,8 @@
         <section class="service-section section-gap bg-grey-color" id="services">
             <div class="container">
                 <div class="section-heading text-center mb-20">
-                    <span class="tagline">{{ $home_text->service_title ?? __('Services') }}</span>
-                    <h2 class="title">{{ $home_text->service_subtitle ?? __('What I Do ?') }}</h2>
+                    <span class="tagline">{{ $home_text->service_title ?? $keywords['Services'] }}</span>
+                    <h2 class="title">{{ $home_text->service_subtitle ?? $keywords['What I Do'] . '?' }}</h2>
                 </div>
                 <div class="services-loop">
                     <div class="row justify-content-center">
@@ -172,9 +172,9 @@
             <div class="container">
                 <div class="section-heading text-center mb-50">
                     <div class="tagline">
-                        {{ !empty($home_text->experience_title) ? $home_text->experience_title : __('RESUME') }}</div>
+                        {{ !empty($home_text->experience_title) ? $home_text->experience_title : $keywords['My Resume'] }}</div>
                     <h2 class="title">
-                        {{ !empty($home_text->experience_subtitle) ? $home_text->experience_subtitle : __('Experience') }}
+                        {{ !empty($home_text->experience_subtitle) ? $home_text->experience_subtitle :  $keywords['Experience'] }}
                     </h2>
                 </div>
                 <div class="resume-wrapper">
@@ -272,9 +272,9 @@
             <div class="container">
                 <div class="section-heading text-center mb-40">
                     <span
-                        class="tagline">{{ !empty($home_text->portfolio_title) ? $home_text->portfolio_title : __('Portfolios') }}</span>
+                        class="tagline">{{ !empty($home_text->portfolio_title) ? $home_text->portfolio_title : $keywords['Portfolios'] }}</span>
                     <h2 class="title">
-                        {{ !empty($home_text->portfolio_subtitle) ? $home_text->portfolio_subtitle : __('My Portfolios') }}
+                        {{ !empty($home_text->portfolio_subtitle) ? $home_text->portfolio_subtitle : $keywords['Portfolios'] }}
                     </h2>
                 </div>
                 <div class="project-filter">
@@ -314,9 +314,9 @@
             <div class="container">
                 <div class="section-heading mb-50">
                     <span
-                        class="tagline">{{ !empty($home_text->testimonial_title) ? $home_text->testimonial_title : __('Testimonials') }}</span>
+                        class="tagline">{{ !empty($home_text->testimonial_title) ? $home_text->testimonial_title : $keywords['Testimonials'] }}</span>
                     <h2 class="title">
-                        {{ !empty($home_text->testimonial_subtitle) ? $home_text->testimonial_subtitle : __('Testimonials') }}
+                        {{ !empty($home_text->testimonial_subtitle) ? $home_text->testimonial_subtitle : $keywords['Testimonials'] }}
                     </h2>
                 </div>
                 <div class="row testimonial-slider">
@@ -351,8 +351,8 @@
             <div class="container">
                 <div class="section-heading text-center mb-20">
                     <span
-                        class="tagline">{{ !empty($home_text->blog_title) ? $home_text->blog_title : __('Blogs') }}</span>
-                    <h2 class="title">{{ !empty($home_text->blog_subtitle) ? $home_text->blog_subtitle : __('Blogs') }}
+                        class="tagline">{{ !empty($home_text->blog_title) ? $home_text->blog_title : $keywords['Blogs'] }}</span>
+                    <h2 class="title">{{ !empty($home_text->blog_subtitle) ? $home_text->blog_subtitle : $keywords['Blogs'] }}
                     </h2>
                 </div>
                 <div class="row justify-content-center latest-blog-loop">
@@ -397,9 +397,9 @@
         <div class="container">
             <div class="section-heading text-center mb-50">
                 <span
-                    class="tagline">{{ !empty($home_text->contact_title) ? $home_text->contact_title : __('Get in touch') }}</span>
+                    class="tagline">{{ !empty($home_text->contact_title) ? $home_text->contact_title : $keywords['Get in touch'] }}</span>
                 <h2 class="title">
-                    {{ !empty($home_text->contact_subtitle) ? $home_text->contact_subtitle : __('Get in touch') }}</h2>
+                    {{ !empty($home_text->contact_subtitle) ? $home_text->contact_subtitle : $keywords['Get in touch'] }}</h2>
             </div>
             <div class="contact-form">
                 <form action="{{ route('front.contact.message', [getParam()]) }}" enctype="multipart/form-data"

@@ -1,11 +1,22 @@
 @extends('admin.layout')
+@if (Session::has('admin_lang'))
+    @php
+        $admin_lang = Session::get('admin_lang');
+        $cd = str_replace('admin_', '', $admin_lang);
+        $default = \App\Models\Language::where('code', $cd)->first();
+    @endphp
+@else
+    @php
+        $default = \App\Models\Language::where('is_default', 1)->first();
+    @endphp
+@endif
 
 @section('content')
 <div class="page-header">
   <h4 class="page-title">{{__("Settings")}}</h4>
   <ul class="breadcrumbs">
     <li class="nav-home">
-      <a href="{{route('admin.dashboard')}}">
+      <a href="{{route('admin.dashboard', ['language' => $default->code])}}">
         <i class="flaticon-home"></i>
       </a>
     </li>

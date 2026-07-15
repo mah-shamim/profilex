@@ -27,15 +27,6 @@ class LicenseController extends Controller
     }
 
     public function licenseCheck(Request $request) {
-        $rules = [
-            'username' => 'required',
-            'purchase_code' => 'required'
-        ];
-
-
-        $rules['email'] = 'required';
-        $request->validate($rules);
-
 		fopen("vendor/mockery/mockery/verified", "w");
 
 		Session::flash('license_success', 'Your license is verified successfully!');

@@ -10,7 +10,7 @@
 @endphp
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Plugins'] ?? __('Plugins') }}</h4>
+        <h4 class="page-title">{{ __('Plugins') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -21,13 +21,13 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Basic_Settings'] ?? __('Basic Settings') }}</a>
+                <a href="#">{{ __('Basic Settings') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Plugins'] ?? __('Plugins') }}</a>
+                <a href="#">{{ __('Plugins') }}</a>
             </li>
         </ul>
     </div>
@@ -41,7 +41,7 @@
                         <div class="card-header">
                             <div class="row">
                                 <div class="col-lg-12">
-                                    <div class="card-title">{{ $keywords['Google_Analytics'] ?? __('Google Analytics') }}
+                                    <div class="card-title">{{ __('Google Analytics') }}
                                     </div>
                                 </div>
                             </div>
@@ -50,21 +50,21 @@
                             <div class="row">
                                 <div class="col-lg-12">
                                     <div class="form-group">
-                                        <label>{{ $keywords['Google_Analytics_Status'] ?? __('Google Analytics Status') }}*</label>
+                                        <label>{{ __('Google Analytics Status') }}*</label>
                                         <div class="selectgroup w-100">
                                             <label class="selectgroup-item">
                                                 <input type="radio" name="analytics_status" value="1"
                                                     class="selectgroup-input"
                                                     {{ isset($data) && $data->analytics_status == 1 ? 'checked' : '' }}>
                                                 <span
-                                                    class="selectgroup-button">{{ $keywords['Active'] ?? __('Active') }}</span>
+                                                    class="selectgroup-button">{{ __('Active') }}</span>
                                             </label>
                                             <label class="selectgroup-item">
                                                 <input type="radio" name="analytics_status" value="0"
                                                     class="selectgroup-input"
                                                     {{ !isset($data) || $data->analytics_status != 1 ? 'checked' : '' }}>
                                                 <span
-                                                    class="selectgroup-button">{{ $keywords['Deactive'] ?? __('Deactive') }}</span>
+                                                    class="selectgroup-button">{{ __('Deactive') }}</span>
                                             </label>
                                         </div>
                                         @if ($errors->has('analytics_status'))
@@ -73,7 +73,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label>{{ $keywords['Measurement_ID'] ?? __('Measurement ID') }} *</label>
+                                        <label>{{ __('Measurement ID') }} *</label>
                                         <input type="text" class="form-control" name="measurement_id"
                                             value="{{ isset($data) && $data->measurement_id ? $data->measurement_id : null }}">
                                         @if ($errors->has('measurement_id'))
@@ -88,7 +88,7 @@
                             <div class="row">
                                 <div class="col-12 text-center">
                                     <button type="submit" class="btn btn-success">
-                                        {{ $keywords['Update'] ?? __('Update') }}
+                                        {{ __('Update') }}
                                     </button>
                                 </div>
                             </div>
@@ -105,7 +105,7 @@
                         <div class="card-header">
                             <div class="row">
                                 <div class="col-lg-12">
-                                    <div class="card-title">{{ $keywords['Disqus'] ?? __('Disqus') }}</div>
+                                    <div class="card-title">{{  __('Disqus') }}</div>
                                 </div>
                             </div>
                         </div>
@@ -114,14 +114,14 @@
                             <div class="row">
                                 <div class="col-lg-12">
                                     <div class="form-group">
-                                        <label>{{ $keywords['Disqus_Status'] ?? __('Disqus Status') }}*</label>
+                                        <label>{{  __('Disqus Status') }}*</label>
                                         <div class="selectgroup w-100">
                                             <label class="selectgroup-item">
                                                 <input type="radio" name="disqus_status" value="1"
                                                     class="selectgroup-input"
                                                     {{ isset($data) && $data->disqus_status == 1 ? 'checked' : '' }}>
                                                 <span
-                                                    class="selectgroup-button">{{ $keywords['Active'] ?? __('Active') }}</span>
+                                                    class="selectgroup-button">{{  __('Active') }}</span>
                                             </label>
 
                                             <label class="selectgroup-item">
@@ -129,7 +129,7 @@
                                                     class="selectgroup-input"
                                                     {{ !isset($data) || $data->disqus_status != 1 ? 'checked' : '' }}>
                                                 <span
-                                                    class="selectgroup-button">{{ $keywords['Deactive'] ?? __('Deactive') }}</span>
+                                                    class="selectgroup-button">{{ __('Deactive') }}</span>
                                             </label>
                                         </div>
                                         @if ($errors->has('disqus_status'))
@@ -138,7 +138,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label>{{ $keywords['Disqus_Short_Name'] ?? __('Disqus Short Name') }} *</label>
+                                        <label>{{ __('Disqus Short Name') }} *</label>
                                         <input type="text" class="form-control" name="disqus_short_name"
                                             value="{{ isset($data) ? $data->disqus_short_name : null }}">
                                         @if ($errors->has('disqus_short_name'))
@@ -153,7 +153,7 @@
                             <div class="row">
                                 <div class="col-12 text-center">
                                     <button type="submit" class="btn btn-success">
-                                        {{ $keywords['Update'] ?? __('Update') }}
+                                        {{ __('Update') }}
                                     </button>
                                 </div>
                             </div>
@@ -170,7 +170,7 @@
                         <div class="card-header">
                             <div class="row">
                                 <div class="col-lg-12">
-                                    <div class="card-title">{{ $keywords['WhatsApp'] ?? __('WhatsApp') }}</div>
+                                    <div class="card-title">{{  __('WhatsApp') }}</div>
                                 </div>
                             </div>
                         </div>
@@ -179,14 +179,14 @@
                             <div class="row">
                                 <div class="col-lg-12">
                                     <div class="form-group">
-                                        <label>{{ $keywords['WhatsApp_Status'] ?? __('WhatsApp Status') }} *</label>
+                                        <label>{{ __('WhatsApp Status') }} *</label>
                                         <div class="selectgroup w-100">
                                             <label class="selectgroup-item">
                                                 <input type="radio" name="whatsapp_status" value="1"
                                                     class="selectgroup-input"
                                                     {{ isset($data) && $data->whatsapp_status == 1 ? 'checked' : '' }}>
                                                 <span
-                                                    class="selectgroup-button">{{ $keywords['Active'] ?? __('Active') }}</span>
+                                                    class="selectgroup-button">{{ __('Active') }}</span>
                                             </label>
 
                                             <label class="selectgroup-item">
@@ -194,7 +194,7 @@
                                                     class="selectgroup-input"
                                                     {{ !isset($data) || $data->whatsapp_status != 1 ? 'checked' : '' }}>
                                                 <span
-                                                    class="selectgroup-button">{{ $keywords['Deactive'] ?? __('Deactive') }}</span>
+                                                    class="selectgroup-button">{{ __('Deactive') }}</span>
                                             </label>
                                         </div>
                                         @if ($errors->has('whatsapp_status'))
@@ -203,11 +203,11 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label>{{ $keywords['WhatsApp_Number'] ?? __('WhatsApp Number') }} *</label>
+                                        <label>{{ __('WhatsApp Number') }} *</label>
                                         <input type="text" class="form-control" name="whatsapp_number"
                                             value="{{ isset($data) && $data->whatsapp_number ? $data->whatsapp_number : null }}">
                                         <p class="text-warning mb-0">
-                                            {{ $keywords['WhatsApp_Number_warning_msg'] ?? __('Phone Code must be included in Phone Number') }}
+                                            {{ __('Phone Code must be included in Phone Number') }}
                                         </p>
 
                                         @if ($errors->has('whatsapp_number'))
@@ -216,7 +216,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label>{{ $keywords['WhatsApp_Header_Title'] ?? __('WhatsApp Header Title') }}
+                                        <label>{{ __('WhatsApp Header Title') }}
                                             *</label>
                                         <input type="text" class="form-control" name="whatsapp_header_title"
                                             value="{{ isset($data) && $data->whatsapp_header_title ? $data->whatsapp_header_title : null }}">
@@ -227,7 +227,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label>{{ $keywords['WhatsApp_Popup_Status'] ?? __('WhatsApp Popup Status') }}
+                                        <label>{{ __('WhatsApp Popup Status') }}
                                             *</label>
                                         <div class="selectgroup w-100">
                                             <label class="selectgroup-item">
@@ -235,7 +235,7 @@
                                                     class="selectgroup-input"
                                                     {{ isset($data) && $data->whatsapp_popup_status == 1 ? 'checked' : '' }}>
                                                 <span
-                                                    class="selectgroup-button">{{ $keywords['Active'] ?? __('Active') }}</span>
+                                                    class="selectgroup-button">{{  __('Active') }}</span>
                                             </label>
 
                                             <label class="selectgroup-item">
@@ -243,7 +243,7 @@
                                                     class="selectgroup-input"
                                                     {{ !isset($data) || $data->whatsapp_popup_status != 1 ? 'checked' : '' }}>
                                                 <span
-                                                    class="selectgroup-button">{{ $keywords['Deactive'] ?? __('Deactive') }}</span>
+                                                    class="selectgroup-button">{{  __('Deactive') }}</span>
                                             </label>
                                         </div>
                                         @if ($errors->has('whatsapp_popup_status'))
@@ -251,7 +251,7 @@
                                         @endif
                                     </div>
                                     <div class="form-group">
-                                        <label>{{ $keywords['WhatsApp_Popup_Message'] ?? __('WhatsApp Popup Message') }}
+                                        <label>{{ __('WhatsApp Popup Message') }}
                                             *</label>
                                         <textarea class="form-control" name="whatsapp_popup_message" rows="2">{{ isset($data) && $data->whatsapp_popup_message ? $data->whatsapp_popup_message : null }}</textarea>
                                         @if ($errors->has('whatsapp_popup_message'))
@@ -266,7 +266,7 @@
                             <div class="row">
                                 <div class="col-12 text-center">
                                     <button type="submit" class="btn btn-success">
-                                        {{ $keywords['Update'] ?? __('Update') }}
+                                        {{ __('Update') }}
                                     </button>
                                 </div>
                             </div>
@@ -283,7 +283,7 @@
                         <div class="card-header">
                             <div class="row">
                                 <div class="col-lg-12">
-                                    <div class="card-title">{{ $keywords['Facebook_Pixel'] ?? __('Facebook Pixel') }}
+                                    <div class="card-title">{{__('Facebook Pixel') }}
                                     </div>
                                 </div>
                             </div>
@@ -293,7 +293,7 @@
                             <div class="row">
                                 <div class="col-lg-12">
                                     <div class="form-group">
-                                        <label>{{ $keywords['Facebook_Pixel_Status'] ?? __('Facebook Pixel Status') }}
+                                        <label>{{ __('Facebook Pixel Status') }}
                                             *</label>
                                         <div class="selectgroup w-100">
                                             <label class="selectgroup-item">
@@ -301,7 +301,7 @@
                                                     class="selectgroup-input"
                                                     {{ isset($data) && $data->pixel_status == 1 ? 'checked' : '' }}>
                                                 <span
-                                                    class="selectgroup-button">{{ $keywords['Active'] ?? __('Active') }}</span>
+                                                    class="selectgroup-button">{{ __('Active') }}</span>
                                             </label>
 
                                             <label class="selectgroup-item">
@@ -309,14 +309,14 @@
                                                     class="selectgroup-input"
                                                     {{ !isset($data) || $data->pixel_status != 1 ? 'checked' : '' }}>
                                                 <span
-                                                    class="selectgroup-button">{{ $keywords['Deactive'] ?? __('Deactive') }}</span>
+                                                    class="selectgroup-button">{{ __('Deactive') }}</span>
                                             </label>
                                         </div>
                                         <p id="errpixel_status" class="mb-0 text-danger em"></p>
                                         <p class="text text-warning">
-                                            <strong>{{ $keywords['Hint'] ?? __('Hint') }}:</strong> <a
+                                            <strong>{{ __('Hint') }}:</strong> <a
                                                 class="text-primary" href="https://prnt.sc/5u1ZP6YjAw5O"
-                                                target="_blank">{{ $keywords['fb_pixel_hint_text'] ?? __('Click Here to see where to get the Facebook Pixel ID') }}</a>
+                                                target="_blank">{{ __('Click Here to see where to get the Facebook Pixel ID') }}</a>
                                         </p>
                                         @if ($errors->has('pixel_status'))
                                             <p class="text-danger">{{ $errors->first('pixel_status') }}</p>
@@ -324,7 +324,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label>{{ $keywords['Facebook_Pixel_ID'] ?? __('Facebook Pixel ID') }} *</label>
+                                        <label>{{ __('Facebook Pixel ID') }} *</label>
                                         <input type="text" class="form-control" name="pixel_id"
                                             value="{{ isset($data) ? $data->pixel_id : null }}">
                                         <p id="errpixel_id" class="mb-0 text-danger em"></p>
@@ -340,7 +340,7 @@
                             <div class="row">
                                 <div class="col-12 text-center">
                                     <button type="submit" class="btn btn-success">
-                                        {{ $keywords['Update'] ?? __('Update') }}
+                                        {{ __('Update') }}
                                     </button>
                                 </div>
                             </div>
@@ -355,24 +355,24 @@
                     <form action="{{ route('user.update_tawkto') }}" method="POST">
                         @csrf
                         <div class="card-header">
-                            <div class="card-title">{{ $keywords['Tawk_to'] ?? __('Tawk.to') }}</div>
+                            <div class="card-title">{{ __('Tawk.to') }}</div>
                         </div>
                         <div class="card-body">
                             <div class="form-group">
-                                <label>{{ $keywords['Tawk_to_Status'] ?? __('Tawk.to Status') }} </label>
+                                <label>{{ __('Tawk.to Status') }} </label>
                                 <div class="selectgroup w-100">
                                     <label class="selectgroup-item">
                                         <input type="radio" name="tawkto_status" value="1"
                                             class="selectgroup-input"
                                             {{ isset($data) && $data->tawkto_status == 1 ? 'checked' : '' }}>
-                                        <span class="selectgroup-button">{{ $keywords['Active'] ?? __('Active') }}</span>
+                                        <span class="selectgroup-button">{{ __('Active') }}</span>
                                     </label>
                                     <label class="selectgroup-item">
                                         <input type="radio" name="tawkto_status" value="0"
                                             class="selectgroup-input"
                                             {{ isset($data) && $data->tawkto_status == 0 ? 'checked' : '' }}>
                                         <span
-                                            class="selectgroup-button">{{ $keywords['Deactive'] ?? __('Deactive') }}</span>
+                                            class="selectgroup-button">{{ __('Deactive') }}</span>
                                     </label>
                                 </div>
                                 @if ($errors->has('tawkto_status'))
@@ -380,7 +380,7 @@
                                 @endif
                             </div>
                             <div class="form-group">
-                                <label>{{ $keywords['Tawk_to_Chat_Link'] ?? __('Tawk.to Direct Chat Link') }}</label>
+                                <label>{{ __('Tawk.to Direct Chat Link') }}</label>
                                 <input class="form-control" name="tawkto_direct_chat_link"
                                     value="{{ isset($data) ? $data->tawkto_direct_chat_link : '' }}">
                                 @if ($errors->has('tawkto_direct_chat_link'))
@@ -390,7 +390,7 @@
                         </div>
                         <div class="card-footer text-center">
                             <button class="btn btn-success"
-                                type="submit">{{ $keywords['Update'] ?? __('Update') }}</button>
+                                type="submit">{{ __('Update') }}</button>
                         </div>
                     </form>
                 </div>

@@ -25,7 +25,7 @@
               <label for="">{{__('Serial Number')}} **</label>
               <input type="number" class="form-control ltr" name="serial_number" value="{{$user->template_serial_number}}" placeholder="{{__('Enter Serial Number')}}">
               <p class="eerrserial_number mb-0 text-danger em"></p>
-              <p class="text-warning"><small>{{__('The higher the serial number is, the later the template will be shown.')}}</small></p>
+              <p class="text-warning"><small>{{__('The higher the serial number is, the later the template will be shown'). '.'}}</small></p>
             </div>
           </form>
         </div>

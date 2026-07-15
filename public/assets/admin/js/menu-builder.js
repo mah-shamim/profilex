@@ -59,9 +59,9 @@ function enableWithoutUrl() {
                 processData: false,
                 success: function(data) {
                     if(data.status == 'error') {
-                        bootnotify(data.message, 'Warning!', 'warning');
+                        bootnotify(data.message, warningMsg, 'warning');
                     } else {
-                        bootnotify(data.message, 'Success!', 'success');
+                        bootnotify(data.message, successMsg, 'success');
                     }
                 }
             });

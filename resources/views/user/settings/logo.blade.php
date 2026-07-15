@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Logo'] ?? __('Logo') }}</h4>
+        <h4 class="page-title">{{ __('Logo') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -13,13 +13,13 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Basic_Settings'] ?? __('Basic Settings') }}</a>
+                <a href="#">{{ __('Basic Settings') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Logo'] ?? __('Logo') }}</a>
+                <a href="#">{{ __('Logo') }}</a>
             </li>
         </ul>
     </div>
@@ -27,7 +27,7 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title">{{ $keywords['Update_Logo'] ?? __('Update Logo') }}</div>
+                    <div class="card-title">{{ __('Update Logo') }}</div>
                 </div>
                 <div class="card-body pt-5 pb-4">
                     <div class="row">
@@ -38,7 +38,7 @@
                                     <div class="col-lg-12">
                                         <div class="form-group">
                                             <div class="col-12 mb-2">
-                                                <label for="image"><strong> {{ $keywords['Logo'] ?? __('Logo') }}
+                                                <label for="image"><strong> {{ __('Logo') }}
                                                         **</strong></label>
                                             </div>
                                             <div class="col-md-12 showImage mb-3">
@@ -47,7 +47,7 @@
                                             </div>
                                             <input type="file" name="file" id="image" class="form-control">
                                             <p class="text-warning">
-                                                {{ $keywords['img_validation_msg'] ?? __('Only JPG, JPEG, PNG images are allowed') }}
+                                                {{ __('Only JPG, JPEG, PNG images are allowed') }}
                                             </p>
                                             @if ($errors->has('file'))
                                                 <p id="errfile" class="mb-0 text-danger em">{{ $errors->first('file') }}
@@ -61,7 +61,7 @@
                                         <div class="form-group from-show-notify row">
                                             <div class="col-12 text-center">
                                                 <button type="submit"
-                                                    class="btn btn-success">{{ $keywords['Update'] ?? __('Update') }}</button>
+                                                    class="btn btn-success">{{ __('Update') }}</button>
                                             </div>
                                         </div>
                                     </div>

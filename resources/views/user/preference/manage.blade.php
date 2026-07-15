@@ -17,7 +17,7 @@ if (!empty($user)) {
 @endphp
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Preference'] ?? __('Preference') }}</h4>
+        <h4 class="page-title">{{ __('Preference') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -28,13 +28,13 @@ if (!empty($user)) {
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['User'] ?? __('User') }}</a>
+                <a href="#">{{  __('User') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Preference'] ?? __('Preference') }}</a>
+                <a href="#">{{ __('Preference') }}</a>
             </li>
         </ul>
     </div>
@@ -43,7 +43,7 @@ if (!empty($user)) {
 
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title d-inline-block">{{ $keywords['Preference'] ?? __('Preference') }}</div>
+                    <div class="card-title d-inline-block">{{ __('Preference') }}</div>
                 </div>
                 <div class="card-body">
                     <div class="row justify-content-center">
@@ -60,7 +60,7 @@ if (!empty($user)) {
                                                         class="selectgroup-input"
                                                         @if (is_array($preferences) && in_array('Follow/Unfollow', $preferences)) checked @endif>
                                                     <span
-                                                        class="selectgroup-button">{{ $keywords['Follow_Unfollow'] ?? __('Follow/Unfollow') }}</span>
+                                                        class="selectgroup-button">{{  __('Follow/Unfollow') }}</span>
                                                 </label>
                                             @endif
                                             @if (in_array('Blog', $permissions))
@@ -69,7 +69,7 @@ if (!empty($user)) {
                                                         class="selectgroup-input"
                                                         @if (is_array($preferences) && in_array('Blog', $preferences)) checked @endif>
                                                     <span
-                                                        class="selectgroup-button">{{ $keywords['Blogs'] ?? __('Blogs') }}</span>
+                                                        class="selectgroup-button">{{ __('Blogs') }}</span>
                                                 </label>
                                             @endif
                                             @if (in_array('Appointment', $permissions))
@@ -78,7 +78,7 @@ if (!empty($user)) {
                                                         class="selectgroup-input"
                                                         @if (is_array($preferences) && in_array('Appointment', $preferences)) checked @endif>
                                                     <span
-                                                        class="selectgroup-button">{{ $keywords['Appointments'] ?? __('Appointments') }}</span>
+                                                        class="selectgroup-button">{{ __('Appointments') }}</span>
                                                 </label>
                                             @endif
                                             @if (in_array('Portfolio', $permissions))
@@ -87,7 +87,7 @@ if (!empty($user)) {
                                                         class="selectgroup-input"
                                                         @if (is_array($preferences) && in_array('Portfolio', $preferences)) checked @endif>
                                                     <span
-                                                        class="selectgroup-button">{{ $keywords['Portfolios'] ?? __('Portfolios') }}</span>
+                                                        class="selectgroup-button">{{ __('Portfolios') }}</span>
                                                 </label>
                                             @endif
                                             @if (in_array('Achievements', $permissions))
@@ -96,7 +96,7 @@ if (!empty($user)) {
                                                         class="selectgroup-input"
                                                         @if (is_array($preferences) && in_array('Achievements', $preferences)) checked @endif>
                                                     <span
-                                                        class="selectgroup-button">{{ $keywords['Achievements'] ?? __('Achievements') }}</span>
+                                                        class="selectgroup-button">{{ __('Achievements') }}</span>
                                                 </label>
                                             @endif
                                             @if (in_array('Skill', $permissions))
@@ -105,7 +105,7 @@ if (!empty($user)) {
                                                         class="selectgroup-input"
                                                         @if (is_array($preferences) && in_array('Skill', $preferences)) checked @endif>
                                                     <span
-                                                        class="selectgroup-button">{{ $keywords['Skills'] ?? __('Skill') }}</span>
+                                                        class="selectgroup-button">{{ __('Skill') }}</span>
                                                 </label>
                                             @endif
                                             @if (in_array('Service', $permissions))
@@ -114,7 +114,7 @@ if (!empty($user)) {
                                                         class="selectgroup-input"
                                                         @if (is_array($preferences) && in_array('Service', $preferences)) checked @endif>
                                                     <span
-                                                        class="selectgroup-button">{{ $keywords['Services'] ?? __('Service') }}</span>
+                                                        class="selectgroup-button">{{ __('Service') }}</span>
                                                 </label>
                                             @endif
                                             @if (in_array('Experience', $permissions))
@@ -123,7 +123,7 @@ if (!empty($user)) {
                                                         class="selectgroup-input"
                                                         @if (is_array($preferences) && in_array('Experience', $preferences)) checked @endif>
                                                     <span
-                                                        class="selectgroup-button">{{ $keywords['Experience'] ?? __('Experience') }}</span>
+                                                        class="selectgroup-button">{{ __('Experience') }}</span>
                                                 </label>
                                             @endif
                                             @if (in_array('Testimonial', $permissions))
@@ -132,7 +132,7 @@ if (!empty($user)) {
                                                         class="selectgroup-input"
                                                         @if (is_array($preferences) && in_array('Testimonial', $preferences)) checked @endif>
                                                     <span
-                                                        class="selectgroup-button">{{ $keywords['Testimonial'] ?? __('Testimonial') }}</span>
+                                                        class="selectgroup-button">{{ __('Testimonial') }}</span>
                                                 </label>
                                             @endif
                                         @endif
@@ -140,21 +140,21 @@ if (!empty($user)) {
                                             <input type="checkbox" name="permissions[]" value="Contact"
                                                 class="selectgroup-input" @if (is_array($preferences) && in_array('Contact', $preferences)) checked @endif>
                                             <span
-                                                class="selectgroup-button">{{ $keywords['Contact'] ?? __('Contact') }}</span>
+                                                class="selectgroup-button">{{  __('Contact') }}</span>
                                         </label>
                                         <label class="selectgroup-item">
                                             <input type="checkbox" name="permissions[]" value="Footer Mail"
                                                 class="selectgroup-input"
                                                 @if (is_array($preferences) && in_array('Footer Mail', $preferences)) checked @endif>
                                             <span
-                                                class="selectgroup-button">{{ $keywords['Footer_Mail'] ?? __('Footer Mail') }}</span>
+                                                class="selectgroup-button">{{ __('Footer Mail') }}</span>
                                         </label>
                                         <label class="selectgroup-item">
                                             <input type="checkbox" name="permissions[]" value="Profile Listing"
                                                 class="selectgroup-input"
                                                 @if (is_array($preferences) && in_array('Profile Listing', $preferences)) checked @endif>
                                             <span
-                                                class="selectgroup-button">{{ $keywords['Profile_Listing'] ?? __('Profile Listing') }}</span>
+                                                class="selectgroup-button">{{  __('Profile Listing') }}</span>
                                         </label>
                                     </div>
                                 </div>
@@ -167,7 +167,7 @@ if (!empty($user)) {
                         <div class="form-group from-show-notify row">
                             <div class="col-12 text-center">
                                 <button type="submit" id="permissionBtn"
-                                    class="btn btn-success">{{ $keywords['Update'] ?? __('Update') }}</button>
+                                    class="btn btn-success">{{ __('Update') }}</button>
                             </div>
                         </div>
                     </div>

@@ -1,12 +1,12 @@
 @extends("user.$folder.layout")
 @section('tab-title')
-    {{ $keywords['reset_password'] ?? 'Reset Password' }}
+    {{ $keywords['reset_password'] ?? __('Reset Password') }}
 @endsection
 @section('br-title')
-    {{ $keywords['reset_password'] ?? 'Reset Password' }}
+    {{ $keywords['reset_password'] ?? __('Reset Password') }}
 @endsection
 @section('br-link')
-    {{ $keywords['reset_password'] ?? 'Reset Password' }}
+    {{ $keywords['reset_password'] ?? __('Reset Password') }}
 @endsection
 @section('content')
     @if ($userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8)
@@ -16,12 +16,12 @@
                 <div class="row align-items-center justify-content-center">
                     <div class="col-lg-10">
                         <div class="page-title">
-                            <h1>{{ $keywords['reset_password'] ?? 'Reset Password' }}</h1>
+                            <h1>{{ $keywords['reset_password'] ?? __('Reset Password') }}</h1>
                             <ul class="breadcrumbs-link">
                                 <li><a
                                         href="{{ route('front.user.detail.view', getParam()) }}">{{ $keywords['Home'] ?? 'Home' }}</a>
                                 </li>
-                                <li class="">{{ $keywords['reset_password'] ?? 'Reset Password' }}</li>
+                                <li class="">{{ $keywords['reset_password'] ?? __('Reset Password') }}</li>
                             </ul>
                         </div>
                     </div>

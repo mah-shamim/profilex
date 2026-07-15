@@ -31,7 +31,7 @@
         <div class="form">
             @if (session()->has('alert'))
                 <div class="alert alert-danger fade show" role="alert">
-                    <strong>Oops!</strong> {{ session('alert') }}
+                    <strong>{{ __('Oops') . '!'}}</strong> {{ session('alert') }}
                 </div>
             @endif
             <form class="login-form" action="{{ route('admin.auth') }}" method="POST">

@@ -39,7 +39,7 @@
                 <form id="socialForm" action="{{ route('admin.social.update') }}" method="post">
                     <div class="card-header">
                         <div class="card-title d-inline-block">{{ __('Edit Social Link') }}</div>
-                        <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('admin.social.index') }}">
+                        <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('admin.social.index') . '?language=' . $default->code }}">
                             <span class="btn-label">
                                 <i class="fas fa-backward"></i>
                             </span>
@@ -66,7 +66,7 @@
                                         <p class="mb-0 text-danger">{{ $errors->first('icon') }}</p>
                                     @endif
                                     <div class="mt-2">
-                                        <small>{{ __('NB: click on the dropdown icon to select a social link icon') }}.</small>
+                                        <small>{{ __('Click on the dropdown icon to select a social link icon') }}.</small>
                                     </div>
                                 </div>
                                 <div class="form-group">

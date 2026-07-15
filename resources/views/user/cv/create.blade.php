@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLongTitle">{{ $keywords['Add_CV'] ?? __('Add CV') }}</h5>
+                <h5 class="modal-title" id="exampleModalLongTitle">{{ __('Add CV') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -15,7 +15,7 @@
                         <div class="col-12">
                             <div class="form-group">
                                 <label
-                                    class="form-label">{{ $keywords['Choose_a_Template'] ?? __('Choose a Template') }}</label>
+                                    class="form-label">{{ __('Choose a Template') }}</label>
                                 <div class="row">
                                     <div class="col-4">
                                         <label class="imagecheck mb-4">
@@ -47,7 +47,7 @@
                             <div class="form-group">
                                 <div class="col-12 mb-2">
                                     <label
-                                        for="image"><strong>{{ $keywords['Your_Image'] ?? __('Your Image') }}*</strong></label>
+                                        for="image"><strong>{{ __('Your Image') }}*</strong></label>
                                 </div>
                                 <div class="col-md-12 showImage mb-3">
                                     <img src="{{ asset('assets/admin/img/noimage.jpg') }}" alt="..."
@@ -61,37 +61,37 @@
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="form-group">
-                                <label for="">{{ $keywords['CV_Name'] ?? __('CV Name') }} **</label>
+                                <label for="">{{__('CV Name') }} **</label>
                                 <input type="text" class="form-control" name="cv_name"
-                                    placeholder="{{ $keywords['Enter_CV_name'] ?? __('Enter CV name') }}"
+                                    placeholder="{{ __('Enter CV name') }}"
                                     value="">
                                 <p id="errcv_name" class="mb-0 text-danger em"></p>
                                 <p class="text-warning mb-0">
-                                    {{ $keywords['CV_Name_msg'] ?? __('This will be used to identify this specific CV from CVs list') }}
-                                    .</p>
+                                    {{ __('This will be used to identify this specific CV from CVs list') . '.' }}
+                                    </p>
                             </div>
                         </div>
                         <div class="col-lg-6">
                             <div class="form-group">
-                                <label for="">{{ $keywords['Direction'] ?? __('Direction') }} **</label>
+                                <label for="">{{ __('Direction') }} **</label>
                                 <select name="direction" class="form-control ltr">
                                     <option value="" selected disabled>
-                                        {{ $keywords['Select_a_Direction'] ?? __('Select a Direction') }}</option>
-                                    <option value="1">{{ $keywords['LTR'] ?? __('LTR') }}
-                                        ({{ $keywords['Left_to_Right'] ?? __('Left to Right') }})</option>
-                                    <option value="2">{{ $keywords['RTL'] ?? __('RTL') }}
-                                        ({{ $keywords['Right_to_Left'] ?? __('Right to Left') }})</option>
+                                        {{ __('Select a Direction') }}</option>
+                                    <option value="1">{{ __('LTR') }}
+                                        ({{ __('Left to Right') }})</option>
+                                    <option value="2">{{ __('RTL') }}
+                                        ({{ __('Right to Left') }})</option>
                                 </select>
                                 <p id="errdirection" class="mb-0 text-danger em"></p>
                             </div>
                         </div>
                     </div>
                     <div class="alert alert-info text-dark" id="ltrAlert" style="display: none;">
-                        If you want to enter <strong>LTR word / text</strong> in <strong>Your Name, Your
-                            Occupation</strong> field, then wrap that <strong>word / text</strong> with
+                        {{ __('If you want to enter') }} <strong>{{ __('LTR word / text') }}</strong> {{ __('in') }} <strong>{{ __('Your Name, Your
+                            Occupation') }}</strong> {{ __('field, then wrap that') }} <strong>{{ __('word / text') }}</strong> {{ __('with') }}
                         <strong><code>{{ '<span dir="ltr"></span>' }}</code></strong>
                         <br>
-                        For example,
+                        {{ __('For example,') }}
                         <div class="row">
                             <div class="col-6">
                                 <ul class="pl-3">
@@ -114,18 +114,18 @@
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="form-group">
-                                <label for="">{{ $keywords['Your_Name'] ?? __('Your Name') }} **</label>
+                                <label for="">{{ __('Your Name') }} **</label>
                                 <input type="text" class="form-control" name="name"
-                                    placeholder="{{ $keywords['Enter_Name'] ?? __('Enter name') }}" value="">
+                                    placeholder="{{ __('Enter name') }}" value="">
                                 <p id="errname" class="mb-0 text-danger em"></p>
                             </div>
                         </div>
                         <div class="col-lg-6">
                             <div class="form-group">
-                                <label for="">{{ $keywords['Your_Occupation'] ?? __('Your Occupation') }}
+                                <label for="">{{ __('Your Occupation') }}
                                     **</label>
                                 <input type="text" class="form-control" name="occupation"
-                                    placeholder="{{ $keywords['Enter_occupation'] ?? __('Enter occupation') }}"
+                                    placeholder="{{ __('Enter occupation') }}"
                                     value="">
                                 <p id="erroccupation" class="mb-0 text-danger em"></p>
                             </div>
@@ -134,10 +134,10 @@
                     <div class="row">
                         <div class="col-12">
                             <div class="form-group">
-                                <label for="">{{ $keywords['Base_Color_Code'] ?? __('Base Color Code') }}
+                                <label for="">{{ __('Base Color Code') }}
                                     **</label>
                                 <input type="text" class="form-control jscolor ltr" name="base_color"
-                                    placeholder="{{ $keywords['Enter_base_color'] ?? __('Enter base color') }}"
+                                    placeholder="{{ __('Enter base color') }}"
                                     value="F4B0AE">
                                 <p id="errbase_color" class="mb-0 text-danger em"></p>
                             </div>
@@ -147,9 +147,9 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary"
-                    data-dismiss="modal">{{ $keywords['Close'] ?? __('Close') }}</button>
+                    data-dismiss="modal">{{ __('Close') }}</button>
                 <button id="" data-form="ajaxForm" type="button"
-                    class="submitBtn btn btn-primary">{{ $keywords['Submit'] ?? __('Submit') }}</button>
+                    class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
             </div>
         </div>
     </div>

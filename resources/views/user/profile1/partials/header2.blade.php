@@ -89,13 +89,13 @@
                             class="template-btn ml-2 ">{{ $keywords['Login'] ?? 'Login' }}</a>
                     @else
                         <div class="dropdown show">
-                            <a class="template-btn dropdown-toggle ml-2" href="#" role="button" id="dropdownMenuLink"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <a class="template-btn dropdown-toggle ml-2" href="#" role="button"
+                                id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 {{ Auth::guard('customer')->user()->username }}
                             </a>
                             <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                                 <a class="dropdown-item"
-                                    href="{{ route('customer.dashboard', getParam()) }}">{{ $keywords['dashboard'] ?? __('Dashboard') }}</a>
+                                    href="{{ route('customer.dashboard', getParam()) }}">{{ $keywords['Dashboard'] ?? __('Dashboard') }}</a>
                                 <a class="dropdown-item"
                                     href="{{ route('customer.logout', getParam()) }}">{{ $keywords['Signout'] ?? __('Sign out') }}</a>
                             </div>

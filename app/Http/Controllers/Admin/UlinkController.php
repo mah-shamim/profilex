@@ -28,9 +28,7 @@ class UlinkController extends Controller
 
     public function store(Request $request)
     {
-        $messages = [
-            'language_id.required' => 'The language field is required'
-        ];
+
 
         $rules = [
             'language_id' => 'required',
@@ -38,7 +36,7 @@ class UlinkController extends Controller
             'url' => 'required|max:255'
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());

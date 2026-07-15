@@ -10,6 +10,7 @@
     @endphp
 @endif
 @php
+
     $admin = Auth::guard('admin')->user();
     if (!empty($admin->role)) {
         $permissions = $admin->role->permissions;
@@ -43,12 +44,12 @@
                     <div class="collapse in" id="collapseExample">
                         <ul class="nav">
                             <li>
-                                <a href="{{ route('admin.editProfile') }}">
+                                <a href="{{ route('admin.editProfile', ['language' => $default->code]) }}">
                                     <span class="link-collapse">{{ __('Edit Profile') }}</span>
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('admin.changePass') }}">
+                                <a href="{{ route('admin.changePass', ['language' => $default->code]) }}">
                                     <span class="link-collapse">{{ __('Change Password') }}</span>
                                 </a>
                             </li>
@@ -67,8 +68,9 @@
                     <div class="col-12">
                         <form action="">
                             <div class="form-group py-0">
-                                <input name="term" type="text" class="form-control sidebar-search ltr"
-                                    value="" placeholder="{{ __('Search Menu Here') }}...">
+                                <input type="hidden" name="language" value="{{ @$default->code }}" id="languageId">
+                                <input name="term" type="text" class="form-control sidebar-search "
+                                    value="" placeholder="{{ __('Search Menu Here')}}..." style="direction: {{ @$default->rtl == 0 ? 'ltr' : 'rtl' }};">
                             </div>
                         </form>
                     </div>
@@ -89,6 +91,7 @@
                     @if (request()->path() == 'admin/package/settings') active
                     @elseif(request()->path() == 'admin/packages') active
                     @elseif(request()->path() == 'admin/coupon') active
+                    @elseif(request()->routeIs('admin.coupon.edit')) active
                     @elseif(request()->path() == 'admin/package/features') active
                     @elseif(request()->is('admin/package/*/edit')) active @endif">
                         <a data-toggle="collapse" href="#packageManagement">
@@ -99,6 +102,7 @@
                         <div class="collapse
                         @if (request()->path() == 'admin/package/settings') show
                         @elseif(request()->path() == 'admin/packages') show
+                        @elseif(request()->routeIs('admin.coupon.edit')) show
                         @elseif(request()->path() == 'admin/coupon') show
                         @elseif(request()->path() == 'admin/package/features') show
                         @elseif(request()->is('admin/package/*/edit')) show @endif"
@@ -111,7 +115,8 @@
                                 </li>
                                 <li
                                     class="@if (request()->path() == 'admin/coupon') active
-                            @elseif(request()->routeIs('admin.coupon.edit')) active @endif">
+                            @elseif(request()->routeIs('admin.coupon.edit')) active 
+                            @endif">
                                     <a href="{{ route('admin.coupon.index') . '?language=' . $default->code }}">
                                         <span class="sub-item">{{ __('Coupons') }}</span>
                                     </a>
@@ -169,17 +174,20 @@
                                     </a>
                                 </li>
                                 <li class="@if (request()->path() == 'admin/domains' && request()->input('type') == 'pending') active @endif">
-                                    <a href="{{ route('admin.custom-domain.index', ['type' => 'pending']) . '?language=' . $default->code }}">
+                                    <a
+                                        href="{{ route('admin.custom-domain.index', ['type' => 'pending', 'language' => $default->code]) }}">
                                         <span class="sub-item">{{ __('Pending Requests') }}</span>
                                     </a>
                                 </li>
                                 <li class="@if (request()->path() == 'admin/domains' && request()->input('type') == 'connected') active @endif">
-                                    <a href="{{ route('admin.custom-domain.index', ['type' => 'connected']) . '?language=' . $default->code }}">
+                                    <a
+                                        href="{{ route('admin.custom-domain.index', ['type' => 'connected', 'language' => $default->code]) }}">
                                         <span class="sub-item">{{ __('Connected Requests') }}</span>
                                     </a>
                                 </li>
                                 <li class="@if (request()->path() == 'admin/domains' && request()->input('type') == 'rejected') active @endif">
-                                    <a href="{{ route('admin.custom-domain.index', ['type' => 'rejected']) . '?language=' . $default->code }}">
+                                    <a
+                                        href="{{ route('admin.custom-domain.index', ['type' => 'rejected', 'language' => $default->code]) }}">
                                         <span class="sub-item">{{ __('Rejected Requests') }}</span>
                                     </a>
                                 </li>
@@ -206,12 +214,14 @@
                                     </a>
                                 </li>
                                 <li class="@if (request()->path() == 'admin/subdomains' && request()->input('type') == 'pending') active @endif">
-                                    <a href="{{ route('admin.subdomain.index', ['type' => 'pending']) . '?language=' . $default->code }}">
+                                    <a
+                                        href="{{ route('admin.subdomain.index', ['type' => 'pending', 'language' => $default->code]) }}">
                                         <span class="sub-item">{{ __('Pending Subdomains') }}</span>
                                     </a>
                                 </li>
                                 <li class="@if (request()->path() == 'admin/subdomains' && request()->input('type') == 'connected') active @endif">
-                                    <a href="{{ route('admin.subdomain.index', ['type' => 'connected']) . '?language=' . $default->code }}">
+                                    <a
+                                        href="{{ route('admin.subdomain.index', ['type' => 'connected', 'language' => $default->code]) }}">
                                         <span class="sub-item">{{ __('Connected Subdomains') }}</span>
                                     </a>
                                 </li>
@@ -223,15 +233,51 @@
 
                 {{-- Registered Users --}}
                 @if (empty($admin->role) || (!empty($permissions) && in_array('Registered Users', $permissions)))
-                    <li
+                    {{-- <li
                         class="nav-item
          @if (request()->path() == 'admin/register/users') active
          @elseif(request()->is('admin/register/user/details/*')) active
-         @elseif (request()->routeIs('register.user.changePass')) active @endif">
+         @elseif (request()->routeIs('register.user.changePass')) active
+          @endif">
                         <a href="{{ route('admin.register.user') . '?language=' . $default->code }}">
                             <i class="la flaticon-users"></i>
                             <p>{{ __('Registered Users') }}</p>
                         </a>
+                    </li> --}}
+
+                    <li
+                        class="nav-item
+          @if (request()->path() == 'admin/register/users') active
+          @elseif(request()->is('admin/register/user/details/*')) active
+          @elseif(request()->routeIs('admin.register.user.settings')) active
+          @elseif (request()->routeIs('register.user.changePass')) active @endif">
+                        <a data-toggle="collapse" href="#registeredUser">
+                            <i class="la flaticon-users"></i>
+                            <p>{{ __('User Management') }}</p>
+                            <span class="caret"></span>
+                        </a>
+                        <div class="collapse
+            @if (request()->path() == 'admin/register/users') show
+            @elseif(request()->is('admin/register/user/details/*')) show
+            @elseif(request()->routeIs('admin.register.user.settings')) show
+            @elseif (request()->routeIs('register.user.changePass')) show @endif"
+                            id="registeredUser">
+                            <ul class="nav nav-collapse">
+                                <li class="@if (request()->routeIs('admin.register.user.settings')) active @endif">
+                                    <a
+                                        href="{{ route('admin.register.user.settings') . '?language=' . $default->code }}">
+                                        <span class="sub-item">{{ __('Settings') }}</span>
+                                    </a>
+                                </li>
+
+                                <li class="@if (request()->path() == 'admin/register/users') active @endif">
+                                    <a href="{{ route('admin.register.user') . '?language=' . $default->code }}">
+                                        <span class="sub-item">{{ __('Registered Users') }}</span>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </div>
                     </li>
                 @endif
 
@@ -429,6 +475,7 @@
                     {{-- Blogs --}}
                     <li
                         class="nav-item
+         
           @if (request()->path() == 'admin/bcategorys') active
           @elseif(request()->path() == 'admin/blogs') active
           @elseif(request()->is('admin/blog/*/edit')) active @endif">
@@ -456,6 +503,7 @@
                                         <span class="sub-item">{{ __('Blogs') }}</span>
                                     </a>
                                 </li>
+                                
                             </ul>
                         </div>
                     </li>
@@ -543,12 +591,14 @@
                             id="pushNotification">
                             <ul class="nav nav-collapse">
                                 <li class="@if (request()->path() == 'admin/pushnotification/settings') active @endif">
-                                    <a href="{{ route('admin.pushnotification.settings') . '?language=' . $default->code }}">
+                                    <a
+                                        href="{{ route('admin.pushnotification.settings') . '?language=' . $default->code }}">
                                         <span class="sub-item">{{ __('Settings') }}</span>
                                     </a>
                                 </li>
                                 <li class="@if (request()->path() == 'admin/pushnotification/send') active @endif">
-                                    <a href="{{ route('admin.pushnotification.send') . '?language=' . $default->code }}">
+                                    <a
+                                        href="{{ route('admin.pushnotification.send') . '?language=' . $default->code }}">
                                         <span class="sub-item">{{ __('Send Notification') }}</span>
                                     </a>
                                 </li>
@@ -703,12 +753,14 @@
                                         id="emailset">
                                         <ul class="nav nav-collapse subnav">
                                             <li class="@if (request()->path() == 'admin/mail-from-admin') active @endif">
-                                                <a href="{{ route('admin.mailFromAdmin') . '?language=' . $default->code }}">
+                                                <a
+                                                    href="{{ route('admin.mailFromAdmin') . '?language=' . $default->code }}">
                                                     <span class="sub-item">{{ __('Mail from Admin') }}</span>
                                                 </a>
                                             </li>
                                             <li class="@if (request()->path() == 'admin/mail-to-admin') active @endif">
-                                                <a href="{{ route('admin.mailToAdmin') . '?language=' . $default->code }}">
+                                                <a
+                                                    href="{{ route('admin.mailToAdmin') . '?language=' . $default->code }}">
                                                     <span class="sub-item">{{ __('Mail to Admin') }}</span>
                                                 </a>
                                             </li>
@@ -716,7 +768,8 @@
                                                 class="
                                             @if (request()->routeIs('admin.mail_templates')) active
                                             @elseif (request()->routeIs('admin.edit_mail_template')) active @endif">
-                                                <a href="{{ route('admin.mail_templates') . '?language=' . $default->code }}">
+                                                <a
+                                                    href="{{ route('admin.mail_templates') . '?language=' . $default->code }}">
                                                     <span class="sub-item">{{ __('Mail Templates') }}</span>
                                                 </a>
                                             </li>
@@ -772,7 +825,11 @@
                 @if (empty($admin->role) || (!empty($permissions) && in_array('Language Management', $permissions)))
                     {{-- Language Management Page --}}
                     <li
-                        class="nav-item   @if (request()->path() == 'admin/languages') active  @elseif(request()->is('admin/language/*/edit')) active    @elseif(request()->is('admin/language/*/admin-keyword')) active   @elseif(request()->is('admin/language/*/edit/keyword')) active @endif">
+                        class="nav-item   @if (request()->path() == 'admin/languages') active  
+                        @elseif(request()->is('admin/language/*/edit*')) active    
+                        @elseif(request()->is('admin/language/*/admin-keyword')) active   
+                        @elseif(request()->is('admin/language/*/edit/keyword')) active 
+                        @endif">
                         <a href="{{ route('admin.language.index') . '?language=' . $default->code }}">
                             <i class="la flaticon-chat-8"></i>
                             <p>{{ __('Language Management') }}</p>
@@ -780,7 +837,7 @@
                     </li>
                 @endif
 
-                @if (empty($admin->role) || (!empty($permissions) && in_array('Language Management', $permissions)))
+                {{-- @if (empty($admin->role) || (!empty($permissions) && in_array('Language Management', $permissions)))
                     <li
                         class="nav-item  @if (request()->path() == 'admin/user-language/keywords') active
                         @elseif (request()->path() == 'admin/user-language/settings') active @endif ">
@@ -794,19 +851,21 @@
                             id="ulangs">
                             <ul class="nav nav-collapse">
                                 <li class="@if (request()->path() == 'admin/user-language/settings') active @endif">
-                                    <a href="{{ route('admin.userlanguage.settings') . '?language=' . $default->code }}">
+                                    <a
+                                        href="{{ route('admin.userlanguage.settings') . '?language=' . $default->code }}">
                                         <span class="sub-item">{{ __('Settings') }}</span>
                                     </a>
                                 </li>
                                 <li class="@if (request()->path() == 'admin/user-language/keywords') active @endif">
-                                    <a href="{{ route('admin.userlanguage.keywords') . '?language=' . $default->code }}">
+                                    <a
+                                        href="{{ route('admin.userlanguage.keywords') . '?language=' . $default->code }}">
                                         <span class="sub-item">{{ __('Keywords') }}</span>
                                     </a>
                                 </li>
                             </ul>
                         </div>
                     </li>
-                @endif
+                @endif --}}
                 {{-- Language Management Page --}}
                 @if (empty($admin->role) || (!empty($permissions) && in_array('Role Management', $permissions)))
                     {{-- Role Management Page --}}

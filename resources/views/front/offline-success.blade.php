@@ -27,14 +27,14 @@
                         <p class="paragraph-text">
                             {{__('offline_extend_success_msg')}}
                         </p>
-                        <a href="{{route('user-dashboard')}}">Go to Dashboard</a>
+                        <a href="{{route('user-dashboard')}}">{{ __('Go to Dashboard') }}</a>
                     @endauth
                     @guest
                         <h1>{{__('offline_payment_success')}}</h1>
                         <p class="paragraph-text">
                             {{__('offline_payment_success_msg')}}
                         </p>
-                        <a href="{{route('front.index')}}">Go to Home</a>
+                        <a href="{{route('front.index')}}">{{ __('Go to Home') }}</a>
                     @endguest
 
                 </div>

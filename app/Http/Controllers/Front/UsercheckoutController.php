@@ -26,6 +26,7 @@ use App\Http\Controllers\User\Payment\InstamojoController;
 use App\Http\Controllers\User\Payment\FlutterWaveController;
 use App\Http\Controllers\User\Payment\MercadopagoController;
 use App\Http\Controllers\User\Payment\AuthorizenetController;
+use Illuminate\Support\Facades\Validator;
 
 class UsercheckoutController extends Controller
 {
@@ -49,9 +50,13 @@ class UsercheckoutController extends Controller
         $slt = ($timeSlots->start . ' - ' . $timeSlots->end);
         $countAppointment = AppointmentBooking::where('user_id', $user->id)->where('date', $request->date)->where('status', '!=', 4)->where('time', $slt)->get();
         $countAppointment = count($countAppointment);
+
+        $slotBookedText = $keywords['this_time_slot_is_booked'] ?? __('This time slot is booked');
+        $tryAnotherText = $keywords['please_try_another_slot'] ?? __('Please try another slot');
+
         if (!empty($max_booking_limit)) {
             if ($max_booking_limit == $countAppointment) {
-                return redirect()->back()->with('error', __('This time slot is booked! Please try another slot.'));
+                return redirect()->back()->with('error', $slotBookedText . '! ' . $tryAnotherText . '.');
             }
         }
         $user_request = Session::put('user_request', $user_request);
@@ -59,6 +64,7 @@ class UsercheckoutController extends Controller
     }
     public function checkoutFinal(Request $request, $domain)
     {
+       
         $user_request = Session::get('user_request');
         $user = getUser();
         $ubs = BasicSetting::where('user_id', $user->id)->firstOrFail();
@@ -98,9 +104,14 @@ class UsercheckoutController extends Controller
         } else {
             $data['folder'] = "profile";
         }
-        $data['payment_methods'] = UserPaymentGateway::query()->where('status', 1)->where('user_id', $user->id)->get();
+        $data['payment_methods'] = UserPaymentGateway::query()->where('status', 1)->where('user_id', $user->id)->get(); 
 
-        $data['offline']  = UserOfflinePaymentGateway::where('status', 1)->where('user_id', $user->id)->get();
+        $data['offline']  = UserOfflinePaymentGateway::
+        where([
+            ['status', 1],
+            ['user_id', $user->id],
+        ])->get();
+
         $data['authuser'] = Auth::guard('customer')->user();
         $data['userCurrentLang'] = $userCurrentLang;
         return view('user-front.common.checkout', $data);
@@ -108,6 +119,45 @@ class UsercheckoutController extends Controller
 
     public function checkout($domain, Request $request)
     {
+
+        $allowedExts = array('jpg', 'png', 'jpeg');
+        $img = $request->file('receipt');
+        $rules =  [
+            'price' => 'required',
+            'payment_method' => $request->price != 0 ? 'required' : '',
+            'cardNumber' => 'sometimes|required',
+            'month' => 'sometimes|required',
+            'year' => 'sometimes|required',
+            'cardCVC' => 'sometimes|required',
+            'receipt' => $request->is_receipt == 1 ? [
+                'required', // Ensure receipt is required
+                function ($attribute, $value, $fail) use ($request, $allowedExts) {
+                    if ($request->hasFile('receipt')) {
+                        $img = $request->file('receipt');
+                        $ext = $img->getClientOriginalExtension();
+                        if (!in_array($ext, $allowedExts)) {
+                            Session::flash('receipt_error', __('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
+                        }
+                    } else {
+                        Session::flash('receipt_error', __('receipt'));
+                        return $fail(__('receipt'));
+                    }
+                },
+            ] : '',
+        ];
+
+        // Create the validator with custom messages
+        $validator = Validator::make($request->all(), $rules);
+
+        // Check if validation fails
+        if ($validator->fails()) {
+            // // Add a custom error message if needed
+            // $validator->getMessageBag()->add('error', 'true');
+
+            // Redirect back with validation errors
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
 
         $user_request = Session::get('user_request');
         $user  = getUser();
@@ -133,8 +183,11 @@ class UsercheckoutController extends Controller
         } elseif ($request->payment_method == "Stripe") {
             $amount = round(($request->price / $bs->base_currency_rate), 2);
             $stripe = new StripeController();
+           
             $cancel_url = route('customer.appointment.stripe.cancel', getParam());
+            
             return $stripe->paymentProcess($user_request, $amount, $title, NULL, $cancel_url);
+            
         } elseif ($request->payment_method == "Paytm") {
             if ($bs->base_currency_text != "INR") {
                 return redirect()->back()->with('error', __('only_paytm_INR'))->withInput($request->all());
@@ -168,7 +221,7 @@ class UsercheckoutController extends Controller
                 return redirect()->back()->with('error', __('only_instamojo_INR'))->withInput($request->all());
             }
             if ($request->price < 9) {
-                return redirect()->back()->with('error', 'Minimum 10 INR required for this payment gateway');
+                return redirect()->back()->with('error', __('Minimum 10 INR required for this payment gateway'));
             }
             $amount = $request->price;
             $success_url = route('customer.appointment.instamojo.success', getParam());
@@ -187,7 +240,30 @@ class UsercheckoutController extends Controller
             return $mercadopagoPayment->paymentProcess($user_request, $amount, $success_url, $cancel_url, $email, $title, $description, $bs);
         } elseif ($request->payment_method == "Flutterwave") {
             $available_currency = array(
-                'BIF', 'CAD', 'CDF', 'CVE', 'EUR', 'GBP', 'GHS', 'GMD', 'GNF', 'KES', 'LRD', 'MWK', 'NGN', 'RWF', 'SLL', 'STD', 'TZS', 'UGX', 'USD', 'XAF', 'XOF', 'ZMK', 'ZMW', 'ZWD'
+                'BIF',
+                'CAD',
+                'CDF',
+                'CVE',
+                'EUR',
+                'GBP',
+                'GHS',
+                'GMD',
+                'GNF',
+                'KES',
+                'LRD',
+                'MWK',
+                'NGN',
+                'RWF',
+                'SLL',
+                'STD',
+                'TZS',
+                'UGX',
+                'USD',
+                'XAF',
+                'XOF',
+                'ZMK',
+                'ZMW',
+                'ZWD'
             );
             if (!in_array($bs->base_currency_text, $available_currency)) {
                 return redirect()->back()->with('error', __('invalid_currency'))->withInput($request->all());
@@ -219,6 +295,7 @@ class UsercheckoutController extends Controller
             $molliePayment = new MollieController();
             return $molliePayment->paymentProcess($user_request, $amount, $success_url, $cancel_url, $title, $bs);
         } elseif (in_array($request->payment_method, $offline_payment_gateways)) {
+
             $user_request['mode'] = 'offline';
             $user_request['status'] = 0;
             $user_request['receipt_name'] = null;
@@ -233,6 +310,27 @@ class UsercheckoutController extends Controller
             $amount = $request->price;
             $transaction_id = UserPermissionHelper::uniqidReal(8);
             $transaction_details = "offline";
+            $appointment = $this->store($user_request, $transaction_id, $transaction_details, $amount, $bs);
+            $user_request['templateType'] = 'appointment_booking_notification';
+            $this->mailToTanentUser($user_request, $appointment, $amount, $request->payment_method, $bs, $transaction_id);
+            $success_message  = route('customer.success.page', [getParam(), $appointment->id]);
+            return redirect($success_message);
+        } elseif ($request->payment_method == null) {
+
+            $user_request['mode'] = 'Free Appointment';
+            $user_request['status'] = 0;
+            $user_request['receipt_name'] = null;
+            Session::put('user_request', $user_request);
+            if ($request->has('receipt')) {
+                $filename = time() . '.' . $request->file('receipt')->getClientOriginalExtension();
+                $directory = public_path("assets/front/img/membership/receipt");
+                if (!file_exists($directory)) mkdir($directory, 0775, true);
+                $request->file('receipt')->move($directory, $filename);
+                $request['receipt_name'] = $filename;
+            }
+            $amount = $request->price;
+            $transaction_id = UserPermissionHelper::uniqidReal(8);
+            $transaction_details = "Free";
             $appointment = $this->store($user_request, $transaction_id, $transaction_details, $amount, $bs);
             $user_request['templateType'] = 'appointment_booking_notification';
             $this->mailToTanentUser($user_request, $appointment, $amount, $request->payment_method, $bs, $transaction_id);

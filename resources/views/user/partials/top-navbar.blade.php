@@ -1,24 +1,24 @@
-
 @php
-$user = Auth::guard('web')->user();
-$userLanguages = \App\Models\User\Language::where('user_id', $user->id)->get();
-
+    $user = Auth::guard('web')->user();
+    $userLanguages = \App\Models\User\Language::where('user_id', $user->id)->get();
+    // dd(session()->all());
+    
 
 @endphp
 
 @if (Session::has('currentLangCode'))
-
-@php
-    $default = \App\Models\User\Language::where('code', Session::get('currentLangCode'))
-    ->where('user_id', $user->id)
-    ->first();
-@endphp
+    @php
+    $code = Session::get('currentLangCode');
+        $default = \App\Models\User\Language::where('code', Session::get('currentLangCode'))
+            ->where('user_id', $user->id)
+            ->first();
+    @endphp
 @else
-@php
-    $default = \App\Models\User\Language::where('is_default', 1)
-    ->where('user_id', $user->id)
-    ->first();
-@endphp
+    @php
+        $default = \App\Models\User\Language::where('is_default', 1)
+            ->where('user_id', $user->id)
+            ->first();
+    @endphp
 @endif
 
 <div class="main-header">
@@ -48,42 +48,63 @@ $userLanguages = \App\Models\User\Language::where('user_id', $user->id)->get();
         <div class="container-fluid">
             <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
                 <li>
-                    @if (!empty($userLanguages))
-                        <select name="userLanguage" class="form-control language-select"
-                            onchange="window.location='{{ url()->current() . '?language=' }}'+this.value">
-                          
-                                {{ $keywords['Select_a_Language'] ?? __('Language') }} {{ $default->code }}</option>
-                            @foreach ($userLanguages as $lang)
+                    <button type="button" class="btn  btn-primary mr-2" data-toggle="modal" data-target="#allLimits">
+                        {{  __('Features Limit') }}
+
+                    </button>
+                </li>
+
+                {{-- <li>
+                    @if (!empty($adminLangs))
+                        <select name="adminLanguage" class="form-control language-select"
+                            onchange="window.location='{{ route('user.change.language') . '?language=' }}'+this.value">
+
+                            @foreach ($adminLangs as $lang)
                                 <option value="{{ $lang->code }}"
-                                    {{ $lang->code == (request()->input('language')) ? 'selected' : ($default->code == $lang->code ? 'selected' : '') }}>
+                                    {{ $lang->code == $userDashboardLang->code ? 'selected' : '' }}>
                                     {{ $lang->name }}
                                 </option>
                             @endforeach
                         </select>
                     @endif
+                </li> --}}
 
-                </li>
                 <li>
-                <form action="{{ route('user.theme.change', ['language' => $default->code]) }}" class="mr-4 form-inline" id="adminThemeForm">
-                    <div class="form-group">
-                        <div class="selectgroup selectgroup-secondary selectgroup-pills">
-                            <label class="selectgroup-item">
-                                <input type="radio" name="theme" value="light" class="selectgroup-input"
-                                    {{ empty(request()->cookie('user-theme')) || request()->cookie('user-theme') == 'light' ? 'checked' : '' }}
-                                    onchange="document.getElementById('adminThemeForm').submit();">
-                                <span class="selectgroup-button selectgroup-button-icon"><i
-                                        class="fa fa-sun"></i></span>
-                            </label>
-                            <label class="selectgroup-item">
-                                <input type="radio" name="theme" value="dark" class="selectgroup-input"
-                                    {{ request()->cookie('user-theme') == 'dark' ? 'checked' : '' }}
-                                    onchange="document.getElementById('adminThemeForm').submit();">
-                                <span class="selectgroup-button selectgroup-button-icon"><i
-                                        class="fa fa-moon"></i></span>
-                            </label>
+                    @if (!empty($adminLangs))
+                        <select name="adminLanguage" class="form-control language-select langBtn">
+                            @foreach ($adminLangs as $lang)
+                                <option value="{{ $lang->code }}"
+                                    {{ $lang->code == $userDashboardLang->code ? 'selected' : '' }}>
+                                    {{ $lang->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    @endif
+                </li>
+                <input type="hidden" id="setLocale" value="{{ route('user.change.language') }}">
+
+                <li>
+                    <form action="{{ route('user.theme.change', ['language' => $default->code]) }}"
+                        class="mr-4 form-inline" id="adminThemeForm">
+                        <div class="form-group">
+                            <div class="selectgroup selectgroup-secondary selectgroup-pills">
+                                <label class="selectgroup-item">
+                                    <input type="radio" name="theme" value="light" class="selectgroup-input"
+                                        {{ empty(request()->cookie('user-theme')) || request()->cookie('user-theme') == 'light' ? 'checked' : '' }}
+                                        onchange="document.getElementById('adminThemeForm').submit();">
+                                    <span class="selectgroup-button selectgroup-button-icon"><i
+                                            class="fa fa-sun"></i></span>
+                                </label>
+                                <label class="selectgroup-item">
+                                    <input type="radio" name="theme" value="dark" class="selectgroup-input"
+                                        {{ request()->cookie('user-theme') == 'dark' ? 'checked' : '' }}
+                                        onchange="document.getElementById('adminThemeForm').submit();">
+                                    <span class="selectgroup-button selectgroup-button-icon"><i
+                                            class="fa fa-moon"></i></span>
+                                </label>
+                            </div>
                         </div>
-                    </div>
-                </form>
+                    </form>
 
 
 
@@ -108,14 +129,14 @@ $userLanguages = \App\Models\User\Language::where('user_id', $user->id)->get();
                             data-off="0" @if (Auth::user()->online_status == 1) checked @endif>
                         <span class="slider round"></span>
                     </label>
-                   
+
                     @if (Auth::user()->online_status == 1)
                         <h5 class="mt-2 ml-2 @if (request()->cookie('user-theme') == 'dark') text-white @endif">
-                            {{ $keywords['Active'] ?? __('Active') }}
+                            {{ __('Active') }}
                         </h5>
                     @else
                         <h5 class="mt-2 ml-2 @if (request()->cookie('user-theme') == 'dark') text-white @endif">
-                            {{ $keywords['Deactive'] ?? __('Deactive') }}
+                            {{ __('Deactive') }}
                         </h5>
                     @endif
                 </li>
@@ -148,20 +169,20 @@ $userLanguages = \App\Models\User\Language::where('user_id', $user->id)->get();
                                         <h4>{{ Auth::user()->first_name }} {{ Auth::user()->last_name }}</h4>
                                         <p class="text-muted">{{ Auth::user()->email }}</p>
                                         <a href="{{ route('user-profile-update', ['language' => $default->code]) }}"
-                                            class="btn btn-xs btn-secondary btn-sm">{{ $keywords['Edit_Profile'] ?? __('Edit Profile') }}</a>
+                                            class="btn btn-xs btn-secondary btn-sm">{{ __('Edit Profile') }}</a>
                                     </div>
                                 </div>
                             </li>
                             <li>
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item"
-                                    href="{{ route('user-profile-update' , ['language' => $default->code]) }}">{{ $keywords['Edit_Profile'] ?? __('Edit Profile') }}</a>
+                                    href="{{ route('user-profile-update', ['language' => $default->code]) }}">{{ __('Edit Profile') }}</a>
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item"
-                                    href="{{ route('user.changePass' , ['language' => $default->code]) }}">{{ $keywords['Change_Password'] ?? __('Change Password') }}</a>
+                                    href="{{ route('user.changePass', ['language' => $default->code]) }}">{{ __('Change Password') }}</a>
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item"
-                                    href="{{ route('user-logout' , ['language' => $default->code]) }}">{{ $keywords['Logout'] ?? __('Logout') }}</a>
+                                    href="{{ route('user-logout', ['language' => $default->code]) }}">{{ __('Logout') }}</a>
                             </li>
                         </div>
                     </ul>
@@ -171,3 +192,245 @@ $userLanguages = \App\Models\User\Language::where('user_id', $user->id)->get();
     </nav>
     <!-- End Navbar -->
 </div>
+
+
+<!-- Modal -->
+@if (!is_null($userCurrentPackage))
+    <div class="modal fade" id="allLimits" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="exampleModalLabel">
+                        {{ __('All Features Left') }}</h3>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    @php
+
+                        $blogLeft = $userCurrentPackage->number_of_blogs - $userFeaturesCount['blogs'];
+                        $blogCartegoriesLeft =
+                            $userCurrentPackage->number_of_blog_categories - $userFeaturesCount['blogCategories'];
+                        $serviceLeft = $userCurrentPackage->number_of_services - $userFeaturesCount['services'];
+                        $skillLeft = $userCurrentPackage->number_of_skills - $userFeaturesCount['skills'];
+                        $portfolioLeft = $userCurrentPackage->number_of_portfolios - $userFeaturesCount['portfolios'];
+                        $portfolioCategoryLeft =
+                            $userCurrentPackage->number_of_portfolio_categories -
+                            $userFeaturesCount['portfolioCategories'];
+                        $languagesLeft = $userCurrentPackage->number_of_languages - $userFeaturesCount['languages'];
+                        $jobExprienceLeft =
+                            $userCurrentPackage->number_of_job_expriences - $userFeaturesCount['jobExpriences'];
+                        $educationLeft = $userCurrentPackage->number_of_education - $userFeaturesCount['educations'];
+                        $vcardsLeft = $userCurrentPackage->number_of_vcards - $userFeaturesCount['vcards'];
+
+                    @endphp
+                    <div class="alert alert-warning">
+                        <span
+                            class="text-warning">{{ __('If anyone feature is down graded') . ', ' .__('you can not create or edit any feature') . '.' }}</span>
+                    </div>
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ __('Blog Left') }}
+                            @if ($userCurrentPackage->number_of_blogs < 999999)
+                                @if ($blogLeft == 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Limit is over') }}</span>
+                                @elseif($blogLeft < 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Down Graded') }}</span>
+                                @endif
+                            @endif
+                            @if ($userCurrentPackage->number_of_blogs < 999999)
+                                <span
+                                    class="mx-2 d-inline-block badge @if ($blogLeft < 0) badge-danger @elseif($blogLeft == 0) badge-warning @else badge-primary @endif badge-pill">{{ $blogLeft }}
+                                </span>
+                            @else
+                                <span class="mx-2 d-inline-block badge badge-success badge-pill">
+                                    {{ __('unlimited') }}</span>
+                            @endif
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ __('Blog Categories Left') }}
+                            @if ($userCurrentPackage->number_of_blog_categories < 999999)
+                                @if ($blogCartegoriesLeft == 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Limit is over') }}</span>
+                                @elseif($blogCartegoriesLeft < 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Down Graded') }}</span>
+                                @endif
+                            @endif
+                            @if ($userCurrentPackage->number_of_blog_categories < 999999)
+                                <span
+                                    class="mx-2 d-inline-block badge  @if ($blogCartegoriesLeft < 0) badge-danger @elseif($blogCartegoriesLeft == 0) badge-warning @else badge-primary @endif  badge-pill">{{ $blogCartegoriesLeft }}</span>
+                            @else
+                                <span class="mx-2 d-inline-block badge badge-success badge-pill">
+                                    {{ __('unlimited') }}</span>
+                            @endif
+
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ __('Services Left') }}
+                            @if ($userCurrentPackage->number_of_services < 999999)
+                                @if ($serviceLeft == 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Limit is over') }}</span>
+                                @elseif($serviceLeft < 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Down Graded') }}</span>
+                                @endif
+                            @endif
+                            @if ($userCurrentPackage->number_of_services < 999999)
+                                <span
+                                    class="mx-2 d-inline-block badge  @if ($serviceLeft < 0) badge-danger @elseif($serviceLeft == 0) badge-warning @else badge-primary @endif badge-pill">{{ $serviceLeft }}</span>
+                            @else
+                                <span class="mx-2 d-inline-block badge badge-success badge-pill">
+                                    {{ __('unlimited') }}</span>
+                            @endif
+                        </li>
+
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ __('Skills Left') }}
+                            @if ($userCurrentPackage->number_of_skills < 999999)
+                                @if ($skillLeft == 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Limit is over') }}</span>
+                                @elseif($skillLeft < 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Down Graded') }}</span>
+                                @endif
+                            @endif
+                            @if ($userCurrentPackage->number_of_skills < 999999)
+                                <span
+                                    class="mx-2 d-inline-block badge @if ($skillLeft < 0) badge-danger @elseif($skillLeft == 0) badge-warning @else badge-primary @endif badge-pill">{{ $skillLeft }}</span>
+                            @else
+                                <span class="mx-2 d-inline-block badge badge-success badge-pill">
+                                    {{ __('unlimited') }}</span>
+                            @endif
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ __('Portfolios Left') }}
+                            @if ($userCurrentPackage->number_of_portfolios < 999999)
+                                @if ($portfolioLeft == 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Limit is over') }}</span>
+                                @elseif($portfolioLeft < 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Down Graded') }}</span>
+                                @endif
+                            @endif
+                            @if ($userCurrentPackage->number_of_portfolios < 999999)
+                                <span
+                                    class="mx-2 d-inline-block badge @if ($portfolioLeft < 0) badge-danger @elseif($portfolioLeft == 0) badge-warning @else badge-primary @endif badge-pill">{{ $portfolioLeft }}</span>
+                            @else
+                                <span class="mx-2 d-inline-block badge badge-success badge-pill">
+                                    {{ __('unlimited') }}</span>
+                            @endif
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ __('Portfolio Categories Left') }}
+                            @if ($userCurrentPackage->number_of_portfolio_categories < 999999)
+                                @if ($portfolioCategoryLeft == 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Limit is over') }}</span>
+                                @elseif($portfolioCategoryLeft < 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Down Graded') }}</span>
+                                @endif
+                            @endif
+                            @if ($userCurrentPackage->number_of_portfolio_categories < 999999)
+                                <span
+                                    class="mx-2 d-inline-block badge @if ($portfolioCategoryLeft < 0) badge-danger @elseif($portfolioCategoryLeft == 0) badge-warning @else badge-primary @endif badge-pill">{{ $portfolioCategoryLeft }}</span>
+                            @else
+                                <span class="mx-2 d-inline-block badge badge-success badge-pill">
+                                    {{ __('unlimited') }}</span>
+                            @endif
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ __('Job Experiences Categories Left') }}
+                            @if ($userCurrentPackage->number_of_job_expriences < 999999)
+                                @if ($jobExprienceLeft == 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Limit is over') }}</span>
+                                @elseif($jobExprienceLeft < 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Down Graded') }}</span>
+                                @endif
+                            @endif
+                            @if ($userCurrentPackage->number_of_job_expriences < 999999)
+                                <span
+                                    class="mx-2 d-inline-block badge @if ($jobExprienceLeft < 0) badge-danger @elseif($jobExprienceLeft == 0) badge-warning @else badge-primary @endif badge-pill">{{ $jobExprienceLeft }}</span>
+                            @else
+                                <span class="mx-2 d-inline-block badge badge-success badge-pill">
+                                    {{ __('unlimited') }}</span>
+                            @endif
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ __('Educations Left') }}
+                            @if ($userCurrentPackage->number_of_education < 999999)
+                                @if ($educationLeft == 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Limit is over') }}</span>
+                                @elseif($educationLeft < 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Down Graded') }}</span>
+                                @endif
+                            @endif
+                            @if ($userCurrentPackage->number_of_education < 999999)
+                                <span
+                                    class="mx-2 d-inline-block badge @if ($educationLeft < 0) badge-danger @elseif($educationLeft == 0) badge-warning @else badge-primary @endif badge-pill">{{ $educationLeft }}</span>
+                            @else
+                                <span class="mx-2 d-inline-block badge badge-success badge-pill">
+                                    {{ __('unlimited') }}</span>
+                            @endif
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ __('Languages Left') }}
+                            @if ($userCurrentPackage->number_of_languages < 999999)
+                                @if ($languagesLeft == 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{__('Limit is over') }}</span>
+                                @elseif($languagesLeft < 0)
+                                    <span
+                                        class="mx-2 d-inline-block text-danger">{{ __('Down Graded') }}</span>
+                                @endif
+                            @endif
+                            @if ($userCurrentPackage->number_of_languages < 999999)
+                                <span
+                                    class="mx-2 d-inline-block badge @if ($languagesLeft < 0) badge-danger @elseif($languagesLeft == 0) badge-warning @else badge-primary @endif badge-pill">{{ $languagesLeft }}</span>
+                            @else
+                                <span class="mx-2 d-inline-block badge badge-success badge-pill">
+                                    {{ __('unlimited') }}</span>
+                            @endif
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ __('vCards Left') }} @if ($userCurrentPackage->number_of_vcards < 999999)
+                                @if ($vcardsLeft == 0)
+                                    <span
+                                        class=" mx-2 d-inline-block text-danger">{{ __('Limit is over') }}</span>
+                                @elseif($vcardsLeft < 0)
+                                    <span
+                                        class=" mx-2 d-inline-blocktext-danger">{{ __('Down Graded') }}</span>
+                                @endif
+                            @endif
+                            @if ($userCurrentPackage->number_of_vcards < 999999)
+                                <span
+                                    class="mx-2 d-inline-block badge @if ($vcardsLeft < 0) badge-danger @elseif($vcardsLeft == 0) badge-warning @else badge-primary @endif badge-pill">{{ $vcardsLeft }}</span>
+                            @else
+                                <span class="mx-2 d-inline-block badge badge-success badge-pill">
+                                    {{ __('unlimited') }}</span>
+                            @endif
+                        </li>
+
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                        data-dismiss="modal">{{ __('Close') }}</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+@endif

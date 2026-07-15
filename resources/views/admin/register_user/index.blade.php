@@ -48,6 +48,7 @@
                             <button class="btn btn-primary float-lg-right float-none btn-sm ml-2 mt-1" data-toggle="modal"
                                 data-target="#addUserModal"><i class="fas fa-plus"></i> {{ __('Add User') }}</button>
                             <form action="{{ url()->full() }}" class="float-lg-right float-none">
+                                <input type="hidden" name="language" value="{{ @$default->code }}">
                                 <input type="text" name="term" class="form-control min-w-250"
                                     value="{{ request()->input('term') }}"
                                     placeholder="{{ __('Search by Username / Email') }}">
@@ -177,9 +178,9 @@
                                                             <div class="dropdown-menu"
                                                                 aria-labelledby="dropdownMenuButton">
                                                                 <a class="dropdown-item"
-                                                                    href="{{ route('register.user.view', $user->id) }}">{{ __('Details') }}</a>
+                                                                    href="{{ route('register.user.view', $user->id) . '?language=' . $default->code }}">{{ __('Details') }}</a>
                                                                 <a class="dropdown-item"
-                                                                    href="{{ route('register.user.changePass', $user->id) }}">{{ __('Change Password') }}</a>
+                                                                    href="{{ route('register.user.changePass', $user->id) . '?language=' . $default->code }}">{{ __('Change Password') }}</a>
                                                                 <button class="editbtn dropdown-item" data-toggle="modal"
                                                                     data-target="#mailModal"
                                                                     data-email="{{ $user->email }}">{{ __('Mail') }}</button>
@@ -189,7 +190,8 @@
                                                                     @csrf
                                                                     <input type="hidden" name="user_id"
                                                                         value="{{ $user->id }}">
-                                                                    <button type="submit" class="deletebtn dropdown-item">
+                                                                    <button type="submit"
+                                                                        class="deletebtn dropdown-item">
                                                                         {{ __('Delete') }}
                                                                     </button>
                                                                 </form>
@@ -217,7 +219,10 @@
                 <div class="card-footer">
                     <div class="row">
                         <div class="d-inline-block mx-auto">
-                            {{ $users->appends(['term' => request()->input('term')])->links() }}
+                            {{ $users->appends([
+                                    'term' => request()->input('term'),
+                                    'language' => $default->code,
+                                ])->links() }}
                         </div>
                     </div>
                 </div>
@@ -301,13 +306,14 @@
                         <div class="form-group">
                             <label for="">{{ __('Confirm Password') }} *</label>
                             <input class="form-control" type="password" name="password_confirmation">
+                            <p id="errpassword_confirmation" class="text-danger mb-0 em"></p>
                         </div>
                         <div class="form-group">
                             <label for="">{{ __('Package / Plan') }} *</label>
                             <select name="package_id" class="form-control">
                                 @if (!empty($packages))
                                     @foreach ($packages as $package)
-                                        <option value="{{ $package->id }}">{{ $package->title }} ({{ $package->term }})
+                                        <option value="{{ $package->id }}">{{ __($package->title) }} ({{ __($package->term) }})
                                         </option>
                                     @endforeach
                                 @endif
@@ -319,7 +325,7 @@
                             <select name="payment_gateway" class="form-control">
                                 @if (!empty($gateways))
                                     @foreach ($gateways as $gateway)
-                                        <option value="{{ $gateway->name }}">{{ $gateway->name }}</option>
+                                        <option value="{{ $gateway->name }}">{{ __($gateway->name) }}</option>
                                     @endforeach
                                 @endif
                             </select>
@@ -336,14 +342,13 @@
                     </form>
                 </div>
                 <div class="modal-footer text-center">
-                    <button id="" data-form="ajaxForm" type="button" class="submitBtn btn btn-primary">{{ __('Add User') }}</button>
+                    <button id="" data-form="ajaxForm" type="button"
+                        class="submitBtn btn btn-primary">{{ __('Add User') }}</button>
                 </div>
             </div>
         </div>
     </div>
 @endsection
-
-
 
 @section('scripts')
     <script>
@@ -351,6 +356,8 @@
             $(".template-select").on('change', function() {
                 let userId = $(this).data('user_id');
                 let val = $(this).val();
+                                // Clear error messages
+                $(`#templateModal${userId} .text-danger`).text('');
 
                 if (val == 1) {
                     $("#templateModal" + userId).modal('show');
@@ -361,6 +368,12 @@
                     $(`#templateForm${userId}`).trigger('submit');
                 }
             });
+            // Check if there are validation errors and show the modal
+            @if ($errors->any())
+                let userId = {{ old('user_id') }}; // Ensure you have the correct user ID
+                $("#templateModal" + userId).modal('show');
+                 $(`#templateModal${userId} input[name='template']`).val("{{ old('template') }}");
+            @endif
         });
     </script>
 @endsection

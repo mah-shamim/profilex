@@ -8,9 +8,9 @@
     }
 @endphp
 
-@if (Session::has('currentLangCode'))
+@if (Session::has('userDashboardLang'))
     @php
-        $default = \App\Models\User\Language::where('code', Session::get('currentLangCode'))
+        $default = \App\Models\User\Language::where('code', Session::get('userDashboardLang'))
             ->where('user_id', $user->id)
             ->first();
     @endphp
@@ -51,19 +51,19 @@
                                 <li>
                                     <a href="{{ route('user-profile-update', ['language' => $default->code]) }}">
                                         <span
-                                            class="link-collapse">{{ $keywords['Edit_Profile'] ?? __('Edit Profile') }}</span>
+                                            class="link-collapse">{{__('Edit Profile') }}</span>
                                     </a>
                                 </li>
                             @endif
                             <li>
                                 <a href="{{ route('user.changePass', ['language' => $default->code]) }}">
                                     <span
-                                        class="link-collapse">{{ $keywords['Change_Password'] ?? __('Change Password') }}</span>
+                                        class="link-collapse">{{ __('Change Password') }}</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="{{ route('user-logout', ['language' => $default->code]) }}">
-                                    <span class="link-collapse">{{ $keywords['Logout'] ?? __('Logout') }}</span>
+                                    <span class="link-collapse">{{ __('Logout') }}</span>
                                 </a>
                             </li>
                         </ul>
@@ -77,7 +77,7 @@
                             <div class="form-group py-0">
                                 <input name="term" type="text" class="form-control sidebar-search ltr"
                                     value=""
-                                    placeholder="{{ $keywords['Search_Menu_Here'] ?? __('Search Menu Here') }} ...">
+                                    placeholder="{{  __('Search Menu Here') }} ...">
                             </div>
                         </form>
                     </div>
@@ -86,14 +86,14 @@
                 @if (request()->path() == 'user/dashboard') active @endif">
                     <a href="{{ route('user-dashboard', ['language' => $default->code]) }}">
                         <i class="la flaticon-paint-palette"></i>
-                        <p>{{ $keywords['Dashboard'] ?? __('Dashboard') }}</p>
+                        <p>{{ __('Dashboard') }}</p>
                     </a>
                 </li>
                 <li class="nav-item
                 @if (request()->path() == 'user/profile') active @endif">
                     <a href="{{ route('user-profile', ['language' => $default->code]) }}">
                         <i class="far fa-user-circle"></i>
-                        <p>{{ $keywords['Edit_Profile'] ?? __('Edit Profile') }} </p>
+                        <p>{{ __('Edit Profile') }} </p>
                     </a>
                 </li>
                 @if (!is_null($package))
@@ -103,7 +103,7 @@
                     @elseif(request()->path() == 'user/subdomain') active @endif">
                         <a data-toggle="collapse" href="#domains">
                             <i class="fas fa-link"></i>
-                            <p>{{ $keywords['Domains_and_URLs'] ?? __('Domains & URLs') }}</p>
+                            <p>{{ __('Domains & URLs') }}</p>
                             <span class="caret"></span>
                         </a>
                         <div class="collapse
@@ -117,7 +117,7 @@
                                     @if (request()->path() == 'user/domains') active @endif">
                                         <a href="{{ route('user-domains', ['language' => $default->code]) }}">
                                             <span
-                                                class="sub-item">{{ $keywords['Custom_Domain'] ?? __('Custom Domain') }}</span>
+                                                class="sub-item">{{ __('Custom Domain') }}</span>
                                         </a>
                                     </li>
                                 @endif
@@ -127,7 +127,7 @@
                                     @if (request()->path() == 'user/subdomain') active @endif">
                                         <a href="{{ route('user-subdomain', ['language' => $default->code]) }}">
                                             <span
-                                                class="sub-item">{{ $keywords['Subdomain_and_Path_URL'] ?? __('Subdomain & Path URL') }}</span>
+                                                class="sub-item">{{ __('Subdomain & Path URL') }}</span>
                                         </a>
                                     </li>
                                 @else
@@ -136,7 +136,7 @@
                                     @if (request()->path() == 'user/subdomain') active @endif">
                                         <a href="{{ route('user-subdomain', ['language' => $default->code]) }}">
                                             <span
-                                                class="sub-item">{{ $keywords['Path_Based_URL'] ?? __('Path Based URL') }}</span>
+                                                class="sub-item">{{__('Path Based URL') }}</span>
                                         </a>
                                     </li>
                                 @endif
@@ -151,7 +151,7 @@
                     @elseif (request()->routeIs('register.customer.changePass')) active @endif">
                     <a href="{{ route('user.register-user', ['language' => $default->code]) }}">
                         <i class="fas fa-users"></i>
-                        <p>{{ $keywords['Registered_User'] ?? __('Registered User') }}</p>
+                        <p>{{__('Registered User') }}</p>
                     </a>
                 </li>
                 {{-- End Register User --}}
@@ -173,7 +173,7 @@
                     @elseif(request()->path() == 'user/basic_settings/seo') active @endif">
                         <a data-toggle="collapse" href="#basic">
                             <i class="la flaticon-settings"></i>
-                            <p>{{ $keywords['Settings'] ?? __('Settings') }}</p>
+                            <p>{{ __('Settings') }}</p>
                             <span class="caret"></span>
                         </a>
                         <div class="collapse
@@ -194,18 +194,18 @@
                             <ul class="nav nav-collapse">
                                 <li class="@if (request()->path() == 'user/theme/version') active @endif">
                                     <a href="{{ route('user.theme.version', ['language' => $default->code]) }}">
-                                        <span class="sub-item">{{ $keywords['Themes'] ?? __('Themes') }}</span>
+                                        <span class="sub-item">{{ __('Themes') }}</span>
                                     </a>
                                 </li>
                                 <li class="@if (request()->path() == 'user/favicon') active @endif">
                                     <a href="{{ route('user.favicon', ['language' => $default->code]) }}">
-                                        <span class="sub-item">{{ $keywords['Favicon'] ?? __('Favicon') }}</span>
+                                        <span class="sub-item">{{ __('Favicon') }}</span>
                                     </a>
                                 </li>
                                 @if ($userBs->theme != 5)
                                     <li class="@if (request()->path() == 'user/logo') active @endif">
                                         <a href="{{ route('user.logo', ['language' => $default->code]) }}">
-                                            <span class="sub-item">{{ $keywords['Logo'] ?? __('Logo') }}</span>
+                                            <span class="sub-item">{{ __('Logo') }}</span>
                                         </a>
                                     </li>
                                 @endif
@@ -213,14 +213,14 @@
                                     <li class="@if (request()->path() == 'user/preloader') active @endif">
                                         <a href="{{ route('user.preloader', ['language' => $default->code]) }}">
                                             <span
-                                                class="sub-item">{{ $keywords['Preloader'] ?? __('Preloader') }}</span>
+                                                class="sub-item">{{ __('Preloader') }}</span>
                                         </a>
                                     </li>
                                 @endif
                                 <li class="@if (request()->path() == 'user/color') active @endif">
                                     <a href="{{ route('user.color.index', ['language' => $default->code]) }}">
                                         <span
-                                            class="sub-item">{{ $keywords['Color_Settings'] ?? __('Color Settings') }}</span>
+                                            class="sub-item">{{ __('Color Settings') }}</span>
                                     </a>
                                 </li>
                                 <li
@@ -228,7 +228,7 @@
                                     <a
                                         href="{{ route('user.basic_settings.general-settings', ['language' => $default->code]) }}">
                                         <span
-                                            class="sub-item">{{ $keywords['General_Settings'] ?? __('General Settings') }}</span>
+                                            class="sub-item">{{ __('General Settings') }}</span>
                                     </a>
                                 </li>
                                 <li
@@ -236,7 +236,7 @@
                                 @elseif(request()->is('user/social/*')) active @endif">
                                     <a href="{{ route('user.social.index', ['language' => $default->code]) }}">
                                         <span
-                                            class="sub-item">{{ $keywords['Social_Links'] ?? __('Social Links') }}</span>
+                                            class="sub-item">{{ __('Social Links') }}</span>
                                     </a>
                                 </li>
                                 @php
@@ -246,14 +246,14 @@
                                 @if (!empty($permissions) && array_intersect($permissions, $plugins))
                                     <li class="{{ request()->routeIs('user.plugins') ? 'active' : '' }}">
                                         <a href="{{ route('user.plugins', ['language' => $default->code]) }}">
-                                            <span class="sub-item">{{ $keywords['Plugins'] ?? __('Plugins') }}</span>
+                                            <span class="sub-item">{{  __('Plugins') }}</span>
                                         </a>
                                     </li>
                                 @endif
                                 <li class="@if (request()->path() == 'user/basic_settings/seo') active @endif">
                                     <a href="{{ route('admin.basic_settings.seo', ['language' => $default->code]) }}">
                                         <span
-                                            class="sub-item">{{ $keywords['SEO_Information'] ?? __('SEO Information') }}</span>
+                                            class="sub-item">{{ __('SEO Information') }}</span>
                                     </a>
                                 </li>
                                 <li
@@ -265,7 +265,7 @@
                                     <a data-toggle="collapse" href="#emailset"
                                         aria-expanded="{{ request()->path() == 'user/mail/information/subscriber' || request()->routeIs('user.basic_settings.mail_templates') || request()->routeIs('user.basic_settings.edit_mail_template') ? 'true' : 'false' }}">
                                         <span
-                                            class="sub-item">{{ $keywords['Email_Settings'] ?? __('Email Settings') }}</span>
+                                            class="sub-item">{{ __('Email Settings') }}</span>
                                         <span class="caret"></span>
                                     </a>
                                     <div class="collapse {{ request()->routeIs('user.basic_settings.mail_templates') || request()->routeIs('user.basic_settings.edit_mail_template') || request()->path() == 'user/mail/information/subscriber' ? 'show' : '' }}"
@@ -278,7 +278,7 @@
                                                 <a
                                                     href="{{ route('user.basic_settings.mail_templates', ['language' => $default->code]) }}">
                                                     <span
-                                                        class="sub-item">{{ $keywords['Mail_Templates'] ?? __('Mail Templates') }}</span>
+                                                        class="sub-item">{{ __('Mail Templates') }}</span>
                                                 </a>
                                             </li>
                                             <li
@@ -287,7 +287,7 @@
                                                 <a
                                                     href="{{ route('user.mail.information', ['language' => $default->code]) }}">
                                                     <span
-                                                        class="sub-item">{{ $keywords['Mail_Information'] ?? __('Mail Information') }}</span>
+                                                        class="sub-item">{{ __('Mail Information') }}</span>
                                                 </a>
                                             </li>
                                         </ul>
@@ -301,14 +301,14 @@
                     <li class="nav-item @if (request()->path() == 'user/home-page-text/edit') active @endif">
                         <a href="{{ route('user.home.page.text.edit', ['language' => $default->code]) }}">
                             <i class="fas fa-home"></i>
-                            <p>{{ $keywords['Home_Sections'] ?? __('Home Sections') }}</p>
+                            <p>{{ __('Home Sections') }}</p>
                         </a>
                     </li>
                     <li class="nav-item
                     @if (request()->path() == 'user/preference') active @endif">
                         <a href="{{ route('user.preference.index', ['language' => $default->code]) }}">
                             <i class="fas fa-toggle-on"></i>
-                            <p>{{ $keywords['Preference'] ?? __('Preference') }}</p>
+                            <p>{{ __('Preference') }}</p>
                         </a>
                     </li>
                 @endif
@@ -320,7 +320,7 @@
                         @elseif(request()->is('user/skill/*/edit')) active @endif">
                             <a href="{{ route('user.skill.index') . '?language=' . $default->code }}">
                                 <i class="fas fa-pencil-ruler"></i>
-                                <p>{{ $keywords['Skills'] ?? __('Skills') }}</p>
+                                <p>{{ __('Skills') }}</p>
                             </a>
                         </li>
                     @endif
@@ -331,7 +331,7 @@
                         @elseif (request()->is('user/service/*/edit')) active @endif">
                         <a href="{{ route('user.services.index') . '?language=' . $default->code }}">
                             <i class="fas fa-hands"></i>
-                            <p>{{ $keywords['Services'] ?? __('Services') }}</p>
+                            <p>{{ __('Services') }}</p>
                         </a>
                     </li>
                 @endif
@@ -345,7 +345,7 @@
                     @elseif(request()->is('user/job-experience/*/edit')) active @endif">
                             <a data-toggle="collapse" href="#experience">
                                 <i class="fas fa-user-cog"></i>
-                                <p>{{ $keywords['Experiences'] ?? __('Experiences') }}</p>
+                                <p>{{ __('Experiences') }}</p>
                                 <span class="caret"></span>
                             </a>
                             <div class="collapse
@@ -362,7 +362,7 @@
                                         <a
                                             href="{{ route('user.job.experiences.index') . '?language=' . $default->code }}">
                                             <span
-                                                class="sub-item">{{ $keywords['Job_Experiences'] ?? __('Job Experiences') }}</span>
+                                                class="sub-item">{{ __('Job Experiences') }}</span>
                                         </a>
                                     </li>
                                     <li
@@ -371,7 +371,7 @@
                                         <a
                                             href="{{ route('user.experience.index') . '?language=' . $default->code }}">
                                             <span
-                                                class="sub-item">{{ $keywords['Educations'] ?? __('Educations') }}</span>
+                                                class="sub-item">{{ __('Educations') }}</span>
                                         </a>
                                     </li>
                                 </ul>
@@ -385,7 +385,7 @@
                         @elseif(request()->is('user/achievement/*/edit')) active @endif">
                         <a href="{{ route('user.achievement.index', ['language' => $default->code]) }}">
                             <i class="fas fa-trophy"></i>
-                            <p>{{ $keywords['Achievements'] ?? __('Achievements') }}</p>
+                            <p>{{ __('Achievements') }}</p>
                         </a>
                     </li>
                 @endif
@@ -397,7 +397,7 @@
                     @elseif(request()->is('user/portfolio/*/edit')) active @endif">
                         <a data-toggle="collapse" href="#portfolio">
                             <i class="fas fa-chalkboard-teacher"></i>
-                            <p>{{ $keywords['Portfolios'] ?? __('Portfolios') }}</p>
+                            <p>{{ __('Portfolios') }}</p>
                             <span class="caret"></span>
                         </a>
                         <div class="collapse
@@ -409,7 +409,7 @@
                                 <li class="@if (request()->path() == 'user/portfolio-categories') active @endif">
                                     <a
                                         href="{{ route('user.portfolio.category.index') . '?language=' . $default->code }}">
-                                        <span class="sub-item">{{ $keywords['Category'] ?? __('Category') }}</span>
+                                        <span class="sub-item">{{ __('Category') }}</span>
                                     </a>
                                 </li>
                                 <li
@@ -418,7 +418,7 @@
                                 @elseif(request()->is('user/portfolio/*/edit')) active @endif">
                                     <a href="{{ route('user.portfolio.index') . '?language=' . $default->code }}">
                                         <span
-                                            class="sub-item">{{ $keywords['Portfolios'] ?? __('Portfolios') }}</span>
+                                            class="sub-item">{{ __('Portfolios') }}</span>
                                     </a>
                                 </li>
                             </ul>
@@ -431,7 +431,7 @@
                         @elseif(request()->is('user/testimonial/*/edit')) active @endif">
                         <a href="{{ route('user.testimonials.index') . '?language=' . $default->code }}">
                             <i class="far fa-comment"></i>
-                            <p>{{ $keywords['Testimonial'] ?? __('Testimonial') }}</p>
+                            <p>{{ __('Testimonial') }}</p>
                         </a>
                     </li>
                 @endif
@@ -443,7 +443,7 @@
                     @elseif(request()->is('user/blog/*/edit')) active @endif">
                         <a data-toggle="collapse" href="#blog">
                             <i class="fas fa-blog"></i>
-                            <p>{{ $keywords['Blogs'] ?? __('Blogs') }}</p>
+                            <p>{{ __('Blogs') }}</p>
                             <span class="caret"></span>
                         </a>
                         <div class="collapse
@@ -454,7 +454,7 @@
                             <ul class="nav nav-collapse">
                                 <li class="@if (request()->path() == 'user/blog-categories') active @endif">
                                     <a href="{{ route('user.blog.category.index') . '?language=' . $default->code }}">
-                                        <span class="sub-item">{{ $keywords['Category'] ?? __('Category') }}</span>
+                                        <span class="sub-item">{{ __('Category') }}</span>
                                     </a>
                                 </li>
                                 <li
@@ -462,7 +462,7 @@
                                 @if (request()->path() == 'user/blogs') active
                                 @elseif(request()->is('user/blog/*/edit')) active @endif">
                                     <a href="{{ route('user.blog.index') . '?language=' . $default->code }}">
-                                        <span class="sub-item">{{ $keywords['Blogs'] ?? __('Blogs') }}</span>
+                                        <span class="sub-item">{{ __('Blogs') }}</span>
                                     </a>
                                 </li>
                             </ul>
@@ -482,7 +482,7 @@
                     @elseif (request()->routeIs('user.form.inputEdit')) active @endif">
                         <a data-toggle="collapse" href="#appointment">
                             <i class="fas fa-tools"></i>
-                            <p>{{ $keywords['Appointment_Settings'] ?? __('Appointment Settings') }}</p>
+                            <p>{{ __('Appointment Settings') }}</p>
                             <span class="caret"></span>
                         </a>
                         <div class="collapse
@@ -497,7 +497,7 @@
                             <ul class="nav nav-collapse">
                                 <li class="@if (request()->routeIs('user.appointment.setting')) active @endif">
                                     <a href="{{ route('user.appointment.setting', ['language' => $default->code]) }}">
-                                        <span class="sub-item">{{ $keywords['Settings'] ?? __('Settings') }}</span>
+                                        <span class="sub-item">{{ __('Settings') }}</span>
                                     </a>
                                 </li>
                                 @if ($userBs->appointment_category == 1)
@@ -508,14 +508,14 @@
                                         <a
                                             href="{{ route('user.appointment.category') . '?language=' . $default->code }}">
                                             <span
-                                                class="sub-item">{{ $keywords['Categories'] ?? __('Categories') }}</span>
+                                                class="sub-item">{{ __('Categories') }}</span>
                                         </a>
                                     </li>
                                 @else
                                     <li class="@if (request()->routeIs('user.forminput')) active @endif">
                                         <a href="{{ route('user.forminput') . '?language=' . $default->code }}">
                                             <span
-                                                class="sub-item">{{ $keywords['Form_builder'] ?? __('Form builder') }}</span>
+                                                class="sub-item">{{ __('Form Builder') }}</span>
                                         </a>
                                     </li>
                                 @endif
@@ -525,14 +525,14 @@
                                     <a
                                         href="{{ route('user.appointment.timeslot', ['language' => $default->code]) }}">
                                         <span
-                                            class="sub-item">{{ $keywords['Time_Slots'] ?? __('Time Slots') }}</span>
+                                            class="sub-item">{{ __('Time Slots') }}</span>
                                     </a>
                                 </li>
                                 <li
                                     class="@if (request()->routeIs('user.holidays')) active 
                                  @elseif (request()->routeIs('user.holidays')) active @endif">
                                     <a href="{{ route('user.holidays', ['language' => $default->code]) }}">
-                                        <span class="sub-item">{{ $keywords['Holidays'] ?? __('Holidays') }}</span>
+                                        <span class="sub-item">{{  __('Holidays') }}</span>
                                     </a>
                                 </li>
                             </ul>
@@ -549,7 +549,7 @@
                     @elseif(request()->routeIs('user.rejectedAppointment')) active @endif">
                         <a data-toggle="collapse" href="#appointments">
                             <i class="fas fa-calendar"></i>
-                            <p>{{ $keywords['Appointments'] ?? __('Appointments') }}</p>
+                            <p>{{ __('Appointments') }}</p>
                             <span class="caret"></span>
                         </a>
                         <div class="collapse
@@ -566,28 +566,28 @@
                                         request()->routeIs('user.appointment.view') ||
                                         request()->routeIs('user.appointment.edit')) active @endif">
                                     <a href="{{ route('user.bookedAppointment', ['language' => $default->code]) }}">
-                                        <span class="sub-item">{{ $keywords['ALL'] ?? __('ALL') }}</span>
+                                        <span class="sub-item">{{ __('ALL') }}</span>
                                     </a>
                                 </li>
                                 <li class="@if (request()->routeIs('user.pendingAppointment')) active @endif">
                                     <a href="{{ route('user.pendingAppointment', ['language' => $default->code]) }}">
-                                        <span class="sub-item">{{ $keywords['Pending'] ?? __('Pending') }}</span>
+                                        <span class="sub-item">{{ __('Pending') }}</span>
                                     </a>
                                 </li>
                                 <li class="@if (request()->routeIs('user.approvedAppointment')) active @endif">
                                     <a href="{{ route('user.approvedAppointment', ['language' => $default->code]) }}">
-                                        <span class="sub-item">{{ $keywords['Approved'] ?? __('Approved') }}</span>
+                                        <span class="sub-item">{{ __('Approved') }}</span>
                                     </a>
                                 </li>
                                 <li class="@if (request()->routeIs('user.completedAppointment')) active @endif">
                                     <a
                                         href="{{ route('user.completedAppointment', ['language' => $default->code]) }}">
-                                        <span class="sub-item">{{ $keywords['Completed'] ?? __('Completed') }}</span>
+                                        <span class="sub-item">{{ __('Completed') }}</span>
                                     </a>
                                 </li>
                                 <li class="@if (request()->routeIs('user.rejectedAppointment')) active @endif">
                                     <a href="{{ route('user.rejectedAppointment', ['language' => $default->code]) }}">
-                                        <span class="sub-item">{{ $keywords['Rejected'] ?? __('Rejected') }}</span>
+                                        <span class="sub-item">{{ __('Rejected') }}</span>
                                     </a>
                                 </li>
                             </ul>
@@ -611,7 +611,7 @@
                     @elseif(request()->routeIs('user.vcard.keywords')) active @endif">
                         <a data-toggle="collapse" href="#vcard">
                             <i class="far fa-address-card"></i>
-                            <p>{{ $keywords['vCards_Management'] ?? __('vCards Management') }}</p>
+                            <p>{{ __('vCards Management') }}</p>
                             <span class="caret"></span>
                         </a>
                         <div class="collapse
@@ -638,12 +638,12 @@
                             @elseif(request()->routeIs('user.vcard.color')) active
                             @elseif(request()->routeIs('user.vcard.keywords')) active @endif">
                                     <a href="{{ route('user.vcard', ['language' => $default->code]) }}">
-                                        <span class="sub-item">{{ $keywords['vCards'] ?? __('vCards') }}</span>
+                                        <span class="sub-item">{{ __('vCards') }}</span>
                                     </a>
                                 </li>
                                 <li class="@if (request()->path() == 'user/vcard/create') active @endif">
                                     <a href="{{ route('user.vcard.create', ['language' => $default->code]) }}">
-                                        <span class="sub-item">{{ $keywords['Add_vCard'] ?? __('Add vCard') }}</span>
+                                        <span class="sub-item">{{ __('Add vCard') }}</span>
                                     </a>
                                 </li>
                             </ul>
@@ -661,7 +661,7 @@
                     @elseif(request()->routeIs('user.cv.section.content')) active @endif">
                         <a href="{{ route('user.cv', ['language' => $default->code]) }}">
                             <i class="far fa-file"></i>
-                            <p>{{ $keywords['CV_Management'] ?? __('CV Management') }}</p>
+                            <p>{{ __('CV Management') }}</p>
                         </a>
                     </li>
                 @endif
@@ -672,7 +672,7 @@
                     @elseif(request()->routeIs('user.qrcode.index')) active @endif">
                         <a data-toggle="collapse" href="#qrcode">
                             <i class="fas fa-qrcode"></i>
-                            <p>{{ $keywords['QR_Codes'] ?? __('QR Codes') }}</p>
+                            <p>{{ __('QR Codes') }}</p>
                             <span class="caret"></span>
                         </a>
                         <div class="collapse
@@ -683,13 +683,13 @@
                                 <li class="@if (request()->routeIs('user.qrcode')) active @endif">
                                     <a href="{{ route('user.qrcode', ['language' => $default->code]) }}">
                                         <span
-                                            class="sub-item">{{ $keywords['Generate_QR_Code'] ?? __('Generate QR Code') }}</span>
+                                            class="sub-item">{{ __('Generate QR Code') }}</span>
                                     </a>
                                 </li>
                                 <li class="@if (request()->routeIs('user.qrcode.index')) active @endif">
                                     <a href="{{ route('user.qrcode.index', ['language' => $default->code]) }}">
                                         <span
-                                            class="sub-item">{{ $keywords['Saved_QR_Codes'] ?? __('Saved QR Codes') }}</span>
+                                            class="sub-item">{{ __('Saved QR Codes') }}</span>
                                     </a>
                                 </li>
                             </ul>
@@ -703,7 +703,7 @@
                     @elseif(request()->path() == 'user/following-list') active @endif">
                         <a data-toggle="collapse" href="#follow">
                             <i class="fas fa-user-friends"></i>
-                            <p>{{ $keywords['Follower_Following'] ?? __('Follower/Following') }}</p>
+                            <p>{{ __('Follower/Following') }}</p>
                             <span class="caret"></span>
                         </a>
                         <div class="collapse
@@ -713,7 +713,7 @@
                             <ul class="nav nav-collapse">
                                 <li class="@if (request()->path() == 'user/follower-list') active @endif">
                                     <a href="{{ route('user.follower.list', ['language' => $default->code]) }}">
-                                        <span class="sub-item">{{ $keywords['Followers'] ?? __('Followers') }}</span>
+                                        <span class="sub-item">{{  __('Followers') }}</span>
                                     </a>
                                 </li>
                                 <li
@@ -721,7 +721,7 @@
                                 @if (request()->path() == 'user/following-list') active
                                 @elseif(request()->is('user/following-list')) active @endif">
                                     <a href="{{ route('user.following.list', ['language' => $default->code]) }}">
-                                        <span class="sub-item">{{ $keywords['Following'] ?? __('Following') }}</span>
+                                        <span class="sub-item">{{ __('Following') }}</span>
                                     </a>
                                 </li>
                             </ul>
@@ -733,7 +733,7 @@
                 @if (request()->path() == 'user/payment-log') active @endif">
                     <a href="{{ route('user.payment-log.index', ['language' => $default->code]) }}">
                         <i class="fas fa-list-ol"></i>
-                        <p>{{ $keywords['Payment_Logs'] ?? __('Payment Logs') }}</p>
+                        <p>{{ __('Payment Logs') }}</p>
                     </a>
                 </li>
 
@@ -746,7 +746,7 @@
                     @elseif(request()->is('user/language/*/edit/keyword')) active @endif">
                         <a href="{{ route('user.language.index', ['language' => $default->code]) }}">
                             <i class="fas fa-language"></i>
-                            <p>{{ $keywords['Language_Management'] ?? __('Language Management') }}</p>
+                            <p>{{ __('Language Management') }}</p>
                         </a>
                     </li>
                 @endif
@@ -757,7 +757,7 @@
                     @elseif(request()->is('user/package/checkout/*')) active @endif">
                     <a href="{{ route('user.plan.extend.index', ['language' => $default->code]) }}">
                         <i class="fas fa-file-invoice-dollar"></i>
-                        <p>{{ $keywords['Buy_Plan'] ?? __('Buy Plan') }}</p>
+                        <p>{{__('Buy Plan') }}</p>
                     </a>
                 </li>
                 {{-- Start Payment getway --}}
@@ -765,7 +765,7 @@
                     class="nav-item  @if (request()->path() == 'user/gateways') active   @elseif(request()->path() == 'user/offline/gateways') active @endif">
                     <a data-toggle="collapse" href="#gateways">
                         <i class="la flaticon-paypal"></i>
-                        <p>{{ $keywords['Payment_Gateways'] ?? __('Payment Gateways') }}</p>
+                        <p>{{ __('Payment Gateways') }}</p>
                         <span class="caret"></span>
                     </a>
                     <div class="collapse  @if (request()->path() == 'user/gateways') show   @elseif(request()->path() == 'user/offline/gateways') show @endif"
@@ -774,13 +774,13 @@
                             <li class="@if (request()->path() == 'user/gateways') active @endif">
                                 <a href="{{ route('user.gateway.index', ['language' => $default->code]) }}">
                                     <span
-                                        class="sub-item">{{ $keywords['Online_Gateways'] ?? __('Online Gateways') }}</span>
+                                        class="sub-item">{{ __('Online Gateways') }}</span>
                                 </a>
                             </li>
                             <li class="@if (request()->path() == 'user/offline/gateways') active @endif">
                                 <a href="{{ route('user.gateway.offline') . '?language=' . $default->code }}">
                                     <span
-                                        class="sub-item">{{ $keywords['Offline_Gateways'] ?? __('Offline Gateways') }}</span>
+                                        class="sub-item">{{ __('Offline Gateways') }}</span>
                                 </a>
                             </li>
                         </ul>
@@ -793,7 +793,7 @@
                     @if (request()->path() == 'user/cv-upload') active @endif">
                         <a href="{{ route('user.cv.upload', ['language' => $default->code]) }}">
                             <i class="fas fa-cloud-upload-alt"></i>
-                            <p>{{ $keywords['Upload_CV'] ?? __('Upload CV') }}</p>
+                            <p>{{ __('Upload CV') }}</p>
                         </a>
                     </li>
                 @endif
@@ -801,7 +801,7 @@
                     @if (request()->path() == 'user/change-password') active @endif">
                     <a href="{{ route('user.changePass', ['language' => $default->code]) }}">
                         <i class="fas fa-key"></i>
-                        <p>{{ $keywords['Change_Password'] ?? __('Change Password') }}</p>
+                        <p>{{ __('Change Password') }}</p>
                     </a>
                 </li>
             </ul>

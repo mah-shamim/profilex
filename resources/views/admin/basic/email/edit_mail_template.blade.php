@@ -1,4 +1,15 @@
 @extends('admin.layout')
+@if (Session::has('admin_lang'))
+    @php
+        $admin_lang = Session::get('admin_lang');
+        $cd = str_replace('admin_', '', $admin_lang);
+        $default = \App\Models\Language::where('code', $cd)->first();
+    @endphp
+@else
+    @php
+        $default = \App\Models\Language::where('is_default', 1)->first();
+    @endphp
+@endif
 
 @section('content')
   <div class="page-header">
@@ -43,7 +54,7 @@
           <div class="card-title d-inline-block">{{ __('Edit Mail Template') }}</div>
           <a
             class="btn btn-info btn-sm float-right d-inline-block"
-            href="{{ route('admin.mail_templates') }}"
+            href="{{ route('admin.mail_templates', ['language' => $default->code]) }}"
           >
             <span class="btn-label">
               <i class="fas fa-backward" style="font-size: 12px;"></i>
@@ -70,7 +81,7 @@
                         type="text"
                         class="form-control text-capitalize"
                         name="email_type"
-                        value="{{ $templateInfo->email_type }}"
+                        value="{{ __($templateInfo->email_type) }}"
                         readonly
                       >
                     </div>
@@ -86,7 +97,7 @@
                         class="form-control"
                         name="email_subject"
                         placeholder="{{__('Enter Mail Subject')}}"
-                        value="{{ $templateInfo->email_subject }}"
+                        value="{{ __($templateInfo->email_subject) }}"
                       >
                       @if ($errors->has('email_subject'))
                         <p class="mt-1 mb-0 text-danger">{{ $errors->first('email_subject') }}</p>

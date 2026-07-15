@@ -72,13 +72,20 @@ class FlutterWaveController extends Controller
         }
 
         $transaction = json_decode($response);
-
-        if (!$transaction->data && !$transaction->data->link) {
+        // Check if the transaction data is valid
+        if (isset($transaction->data) && isset($transaction->data->link)) {
+            return redirect()->to($transaction->data->link);
+        } else {
             // there was an error from the API
-            return redirect($cancel_url)->with('error', 'API returned error: ' . $transaction->message);
+            return redirect($cancel_url)->with('error', 'API returned error: ' . ($transaction->message ?? 'Unexpected response structure'));
         }
 
-        return redirect()->to($transaction->data->link);
+        // if (!$transaction->data && !$transaction->data->link) {
+        //     // there was an error from the API
+        //     return redirect($cancel_url)->with('error', 'API returned error: ' . $transaction->message);
+        // }
+
+        // return redirect()->to($transaction->data->link);
     }
 
     public function successPayment(Request $request)
@@ -152,7 +159,7 @@ class FlutterWaveController extends Controller
                         $mailer->mailFromAdmin($data);
 
 
-                        session()->flash('success', __('successful_payment'));
+                        session()->flash('success', __('successful payment'));
                         Session::forget('request');
                         Session::forget('paymentFor');
                         return redirect()->route('success.page');
@@ -184,7 +191,7 @@ class FlutterWaveController extends Controller
                         ];
                         $mailer->mailFromAdmin($data);
 
-                        session()->flash('success', __('successful_payment'));
+                        session()->flash('success', __('successful payment'));
                         Session::forget('request');
                         Session::forget('paymentFor');
                         return redirect()->route('success.page');

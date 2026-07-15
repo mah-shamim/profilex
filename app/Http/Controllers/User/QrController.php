@@ -8,6 +8,9 @@ use App\Models\User\UserQrCode;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use BaconQrCode\Renderer\Image\Png;
+use BaconQrCode\Writer;
 use Image;
 
 class QrController extends Controller
@@ -20,6 +23,7 @@ class QrController extends Controller
 
     public function qrCode()
     {
+
         $bs = BasicSetting::firstOrCreate([
             'user_id' => Auth::user()->id
         ]);
@@ -28,14 +32,12 @@ class QrController extends Controller
             $directory = public_path('assets/front/img/user/qr/');
             @mkdir($directory, 0775, true);
             $fileName = uniqid() . '.png';
-
             \QrCode::size(250)->errorCorrection('H')
                 ->color(0, 0, 0)
                 ->format('png')
                 ->style('square')
                 ->eye('square')
                 ->generate(url(Auth::user()->username), $directory . $fileName);
-
 
             $bs->qr_image = $fileName;
             $bs->qr_url = url(Auth::user()->username);
@@ -81,22 +83,15 @@ class QrController extends Controller
             $mergedImage = uniqid() . '.' . $img->getClientOriginalExtension();
             $img->move($directory, $mergedImage);
         }
-
-
-
         // generating & saving the qr code in folder
         $qrcode->generate($request->url, $directory . $qrImage);
-
-
 
         // calcualte the inserted image size
         $qrSize = $request->size;
 
-
         if ($type == 'image') {
             $imageSize = $request->image_size;
             $insertedImgSize = ($qrSize * $imageSize) / 100;
-
 
             // inserting image using Image Intervention & saving the qr code in folder
             if ($request->hasFile('image')) {
@@ -106,7 +101,6 @@ class QrController extends Controller
                 $logo->resize(null, $insertedImgSize, function ($constraint) {
                     $constraint->aspectRatio();
                 });
-
 
                 $logoWidth = $logo->width();
                 $logoHeight = $logo->height();
@@ -124,11 +118,8 @@ class QrController extends Controller
                         $constraint->aspectRatio();
                     });
 
-
                     $logoWidth = $logo->width();
                     $logoHeight = $logo->height();
-
-
                     $qr->insert($logo, 'top-left', (int) (((($qrSize - $logoWidth) * $request->image_x) / 100)), (int) (((($qrSize - $logoHeight) * $request->image_y) / 100)));
 
                     $qr->save($directory . $qrImage);
@@ -211,7 +202,7 @@ class QrController extends Controller
 
         $this->clearFilters($bs);
 
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return back();
     }
 
@@ -220,7 +211,7 @@ class QrController extends Controller
         $bs = BasicSetting::where('user_id', Auth::user()->id)->first();
         $this->clearFilters($bs, 'clear');
 
-        Session::flash('success', toastrMsg('Cleared_all_filters'));
+        Session::flash('success', __('Cleared all filters'));
         return back();
     }
 
@@ -257,7 +248,7 @@ class QrController extends Controller
         @unlink(public_path('assets/front/img/user/qr/' . $qrcode->image));
         $qrcode->delete();
 
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
     public function bulkDelete(Request $request)
@@ -268,7 +259,7 @@ class QrController extends Controller
             @unlink(public_path('assets/front/img/user/qr/' . $qrcode->image));
             $qrcode->delete();
         }
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully') . '!');
         return "success";
     }
 }

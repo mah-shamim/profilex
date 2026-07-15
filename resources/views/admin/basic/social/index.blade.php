@@ -59,7 +59,7 @@
                                         <p class="mb-0 text-danger">{{ $errors->first('icon') }}</p>
                                     @endif
                                     <div class="mt-2">
-                                        <small>{{ __('NB: click on the dropdown icon to select a social link icon') }}.</small>
+                                        <small>{{ __('Click on the dropdown icon to select a social link icon') }}.</small>
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -74,9 +74,12 @@
                                     <label for="">{{ __('Serial Number') }} **</label>
                                     <input type="number" class="form-control ltr" name="serial_number" value=""
                                         placeholder="{{ __('Enter Serial Number') }}">
+                                        @if ($errors->has('serial_number'))
+                                        <p class="mb-0 text-danger">{{ $errors->first('serial_number') }}</p>
+                                    @endif
                                     <p id="errserial_number" class="mb-0 text-danger em"></p>
                                     <p class="text-warning">
-                                        <small>{{ __('The higher the serial number is, the later the social link will be shown') }}.</small>
+                                        <small>{{ __('The higher the serial number is, the later the social link will be shown'). '.' }}</small>
                                     </p>
                                 </div>
                             </div>
@@ -128,7 +131,7 @@
                                                     <td>{{ $social->serial_number }}</td>
                                                     <td>
                                                         <a class="btn btn-secondary btn-sm"
-                                                            href="{{ route('admin.social.edit', $social->id) }}">
+                                                            href="{{ route('admin.social.edit', $social->id) }}?language={{ $default->code }}">
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>

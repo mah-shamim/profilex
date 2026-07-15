@@ -1,7 +1,7 @@
 @extends('user.layout')
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['CV_Content'] ?? __('CV Content') }}</h4>
+        <h4 class="page-title">{{ __('CV Content') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="#">
@@ -12,7 +12,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="{{ route('user.cv') }}">{{ $keywords['CV_Management'] ?? __('CV Management') }}</a>
+                <a href="{{ route('user.cv') }}">{{ __('CV Management') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
@@ -24,7 +24,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Information'] ?? __('Information') }}</a>
+                <a href="#">{{ __('Information') }}</a>
             </li>
         </ul>
     </div>
@@ -35,16 +35,16 @@
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="card-title d-inline-block" dir="{{ $cv->direction == 2 ? 'rtl' : 'ltr' }}">
-                                {!! $cv->contact_title !!}</div>
+                                {!! __($cv->contact_title) !!}</div>
                             <a class="editbtn btn btn-warning btn-sm ml-4" data-toggle="modal" data-target="#renameModal"
-                                title="Rename Contact Section" data-contact_title="{{ $cv->contact_title }}"><i
+                                title="{{ __('Rename Contact Section') }}" data-contact_title="{{ $cv->contact_title }}"><i
                                     class="far fa-edit"></i></a>
                         </div>
                         <div class="col-lg-6">
                             <a href="{{ route('user.cv') . '?language=' . request('language') }}"
                                 class="btn btn-sm btn-primary float-right">
                                 <i class="fas fa-backward"></i>
-                                {{ $keywords['Back'] ?? __('Back') }}
+                                {{ __('Back') }}
                             </a>
                         </div>
                     </div>
@@ -54,11 +54,9 @@
                         <div class="col-lg-12">
                             @if ($cv->direction == 2)
                                 <div class="alert alert-info text-dark">
-                                    If you want to enter <strong>LTR word / text</strong> in <strong>Content</strong> field,
-                                    then wrap that <strong>word / text</strong> with
-                                    <strong><code>{{ '<span dir="ltr"></span>' }}</code></strong>
+                                    {{__('If you want to enter')}} <strong>{{ __('LTR word / text') }}</strong> {{ __('in') }} <strong>{{ __('Content') }}</strong> {{ __('field, then wrap that') }} <strong>{{ __('word / text') }}</strong> {{ __('with') }} <strong><code>{{ '<span dir="ltr"></span>' }}</code></strong>
                                     <br>
-                                    For example,
+                                    {{ __('For example,') }}
                                     <div class="row">
                                         <div class="col-6">
                                             <ul class="pl-3">
@@ -93,9 +91,9 @@
                                         <div class="col-lg-12">
                                             <div class="form-group">
                                                 <label for=""
-                                                    class="d-block mb-2">{{ $keywords['Infromation'] ?? __('Infromation') }}</label>
+                                                    class="d-block mb-2">{{ __('Information') }}</label>
                                                 <button class="btn btn-primary"
-                                                    @click="addInformation()">{{ $keywords['Add_Information'] ?? __('Add Information') }}</button>
+                                                    @click="addInformation()">{{ __('Add Information') }}</button>
                                             </div>
                                         </div>
                                     </div>
@@ -105,7 +103,7 @@
                                         :key="information.uniqid">
                                         <div class="col-lg-3">
                                             <div class="form-group">
-                                                <label for="">{{ $keywords['Icon'] ?? __('Icon') }} **</label>
+                                                <label for="">{{ __('Icon') }} **</label>
                                                 <div class="btn-group d-block">
                                                     <button type="button" class="btn btn-primary iconpicker-component"><i
                                                             :id="'cv-icp-icon' + index"
@@ -124,7 +122,7 @@
                                         <div class="col-lg-3">
                                             <div class="form-group">
                                                 <label
-                                                    for="">{{ $keywords['Icon_Color'] ?? __('Icon Color') }}</label>
+                                                    for="">{{ __('Icon Color') }}</label>
                                                 <input name="colors[]"
                                                     :class="'jscolor jscolor' + information.uniqid + ' ltr form-control'"
                                                     :value="information.color" @change="setColor($event, index)"
@@ -134,7 +132,7 @@
                                         </div>
                                         <div class="col-lg-4">
                                             <div class="form-group">
-                                                <label for="">{{ $keywords['Content'] ?? __('Content') }}</label>
+                                                <label for="">{{ __('Content') }}</label>
                                                 <input name="contents[]"
                                                     class="form-control {{ $cv->direction == 2 ? 'rtl' : '' }}"
                                                     v-model="information.content" type="text">
@@ -159,7 +157,7 @@
                         <div class="form-group from-show-notify row">
                             <div class="col-12 text-center">
                                 <button type="submit" data-form="ajaxForm" id=""
-                                    class="submitBtn btn btn-success">{{ $keywords['Update'] ?? __('Update') }}</button>
+                                    class="submitBtn btn btn-success">{{ __('Update') }}</button>
                             </div>
                         </div>
                     </div>
@@ -175,7 +173,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLongTitle">
-                        {{ $keywords['Rename_Contact_Section_Title'] ?? __('Rename Contact Section Title') }}</h5>
+                        {{ __('Rename Contact Section Title') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -185,11 +183,11 @@
                         <div class="row">
                             <div class="col-12">
                                 <div class="alert alert-info text-dark">
-                                    If you want to enter <strong>LTR word / text</strong> in <strong>Contact Section
-                                        Title</strong> field, then wrap that <strong>word / text</strong> with
+                                    {{ __('If you want to enter') }} <strong>{{ __('LTR word / text') }}</strong> {{ __('in') }} <strong>{{ __('Contact Section
+                                        Title') }}</strong> {{ __('field, then wrap that') }} <strong>{{ __('word / text') }}</strong> {{ __('with') }}
                                     <strong><code>{{ '<span dir="ltr"></span>' }}</code></strong>
                                     <br>
-                                    For example,
+                                    {{ __('For example,') }}
                                     <div class="row">
                                         <div class="col-6">
                                             <ul class="pl-3">
@@ -222,9 +220,9 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary"
-                        data-dismiss="modal">{{ $keywords['Close'] ?? __('Close') }}</button>
+                        data-dismiss="modal">{{ __('Close') }}</button>
                     <button type="button" class="btn btn-primary"
-                        id="updateBtn">{{ $keywords['Update'] ?? __('Update') }}</button>
+                        id="updateBtn">{{ __('Update') }}</button>
                 </div>
             </div>
         </div>

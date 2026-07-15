@@ -24,7 +24,7 @@
 @endif
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Categories'] ?? __('Categories') }}</h4>
+        <h4 class="page-title">{{  __('Categories') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -35,13 +35,13 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Appointment_Settings'] ?? __('Appointment Settings') }}</a>
+                <a href="#">{{ __('Appointment Settings') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Categories'] ?? __('Categories') }}</a>
+                <a href="#">{{ __('Categories') }}</a>
             </li>
         </ul>
     </div>
@@ -51,18 +51,18 @@
                 <div class="card-header">
                     <div class="row">
                         <div class="col-lg-4">
-                            <div class="card-title d-inline-block">{{ $keywords['Categories'] ?? __('Categories') }}</div>
+                            <div class="card-title d-inline-block">{{ __('Categories') }}</div>
                         </div>
                         <div class="col-lg-3">
-                            
+                            @includeIf('user.partials.language')
                         </div>
                         <div class="col-lg-4 offset-lg-1 mt-2 mt-lg-0">
                             <a href="#" data-toggle="modal" data-target="#createModal"
                                 class="btn btn-primary btn-sm float-lg-right float-left"><i class="fas fa-plus"></i>
-                                {{ $keywords['Add'] ?? __('Add') }}</a>
+                                {{ __('Add') }}</a>
                             <button class="btn btn-danger float-right btn-sm mr-2 d-none bulk-delete"
                                 data-href="{{ route('user.bulk-delete-category') }}">
-                                <i class="flaticon-interface-5"></i> {{ $keywords['Delete'] ?? __('Delete') }}
+                                <i class="flaticon-interface-5"></i> {{ __('Delete') }}
                             </button>
                         </div>
                     </div>
@@ -81,7 +81,7 @@
                                 </div>
                             @endif
                             @if (count($categories) == 0)
-                                <h3 class="text-center">{{ $keywords['NO_CATEGORY_FOUND'] ?? __('NO CATEGORY FOUND') }} !
+                                <h3 class="text-center">{{ __('NO CATEGORY FOUND') }} !
                                 </h3>
                             @else
                                 <div class="table-responsive">
@@ -91,13 +91,13 @@
                                                 <th scope="col">
                                                     <input type="checkbox" class="bulk-check" data-val="all">
                                                 </th>
-                                                <th scope="col">{{ $keywords['Category_Icon'] ?? __('Category Icon') }}
+                                                <th scope="col">{{  __('Category Icon') }}
                                                 </th>
-                                                <th scope="col">{{ $keywords['Category_Name'] ?? __('Category Name') }}
+                                                <th scope="col">{{ __('Category Name') }}
                                                 </th>
-                                                <th scope="col">{{ $keywords['Fee'] ?? __('Fee') }}
+                                                <th scope="col">{{ __('Fee') }}
                                                     ({{ $userBs->base_currency_symbol }})</th>
-                                                <th scope="col">{{ $keywords['Actions'] ?? __('Actions') }}</th>
+                                                <th scope="col">{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -108,7 +108,8 @@
                                                             data-val="{{ $category->id }}">
                                                     </td>
                                                     <td>
-                                                        <img width="100" src="{{ asset('assets/user/img/category') . '/' . $category->image }}"
+                                                        <img width="100"
+                                                            src="{{ asset('assets/user/img/category') . '/' . $category->image }}"
                                                             alt="Icon">
                                                     </td>
                                                     <td>{{ $category->name }}</td>
@@ -119,7 +120,7 @@
                                                             <span class="btn-label">
                                                                 <i class="fas fa-file"></i>
                                                             </span>
-                                                            {{ $keywords['Form'] ?? __('Form') }}
+                                                            {{ __('Form') }}
                                                         </a>
                                                         <a class="btn btn-secondary btn-sm mr-1 editbtnAd" href="#"
                                                             data-toggle="modal" data-target="#editCategoryModal"
@@ -130,7 +131,7 @@
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>
-                                                            {{ $keywords['Edit'] ?? __('Edit') }}
+                                                            {{ __('Edit') }}
                                                         </a>
                                                         <form class="deleteform d-inline-block"
                                                             action="{{ route('user.category.delete', ['category' => $category->id]) }}"
@@ -140,7 +141,7 @@
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-trash"></i>
                                                                 </span>
-                                                                {{ $keywords['Delete'] ?? __('Delete') }}
+                                                                {{ __('Delete') }}
                                                             </button>
                                                         </form>
                                                     </td>

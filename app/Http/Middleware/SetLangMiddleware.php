@@ -18,7 +18,7 @@ class SetLangMiddleware
    */
   public function handle($request, Closure $next)
   {
-    if (session()->has('lang')) {
+    if (session()->has('lang')) {  
       app()->setLocale(session()->get('lang'));
     } else {
       $defaultLang = Language::where('is_default', 1)->first();

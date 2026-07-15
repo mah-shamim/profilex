@@ -17,7 +17,7 @@ class Blog extends Model
         "category_id",
         "user_id",
         "meta_keywords",
-        "meta_description",
+        "meta_description", 
     ];
 
     public function user() {

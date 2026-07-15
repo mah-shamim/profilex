@@ -23,7 +23,7 @@ $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Sup
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Follower_List'] ?? __('Follower List') }}</h4>
+        <h4 class="page-title">{{ __('Follower List') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user.follower.list') }}">
@@ -34,13 +34,13 @@ $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Sup
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Follower_Page'] ?? __('Follower Page') }}</a>
+                <a href="#">{{ __('Follower Page') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Followers'] ?? __('Followers') }}</a>
+                <a href="#">{{ __('Followers') }}</a>
             </li>
         </ul>
     </div>
@@ -50,7 +50,7 @@ $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Sup
                 <div class="card-header">
                     <div class="row">
                         <div class="col-lg-4">
-                            <div class="card-title d-inline-block">{{ $keywords['Followers'] ?? __('Followers') }}</div>
+                            <div class="card-title d-inline-block">{{ __('Followers') }}</div>
                         </div>
                         <div class="col-lg-3">
                         </div>
@@ -62,22 +62,22 @@ $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Sup
                     <div class="row">
                         <div class="col-lg-12">
                             @if (is_null($userDefaultLang))
-                                <h3 class="text-center">{{ $keywords['NO_LANGUAGE_FOUND'] ?? __('NO LANGUAGE FOUND') }}
+                                <h3 class="text-center">{{ __('NO LANGUAGE FOUND') }}
                                 </h3>
                             @else
                                 @if (count($users) == 0)
                                     <h3 class="text-center">
-                                        {{ $keywords['NO_FOLLOWER_FOUND'] ?? __('NO FOLLOWER FOUND') }}</h3>
+                                        {{ __('NO FOLLOWER FOUND') }}</h3>
                                 @else
                                     <div class="table-responsive">
                                         <table class="table table-striped mt-3">
                                             <thead>
                                                 <tr>
-                                                    <th scope="col">{{ $keywords['Image'] ?? __('Image') }}</th>
-                                                    <th scope="col">{{ $keywords['User_name'] ?? __('User name') }}
+                                                    <th scope="col">{{ __('Image') }}</th>
+                                                    <th scope="col">{{ __('User name') }}
                                                     </th>
-                                                    <th scope="col">{{ $keywords['Email'] ?? __('Email') }}</th>
-                                                    <th scope="col">{{ $keywords['Actions'] ?? __('Actions') }}</th>
+                                                    <th scope="col">{{ __('Email') }}</th>
+                                                    <th scope="col">{{ __('Actions') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -94,7 +94,7 @@ $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Sup
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-eye"></i>
                                                                 </span>
-                                                                {{ $keywords['View'] ?? __('View') }}
+                                                                {{ __('View') }}
                                                             </a>
                                                         </td>
                                                     </tr>

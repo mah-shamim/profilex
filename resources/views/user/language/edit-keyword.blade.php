@@ -1,6 +1,6 @@
 @extends('user.layout')
 
-@if (!empty($la) && $la->rtl == 1)
+{{-- @if (!empty($la) && $la->rtl == 1)
     @section('styles')
         <style>
             form input {
@@ -8,8 +8,8 @@
             }
         </style>
     @endsection
-@endif
-
+@endif --}}
+{{-- 
 @if (empty($la) && $be->default_language_direction == 'rtl')
     @section('styles')
         <style>
@@ -18,11 +18,11 @@
             }
         </style>
     @endsection
-@endif
+@endif --}}
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Edit_Keyword'] ?? __('Edit Keyword') }}</h4>
+        <h4 class="page-title">{{  __('Edit Keyword') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('admin.dashboard') }}">
@@ -34,13 +34,13 @@
             </li>
             <li class="nav-item">
                 <a
-                    href="{{ route('user.language.index') . '?language=' . request('language') }}">{{ $keywords['Language_Management'] ?? __('Language Management') }}</a>
+                    href="{{ route('user.language.index') . '?language=' . request('language') }}">{{  __('Language Management') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Edit_Keyword'] ?? __('Edit Keyword') }}</a>
+                <a href="#">{{  __('Edit Keyword') }}</a>
             </li>
         </ul>
     </div>
@@ -49,13 +49,13 @@
             <div class="card">
                 <div class="card-header">
                     <div class="card-title d-inline-block">
-                        {{ $keywords['Edit_Language_Keyword'] ?? __('Edit Language Keyword') }}</div>
+                        {{  __('Edit Language Keyword') }}</div>
                     <a class="btn btn-info btn-sm float-right d-inline-block"
                         href="{{ route('user.language.index') . '?language=' . request('language') }}">
                         <span class="btn-label">
                             <i class="fas fa-backward"></i>
                         </span>
-                        {{ $keywords['Back'] ?? __('Back') }}
+                        {{  __('Back') }}
                     </a>
                 </div>
                 <div class="card-body pt-5 pb-5">
@@ -86,7 +86,7 @@
                         <div class="form-group from-show-notify row">
                             <div class="col-12 text-center">
                                 <button id="updateBtn" type="button"
-                                    class="btn btn-success">{{ $keywords['Update'] ?? __('Update') }}</button>
+                                    class="btn btn-success">{{  __('Update') }}</button>
                             </div>
                         </div>
                     </div>

@@ -32,9 +32,6 @@ class BcategoryController extends Controller
 
     public function store(Request $request)
     {
-        $messages = [
-            'language_id.required' => 'The language field is required'
-        ];
 
         $rules = [
             'language_id' => 'required',
@@ -43,7 +40,7 @@ class BcategoryController extends Controller
             'serial_number' => 'required|integer',
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());

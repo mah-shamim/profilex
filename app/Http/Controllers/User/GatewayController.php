@@ -31,27 +31,51 @@ class GatewayController extends Controller
 
     public function paypalUpdate(Request $request)
     {
-        $paypal = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'paypal']])->first();
-        $paypal->status = $request->status;
+        $user = Auth::guard('web')->user();
 
-        $information = [];
-        $information['client_id'] = $request->client_id;
-        $information['client_secret'] = $request->client_secret;
-        $information['sandbox_check'] = $request->sandbox_check;
-        $information['text'] = "Pay via your PayPal account.";
+        // Get existing record or create new instance
+        $paypal = UserPaymentGateway::firstOrNew(
+            [
+                'user_id' => $user->id,
+                'keyword' => 'paypal'
+            ],
+            [
+                'information' => json_encode([]) 
+            ]
+        );
+
+        // Set properties
+        $paypal->status = $request->status ?? 0;
+
+        $information = [
+            'client_id' => $request->client_id,
+            'client_secret' => $request->client_secret,
+            'sandbox_check' => $request->sandbox_check ?? 0,
+            'text' => "Pay via your PayPal account."
+        ];
 
         $paypal->information = json_encode($information);
-
         $paypal->save();
 
-        $request->session()->flash('success', toastrMsg("Updated_successfully!"));
-
-        return back();
+        return back()->with('success', __("Updated successfully") . '!');
     }
+
 
     public function stripeUpdate(Request $request)
     {
-        $stripe = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'stripe']])->first();
+        $user = Auth::guard('web')->user();
+
+        // Get existing record or create new instance
+        $stripe = UserPaymentGateway::firstOrNew(
+            [
+                'user_id' => $user->id,
+                'keyword' => 'stripe'
+            ],
+            [
+                'information' => json_encode([]) 
+            ]
+        );
+
         $stripe->status = $request->status;
 
         $information = [];
@@ -63,14 +87,25 @@ class GatewayController extends Controller
 
         $stripe->save();
 
-        $request->session()->flash('success', toastrMsg("Updated_successfully!"));
+        $request->session()->flash('success', __("Updated successfully") . '!');
 
         return back();
     }
 
     public function paystackUpdate(Request $request)
     {
-        $paystack = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'paystack']])->first();
+        $user = Auth::guard('web')->user();
+
+        // Get existing record or create new instance
+        $paystack = UserPaymentGateway::firstOrNew(
+            [
+                'user_id' => $user->id,
+                'keyword' => 'paystack'
+            ],
+            [
+                'information' => json_encode([]) 
+            ]
+        );
         $paystack->status = $request->status;
 
         $information = [];
@@ -82,14 +117,25 @@ class GatewayController extends Controller
 
         $paystack->save();
 
-        $request->session()->flash('success', toastrMsg("Updated_successfully!"));
+        $request->session()->flash('success', __("Updated successfully") . '!');
 
         return back();
     }
 
     public function paytmUpdate(Request $request)
     {
-        $paytm = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'paytm']])->first();
+        $user = Auth::guard('web')->user();
+
+        // Get existing record or create new instance
+        $paytm = UserPaymentGateway::firstOrNew(
+            [
+                'user_id' => $user->id,
+                'keyword' => 'paytm'
+            ],
+            [
+                'information' => json_encode([]) 
+            ]
+        );
         $paytm->status = $request->status;
 
         $information = [];
@@ -105,14 +151,25 @@ class GatewayController extends Controller
         $paytm->save();
 
 
-        $request->session()->flash('success', toastrMsg("Updated_successfully!"));
+        $request->session()->flash('success', __("Updated successfully") . '!');
 
         return back();
     }
 
     public function flutterwaveUpdate(Request $request)
     {
-        $flutterwave = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'flutterwave']])->first();
+        $user = Auth::guard('web')->user();
+
+        // Get existing record or create new instance
+        $flutterwave = UserPaymentGateway::firstOrNew(
+            [
+                'user_id' => $user->id,
+                'keyword' => 'flutterwave'
+            ],
+            [
+                'information' => json_encode([]) 
+            ]
+        );
         $flutterwave->status = $request->status;
 
         $information = [];
@@ -124,14 +181,25 @@ class GatewayController extends Controller
 
         $flutterwave->save();
 
-        $request->session()->flash('success', toastrMsg("Updated_successfully!"));
+        $request->session()->flash('success', __("Updated successfully") . '!');;
 
         return back();
     }
 
     public function instamojoUpdate(Request $request)
     {
-        $instamojo = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'instamojo']])->first();
+        $user = Auth::guard('web')->user();
+
+        // Get existing record or create new instance
+        $instamojo = UserPaymentGateway::firstOrNew(
+            [
+                'user_id' => $user->id,
+                'keyword' => 'instamojo'
+            ],
+            [
+                'information' => json_encode([]) 
+            ]
+        );
         $instamojo->status = $request->status;
 
         $information = [];
@@ -144,14 +212,26 @@ class GatewayController extends Controller
 
         $instamojo->save();
 
-        $request->session()->flash('success', toastrMsg("Updated_successfully!"));
+        $request->session()->flash('success', __("Updated successfully") . '!');
 
         return back();
     }
 
     public function mollieUpdate(Request $request)
     {
-        $mollie = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'mollie']])->first();
+
+        $user = Auth::guard('web')->user();
+
+        // Get existing record or create new instance
+        $mollie = UserPaymentGateway::firstOrNew(
+            [
+                'user_id' => $user->id,
+                'keyword' => 'mollie'
+            ],
+            [
+                'information' => json_encode([]) 
+            ]
+        );
         $mollie->status = $request->status;
 
         $information = [];
@@ -166,14 +246,26 @@ class GatewayController extends Controller
         setEnvironmentValue($arr);
         \Artisan::call('config:clear');
 
-        $request->session()->flash('success', toastrMsg("Updated_successfully!"));
+        $request->session()->flash('success', __("Updated successfully") . '!');
 
         return back();
     }
 
     public function razorpayUpdate(Request $request)
     {
-        $razorpay = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'razorpay']])->first();
+
+        $user = Auth::guard('web')->user();
+
+        // Get existing record or create new instance
+        $razorpay = UserPaymentGateway::firstOrNew(
+            [
+                'user_id' => $user->id,
+                'keyword' => 'razorpay'
+            ],
+            [
+                'information' => json_encode([]) 
+            ]
+        );
         $razorpay->status = $request->status;
 
         $information = [];
@@ -185,14 +277,25 @@ class GatewayController extends Controller
 
         $razorpay->save();
 
-        $request->session()->flash('success', toastrMsg("Updated_successfully!"));
+        $request->session()->flash('success', __("Updated successfully") . '!');
 
         return back();
     }
 
     public function anetUpdate(Request $request)
     {
-        $anet = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'authorize.net']])->first();
+        $user = Auth::guard('web')->user();
+
+        // Get existing record or create new instance
+        $anet = UserPaymentGateway::firstOrNew(
+            [
+                'user_id' => $user->id,
+                'keyword' => 'authorize.net'
+            ],
+            [
+                'information' => json_encode([]) 
+            ]
+        );
         $anet->status = $request->status;
 
         $information = [];
@@ -206,14 +309,25 @@ class GatewayController extends Controller
 
         $anet->save();
 
-        $request->session()->flash('success', toastrMsg("Updated_successfully!"));
+        $request->session()->flash('success', __("Updated successfully") . '!');
 
         return back();
     }
 
     public function mercadopagoUpdate(Request $request)
     {
-        $mercadopago = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'mercadopago']])->first();
+        $user = Auth::guard('web')->user();
+
+        // Get existing record or create new instance
+        $mercadopago = UserPaymentGateway::firstOrNew(
+            [
+                'user_id' => $user->id,
+                'keyword' => 'mercadopago'
+            ],
+            [
+                'information' => json_encode([]) 
+            ]
+        );
         $mercadopago->status = $request->status;
 
         $information = [];
@@ -225,7 +339,7 @@ class GatewayController extends Controller
 
         $mercadopago->save();
 
-        $request->session()->flash('success', toastrMsg("Updated_successfully!"));
+        $request->session()->flash('success', __("Updated successfully") . '!');
 
         return back();
     }
@@ -252,12 +366,13 @@ class GatewayController extends Controller
         $in = $request->all();
         $in['user_id'] = Auth::guard('web')->user()->id;
         UserOfflinePaymentGateway::create($in);
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
 
     public function update(Request $request)
     {
+
         $rules = [
             'name' => 'required|max:100',
             'short_description' => 'nullable',
@@ -270,7 +385,7 @@ class GatewayController extends Controller
         }
         $in = $request->except('_token', 'ogateway_id');
         UserOfflinePaymentGateway::where('id', $request->ogateway_id)->update($in);
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -279,7 +394,7 @@ class GatewayController extends Controller
         $og = UserOfflinePaymentGateway::find($request->ogateway_id);
         $og->status = $request->status;
         $og->save();
-        Session::flash('success', toastrMsg('Status_Changed_successfully!'));
+        Session::flash('success', __('Gateway status changed successfully') . '!');
         return back();
     }
 
@@ -287,7 +402,7 @@ class GatewayController extends Controller
     {
         $ogateway = UserOfflinePaymentGateway::findOrFail($request->ogateway_id);
         $ogateway->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 }

@@ -17,7 +17,7 @@
                     <select name="package_id" id="" class="form-control" required>
                         <option value="" selected disabled>{{__("Select a Package")}}</option>
                         @foreach ($packages as $package)
-                            <option value="{{$package->id}}" {{!empty($currPackage) && $currPackage->id == $package->id ? 'selected' : ''}}>{{$package->title}} ({{$package->term}})</option>
+                            <option value="{{$package->id}}" {{!empty($currPackage) && $currPackage->id == $package->id ? 'selected' : ''}}>{{__($package->title)}} ({{__($package->term)}})</option>
                         @endforeach
                     </select>
                 </div>
@@ -26,7 +26,7 @@
                     <select name="payment_method" class="form-control">
                         <option value="" selected disabled>{{__("Select a Payment Method")}}</option>
                         @foreach ($gateways as $gateway)
-                            <option value="{{$gateway->name}}" >{{$gateway->name}}</option>
+                            <option value="{{$gateway->name}}" >{{__($gateway->name)}}</option>
                         @endforeach
                     </select>
                 </div>

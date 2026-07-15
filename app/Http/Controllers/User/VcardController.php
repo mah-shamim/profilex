@@ -29,7 +29,7 @@ class VcardController extends Controller
     public function edit(UserVcard $uservcard)
     {
         if ($uservcard->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', 'Authorization Failed');
+            Session::flash('warning', __('Authorization Failed'));
             return back();
         }
         $data['vcard'] = $uservcard;
@@ -39,7 +39,7 @@ class VcardController extends Controller
     public function services(UserVcard $uservcard)
     {
         if ($uservcard->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', 'Authorization Failed');
+            Session::flash('warning', __('Authorization Failed'));
             return back();
         }
         $vcard = $uservcard;
@@ -61,12 +61,6 @@ class VcardController extends Controller
     {
         $img = $request->file('image');
         $allowedExts = array('jpg', 'png', 'jpeg');
-        $messages = [
-            'title.required' => 'The title field is required',
-            'serial_number.required' => 'The serial number field is required',
-            'image.required' => 'The image field is required',
-        ];
-
 
         $rules = [
             'user_vcard_id' => 'required',
@@ -78,14 +72,14 @@ class VcardController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
             ],
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -103,7 +97,7 @@ class VcardController extends Controller
         $service = new UserVcardService();
         $service->create($input);
 
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
 
@@ -119,11 +113,6 @@ class VcardController extends Controller
         $img = $request->file('image');
         $allowedExts = array('jpg', 'png', 'jpeg');
 
-        $messages = [
-            'title.required' => 'The title field is required',
-            'serial_number.required' => 'The serial number field is required',
-        ];
-
         $rules = [
             'title' => 'required|max:255',
             'serial_number' => 'required|integer',
@@ -132,13 +121,13 @@ class VcardController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
             ],
         ];
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -161,7 +150,7 @@ class VcardController extends Controller
         }
         $service->update($input);
 
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -173,34 +162,38 @@ class VcardController extends Controller
      */
     public function serviceDelete(Request $request)
     {
-        $service = UserVcardService::findOrFail($request->service_id);
+
+        $this->deleteService($request->service_id);
+        Session::flash('success', __('Deleted successfully') . '!');
+        return back();
+    }
+    public function deleteService($id)
+    {
+        $service = UserVcardService::findOrFail($id);
         @unlink(public_path('assets/front/img/user/services/' . $service->image));
         $service->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
-        return back();
     }
 
     public function bulkServiceDelete(Request $request)
     {
         $ids = $request->ids;
         foreach ($ids as $id) {
-            $service = UserVcardService::findOrFail($id);
-            @unlink(public_path('assets/front/img/user/services/' . $service->image));
-            $service->delete();
+            $this->deleteService($id);
         }
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return "success";
     }
 
     public function store(Request $request)
     {
-
+       
 
         $user  = Auth::guard('web')->user();
         $vcard_limit =  LimitCheckerHelper::vcardLimitchecker($user->id);
+        
         $vcards = UserVcard::where('user_id', $user->id)->orderBy('id', 'DESC')->get();
         if ($vcards->count() >= $vcard_limit) {
-            Session::flash('warning', toastrMsg('maximum_limit_exceeded'));
+            Session::flash('warning', __('maximum limit exceeded'));
             return "success";
         }
 
@@ -220,11 +213,11 @@ class VcardController extends Controller
                     if (!empty($profileImg)) {
                         $ext = $profileImg->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                         $size = $profileImg->getSize();
                         if ($size > 200000) {
-                            return $fail("Image size cannot be greater than 200 KB");
+                            return $fail(__('Image size cannot be greater than') . '200 KB');
                         }
                     }
                 },
@@ -234,7 +227,7 @@ class VcardController extends Controller
                     if (!empty($coverImg)) {
                         $ext = $coverImg->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
@@ -245,14 +238,7 @@ class VcardController extends Controller
             'values.*' => 'required',
         ];
 
-        $messages = [
-            'icons.*.required' => 'The Icon field cannot be empty',
-            'colors.*.required' => 'The Color field cannot be empty',
-            'labels.*.required' => 'The Label field cannot be empty',
-            'values.*.required' => 'The Value field cannot be empty'
-        ];
-
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -314,7 +300,7 @@ class VcardController extends Controller
 
         $vcard->save();
 
-        $request->session()->flash('success', toastrMsg('Store_successfully!'));
+        $request->session()->flash('success', __('Store successfully'). '!');
         return 'success';
     }
 
@@ -326,7 +312,7 @@ class VcardController extends Controller
         $vcards = UserVcard::where('user_id', $user->id)->orderBy('id', 'DESC')->get();
 
         if ($vcards->count() > $vcard_limit) {
-            Session::flash('warning', toastrMsg('maximum_limit_exceeded'));
+            Session::flash('warning', __('maximum limit exceeded'));
             return "success";
         }
 
@@ -346,11 +332,11 @@ class VcardController extends Controller
                     if (!empty($profileImg)) {
                         $ext = $profileImg->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                         $size = $profileImg->getSize();
                         if ($size > 200000) {
-                            return $fail("Image size cannot be greater than 200 KB");
+                            return $fail(__('Image size cannot be greater than') . " 200 KB");
                         }
                     }
                 },
@@ -360,7 +346,7 @@ class VcardController extends Controller
                     if (!empty($coverImg)) {
                         $ext = $coverImg->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
@@ -371,15 +357,8 @@ class VcardController extends Controller
             'values.*' => 'required',
         ];
 
-        $messages = [
-            'icons.*.required' => 'The Icon field cannot be empty',
-            'colors.*.required' => 'The Color field cannot be empty',
-            'labels.*.required' => 'The Label field cannot be empty',
-            'values.*.required' => 'The Value field cannot be empty'
-        ];
 
-
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -399,6 +378,8 @@ class VcardController extends Controller
             $filename = uniqid() . '.' . $profileImg->getClientOriginalExtension();
             $dir = public_path('assets/front/img/user/vcard/');
             @mkdir($dir, 0775, true);
+            @unlink(public_path('assets/front/img/user/vcard/' . $vcard->profile_image));
+            
             $request->file('profile_image')->move($dir, $filename);
             $vcard->profile_image = $filename;
         }
@@ -406,6 +387,7 @@ class VcardController extends Controller
             $filename = uniqid() . '.' . $coverImg->getClientOriginalExtension();
             $dir = public_path('assets/front/img/user/vcard/');
             @mkdir($dir, 0775, true);
+            @unlink(public_path('assets/front/img/user/vcard/' . $vcard->cover_image));
             $request->file('cover_image')->move($dir, $filename);
             $vcard->cover_image = $filename;
         }
@@ -440,7 +422,7 @@ class VcardController extends Controller
 
         $vcard->save();
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
         return 'success';
     }
 
@@ -453,23 +435,46 @@ class VcardController extends Controller
     public function delete(Request $request)
     {
         $vcard = UserVcard::where('user_id', Auth::user()->id)->where('id', $request->vcard_id)->firstOrFail();
+        $this->deleteVcard($request->vcard_id);
+        Session::flash('success', __('Deleted successfully') . '!');
+        return back();
+    }
+    public function deleteVcard($id)
+    {
+        $vcard = UserVcard::findOrFail($id);
+        /*
+        ** Services Delete
+        */
+        $services = $vcard->user_vcard_services()->get();
+        foreach ($services as $service) {
+            $this->deleteService($service->id);
+        }
+        /*
+        ** Project Delete
+        */
+        $projects = $vcard->user_vcard_projects()->get();
+        foreach ($projects as $project) {
+            $this->deleteProject($project->id);
+        }
+        /*
+        ** Testimonial Delete
+        */
+        $testimonials = $vcard->user_vcard_testimonials()->get();
+        foreach ($testimonials as $testimonial) {
+            $this->deleteTestimonial($testimonial->id);
+        }
+
         @unlink(public_path('assets/front/img/user/vcard/' . $vcard->profile_image));
         @unlink(public_path('assets/front/img/user/vcard/' . $vcard->cover_image));
         $vcard->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
-        return back();
     }
-
     public function bulkDelete(Request $request)
     {
         $ids = $request->ids;
         foreach ($ids as $id) {
-            $vcard = UserVcard::where('user_id', Auth::user()->id)->where('id', $id)->firstOrFail();
-            @unlink(public_path('assets/front/img/user/vcard/' . $vcard->profile_image));
-            @unlink(public_path('assets/front/img/user/vcard/' . $vcard->cover_image));
-            $vcard->delete();
+            $this->deleteVcard($id);
         }
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully'). '!');
         return "success";
     }
 
@@ -501,12 +506,6 @@ class VcardController extends Controller
     {
         $img = $request->file('image');
         $allowedExts = array('jpg', 'png', 'jpeg');
-        $messages = [
-            'title.required' => 'The title field is required',
-            'serial_number.required' => 'The serial number field is required',
-            'image.required' => 'The image field is required',
-        ];
-
 
         $rules = [
             'user_vcard_id' => 'required',
@@ -518,14 +517,14 @@ class VcardController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
             ],
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -543,7 +542,7 @@ class VcardController extends Controller
         $project = new UserVcardProject();
         $project->create($input);
 
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
 
@@ -559,11 +558,6 @@ class VcardController extends Controller
         $img = $request->file('image');
         $allowedExts = array('jpg', 'png', 'jpeg');
 
-        $messages = [
-            'title.required' => 'The title field is required',
-            'serial_number.required' => 'The serial number field is required',
-        ];
-
         $rules = [
             'title' => 'required|max:255',
             'serial_number' => 'required|integer',
@@ -572,13 +566,13 @@ class VcardController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
             ],
         ];
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -601,7 +595,7 @@ class VcardController extends Controller
         }
         $project->update($input);
 
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -613,22 +607,25 @@ class VcardController extends Controller
      */
     public function projectDelete(Request $request)
     {
-        $project = UserVcardProject::findOrFail($request->project_id);
+        $this->deleteProject($request->project_id);
+        Session::flash('success', __('Deleted successfully') . '!');
+        return back();
+    }
+
+    public function deleteProject($id)
+    {
+        $project = UserVcardProject::findOrFail($id);
         @unlink(public_path('assets/front/img/user/projects/' . $project->image));
         $project->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
-        return back();
     }
 
     public function bulkProjectDelete(Request $request)
     {
         $ids = $request->ids;
         foreach ($ids as $id) {
-            $project = UserVcardProject::findOrFail($id);
-            @unlink(public_path('assets/front/img/user/projects/' . $project->image));
-            $project->delete();
+            $this->deleteProject($id);
         }
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully') . '!');
         return "success";
     }
 
@@ -653,13 +650,6 @@ class VcardController extends Controller
     {
         $img = $request->file('image');
         $allowedExts = array('jpg', 'png', 'jpeg');
-        $messages = [
-            'name.required' => 'The name field is required',
-            'serial_number.required' => 'The serial number field is required',
-            'image.required' => 'The image field is required',
-        ];
-
-
         $rules = [
             'user_vcard_id' => 'required',
             'name' => 'required|max:255',
@@ -672,14 +662,14 @@ class VcardController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
             ],
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -697,7 +687,7 @@ class VcardController extends Controller
         $testimonial = new UserVcardTestimonial();
         $testimonial->create($input);
 
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
 
@@ -723,7 +713,7 @@ class VcardController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
@@ -752,7 +742,7 @@ class VcardController extends Controller
         }
         $testimonial->update($input);
 
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -764,22 +754,24 @@ class VcardController extends Controller
      */
     public function testimonialDelete(Request $request)
     {
-        $testimonial = UserVcardTestimonial::findOrFail($request->testimonial_id);
+        $this->deleteTestimonial($request->testimonial_id);
+        Session::flash('success', __('Deleted successfully') . '!');
+        return back();
+    }
+    public function deleteTestimonial($id)
+    {
+        $testimonial = UserVcardTestimonial::findOrFail($id);
         @unlink(public_path('assets/front/img/user/testimonials/' . $testimonial->image));
         $testimonial->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
-        return back();
     }
 
     public function bulkTestimonialDelete(Request $request)
     {
         $ids = $request->ids;
         foreach ($ids as $id) {
-            $testimonial = UserVcardTestimonial::findOrFail($id);
-            @unlink(public_path('assets/front/img/user/testimonials/' . $testimonial->image));
-            $testimonial->delete();
+            $this->deleteTestimonial($id);
         }
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully') . '!');
         return "success";
     }
 
@@ -800,7 +792,7 @@ class VcardController extends Controller
         $vcard->about = clean($request->about);
         $vcard->save();
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
         return 'success';
     }
 
@@ -835,7 +827,7 @@ class VcardController extends Controller
         }
         $vcard->save();
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
         return 'success';
     }
 
@@ -875,27 +867,28 @@ class VcardController extends Controller
 
         $vcard->save();
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
         return 'success';
     }
 
     public function keywords($id)
     {
         $vcard = UserVcard::where('user_id', Auth::user()->id)->where('id', $id)->firstOrFail();
+        
         $keywords = [];
         if (!empty($vcard->keywords)) {
             $keywords = json_decode($vcard->keywords, true);
         }
-
+        
         $data['vcard'] = $vcard;
-        $data['keywords'] = $keywords;
-
+        $data['vcard_keywords'] = $keywords;
         return view('user.vcard.keywords', $data);
     }
 
     public function keywordsUpdate(Request $request, $vcId)
     {
         $keywords = $request->except("_token");
+        
         if (empty($keywords)) {
             $keywords = [];
         }
@@ -907,13 +900,14 @@ class VcardController extends Controller
         $upKeywords = json_encode($upKeywords);
 
         $vcard = UserVcard::findOrFail($vcId);
+       
         if ($vcard->user_id != Auth::user()->id) {
             return;
         }
         $vcard->keywords = $upKeywords;
         $vcard->save();
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
         return 'success';
     }
 }

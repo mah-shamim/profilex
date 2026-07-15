@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['CV_Upload'] ?? __('CV Upload') }}</h4>
+        <h4 class="page-title">{{ __('CV Upload') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -13,7 +13,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="">{{ $keywords['CV_Upload'] ?? __('CV Upload') }}</a>
+                <a href="">{{ __('CV Upload') }}</a>
             </li>
         </ul>
     </div>
@@ -21,7 +21,7 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title">{{ $keywords['Update_CV_Upload'] ?? __('Update CV Upload') }}</div>
+                    <div class="card-title">{{ __('Update CV Upload') }}</div>
                 </div>
                 <div class="card-body pt-5 pb-4">
                     <div class="row">
@@ -36,7 +36,7 @@
                                                 target="_blank" download="{{ Auth::user()->username }}.pdf">
                                                 <i class="fas fa-download"></i>
                                                 &nbsp;&nbsp;
-                                                <span>{{ $keywords['Download'] ?? __('Download') }}</span>
+                                                <span>{{ __('Download') }}</span>
                                             </a>
                                             <span class="ml-2">
                                                 <strong>{{ $basic_setting->cv_original }}</strong>
@@ -55,7 +55,7 @@
                                         <div class="form-group">
                                             <div class="col-12 mb-2">
                                                 <label
-                                                    for="image"><strong>{{ $keywords['CV_Upload'] ?? __('CV upload') }}*</strong></label>
+                                                    for="image"><strong>{{ __('CV Upload') }}*</strong></label>
                                             </div>
                                             <input type="file" name="cv" id="cv" class="form-control"
                                                 required>
@@ -70,7 +70,7 @@
                                     <div class="form-group from-show-notify row">
                                         <div class="col-12 text-center">
                                             <button type="submit" data-form="ajaxForm" id=""
-                                                class="submitBtn btn btn-success">{{ $keywords['Update'] ?? __('Update') }}</button>
+                                                class="submitBtn btn btn-success">{{ __('Update') }}</button>
                                         </div>
                                     </div>
                                 </div>

@@ -45,7 +45,7 @@
             <div class="card">
                 <div class="card-header">
                     <div class="card-title d-inline-block">{{__('Edit Coupon')}}</div>
-                    <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('admin.coupon.index') }}">
+                    <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('admin.coupon.index') . '?language=' . $default->code }}">
                         <span class="btn-label">
                             <i class="fas fa-backward"></i>
                         </span>
@@ -106,7 +106,7 @@
                                 <div class="row no-gutters">
                                     <div class="col-lg-6">
                                         <div class="form-group">
-                                            <label for="">Start Date **</label>
+                                            <label for="">{{ __('Start Date') }} **</label>
                                             <input type="text" class="form-control datepicker" name="start_date"
                                                 value="{{ $coupon->start_date }}" placeholder="{{__('Enter start date')}}"
                                                 autocomplete="off">
@@ -133,7 +133,7 @@
                                                 @foreach ($packages as $package)
                                                     <option value="{{ $package->id }}"
                                                         {{ is_array($selectedPackages) && in_array($package->id, $selectedPackages) ? 'selected' : '' }}>
-                                                        {{ $package->title }} {{ ucfirst($package->term) }}
+                                                        {{ __($package->title) }} {{ ucfirst(__($package->term)) }}
                                                     </option>
                                                 @endforeach
                                             </select>

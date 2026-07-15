@@ -81,8 +81,9 @@
                                         <td>
                                           @php
                                             $date = Carbon\Carbon::parse($appointment->date);
+                                            $dayName = $date->format('l');
                                           @endphp
-                                          {{ $date->format('l') }}
+                                          {{ $keywords[$dayName] ?? __($dayName) }}
                                         </td>
                                       </tr>
                                       <tr>
@@ -186,7 +187,7 @@
                                       <tr>
                                         <th>{{ $keywords['Category'] ?? __('Category') }}
                                         </th>
-                                        <td>{{ $appointment->category->name ?? '-' }}
+                                        <td>{{ optional($appointment->category)->name ?? '-' }}
                                         </td>
                                       </tr>
                                       <tr>
@@ -245,7 +246,7 @@
                                           {{ $userBs->base_currency_symbol_position == 'right' ? $userBs->base_currency_symbol : '' }}
                                           ({{ $keywords['Payment_Method'] ?? __('Payment method') }}
                                           :
-                                          {{ $appointment->payment_method }})
+                                          {{ $keywords[$appointment->payment_method] ?? $appointment->payment_method }})
                                         </td>
                                       </tr>
                                       @if (!empty($appointment->due_amount))

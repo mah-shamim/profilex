@@ -19,7 +19,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['About_and_Video'] ?? __('About & Video') }}</h4>
+        <h4 class="page-title">{{ __('About & Video') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="#">
@@ -30,7 +30,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['vCards'] ?? __('vCards') }}</a>
+                <a href="#">{{ __('vCards') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
@@ -42,7 +42,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['About_and_Video'] ?? __('About & Video') }}</a>
+                <a href="#">{{  __('About & Video') }}</a>
             </li>
         </ul>
     </div>
@@ -50,12 +50,12 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title d-inline-block">{{ $keywords['About_and_Video'] ?? __('About & Video') }}</div>
+                    <div class="card-title d-inline-block">{{  __('About & Video') }}</div>
                     <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('user.vcard') }}">
                         <span class="btn-label">
                             <i class="fas fa-backward"></i>
                         </span>
-                        {{ $keywords['Back'] ?? __('Back') }}
+                        {{ __('Back') }}
                     </a>
                 </div>
                 <div class="card-body pt-5 pb-5">
@@ -72,12 +72,12 @@
                                 <div class="row">
                                     <div class="col-lg-12">
                                         <div class="form-group">
-                                            <label>{{ $keywords['Video_Link'] ?? __('Video Link') }}</label>
+                                            <label>{{ __('Video Link') }}</label>
                                             <input type="text" class="form-control ltr" name="video"
-                                                placeholder="{{ $keywords['Enter_embed_URL_of_video'] ?? __('Enter embed URL of video') }}"
+                                                placeholder="{{ __('Enter embed URL of video') }}"
                                                 value="{{ $vcard->video }}">
                                             <p class="text-warning mb-0">
-                                                {{ $keywords['Vcard_about_Video_Link_msg'] ?? __('Please enter embed URL of video, don\'t take URL from browser search bar') }}
+                                                {{ __('Please enter embed URL of video, do not take URL from browser search bar') }}
                                             </p>
                                         </div>
                                     </div>
@@ -85,7 +85,7 @@
                                 <div class="row">
                                     <div class="col-lg-12">
                                         <div class="form-group">
-                                            <label for="summary">{{ $keywords['About'] ?? __('About') }}</label>
+                                            <label for="summary">{{ __('About') }}</label>
                                             <textarea name="about" id="about" class="form-control summernote" data-height="150">{{ $vcard->about }}</textarea>
                                         </div>
                                     </div>
@@ -99,7 +99,7 @@
                         <div class="form-group from-show-notify row">
                             <div class="col-12 text-center">
                                 <button type="submit" data-form="ajaxForm" id=""
-                                    class="submitBtn btn btn-success">{{ $keywords['Submit'] ?? __('Submit') }}</button>
+                                    class="submitBtn btn btn-success">{{  __('Submit') }}</button>
                             </div>
                         </div>
                     </div>

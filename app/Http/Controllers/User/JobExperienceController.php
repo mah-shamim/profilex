@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Models\User\JobExperience;
 use App\Models\User\Language;
+use App\Models\User\Language as UserLanguage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -21,19 +22,19 @@ class JobExperienceController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->has('language')) {
-            $lang = Language::where([
-                ['code', $request->language],
-                ['user_id', Auth::id()]
+        $userId = Auth::guard('web')->user()->id;
+        if (session()->has('userDashboardLang')) {
+            $lang = UserLanguage::where([
+                ['code', session()->get('userDashboardLang')],
+                ['user_id', $userId]
             ])->first();
-            Session::put('currentLangCode', $request->language);
+            session()->put('currentLangCode', session()->get('userDashboardLang'));
         } else {
-            $lang = Language::where([
+            $lang = UserLanguage::where([
                 ['is_default', 1],
-                ['user_id', Auth::id()]
-            ])
-                ->first();
-            Session::put('currentLangCode', $lang->code);
+                ['user_id', $userId]
+            ])->first();
+            session()->put('currentLangCode', $lang->code);
         }
         $data['job_experiences'] = JobExperience::where([
             ['lang_id', '=', $lang->id],
@@ -41,6 +42,7 @@ class JobExperienceController extends Controller
         ])
             ->orderBy('id', 'DESC')
             ->get();
+           
         return view('user.job_experience.index', $data);
     }
 
@@ -62,6 +64,7 @@ class JobExperienceController extends Controller
      */
     public function store(Request $request)
     {
+   
         $rules = [
             'user_language_id' => 'required',
             'company_name' => 'required',
@@ -73,15 +76,8 @@ class JobExperienceController extends Controller
             $rules['end_date'] = 'required';
             $request['is_continue'] = 0;
         }
-        $messages = [
-            'user_language_id.required' => 'The language field is required',
-            'company_name.required' => 'The company name field is required',
-            'designation.required' => 'The designation field is required',
-            'start_date.required' => 'The start date field is required',
-            'end_date.required' => 'The end date field is required',
-            'serial_number.required' => 'The serial number field is required',
-        ];
-        $validator = Validator::make($request->all(), $rules, $messages);
+
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -98,7 +94,7 @@ class JobExperienceController extends Controller
         $newJobExperience->lang_id = $request->user_language_id;
         $newJobExperience->user_id = Auth::id();
         $newJobExperience->save();
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
 
@@ -111,7 +107,7 @@ class JobExperienceController extends Controller
     public function edit(JobExperience $experience)
     {
         if ($experience->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', 'Authorization Failed');
+            Session::flash('warning', __('Authorization Failed'));
             return back();
         }
         $data['jobExperience'] = $experience;
@@ -135,15 +131,10 @@ class JobExperienceController extends Controller
         ];
         if (!array_key_exists('is_continue', $request->all())) {
             $rules['end_date'] = 'required';
+            $request['is_continue'] = 0;
         }
-        $messages = [
-            'company_name.required' => 'The category field is required',
-            'designation.required' => 'The designation field is required',
-            'start_date.required' => 'The start date field is required',
-            'end_date.required' => 'The end date field is required',
-            'serial_number.required' => 'The serial number field is required',
-        ];
-        $validator = Validator::make($request->all(), $rules, $messages);
+
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -162,7 +153,7 @@ class JobExperienceController extends Controller
         $newJobExperience->serial_number = $request->serial_number;
         $newJobExperience->user_id = Auth::id();
         $newJobExperience->save();
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -180,7 +171,7 @@ class JobExperienceController extends Controller
     public function delete(Request $request)
     {
         JobExperience::where('user_id', Auth::user()->id)->where('id', $request->id)->firstOrFail()->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 
@@ -190,7 +181,7 @@ class JobExperienceController extends Controller
         foreach ($ids as $id) {
             JobExperience::where('user_id', Auth::user()->id)->where('id', $id)->firstOrFail()->delete();
         }
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully') . '!');
         return "success";
     }
 }

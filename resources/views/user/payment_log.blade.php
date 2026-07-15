@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Payment_Logs'] ?? __('Payment Logs') }}</h4>
+        <h4 class="page-title">{{ __('Payment Logs') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -13,7 +13,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Payment_Logs'] ?? __('Payment Logs') }}</a>
+                <a href="#">{{ __('Payment Logs') }}</a>
             </li>
         </ul>
     </div>
@@ -23,7 +23,7 @@
                 <div class="card-header">
                     <div class="row">
                         <div class="col-lg-4">
-                            <div class="card-title d-inline-block">{{ $keywords['Payment_Logs'] ?? __('Payment Logs') }}
+                            <div class="card-title d-inline-block">{{ __('Payment Logs') }}
                             </div>
                         </div>
                         <div class="col-lg-3">
@@ -31,7 +31,7 @@
                         <div class="col-lg-4 offset-lg-1 mt-2 mt-lg-0">
                             <form action="{{ url()->current() }}" class="d-inline-block float-right">
                                 <input class="form-control" type="text" name="search"
-                                    placeholder="{{ $keywords['Search_by_Transaction_ID'] ?? __('Search by Transaction ID') }}"
+                                    placeholder="{{ __('Search by Transaction ID') }}"
                                     value="{{ request()->input('search') ? request()->input('search') : '' }}">
                             </form>
                         </div>
@@ -41,35 +41,33 @@
                     <div class="row">
                         <div class="col-lg-12">
                             @if (count($memberships) == 0)
-                                <h3 class="text-center">
-                                    {{ $keywords['NO_MEMBERSHIP_FOUND'] ?? __('NO MEMBERSHIP FOUND') }}</h3>
+                                <h3 class="text-center">{{ __('NO MEMBERSHIP FOUND') }}</h3>
                             @else
                                 <div class="table-responsive">
                                     <table class="table table-striped mt-3">
                                         <thead>
                                             <tr>
-                                                <th scope="col">
-                                                    {{ $keywords['Transaction_Id'] ?? __('Transaction Id') }} </th>
-                                                <th scope="col">{{ $keywords['Package'] ?? __('Package') }}</th>
-                                                <th scope="col">{{ $keywords['Amount'] ?? __('Amount') }}</th>
-                                                <th scope="col">
-                                                    {{ $keywords['Payment_Status'] ?? __('Payment Status') }} </th>
-                                                <th scope="col">
-                                                    {{ $keywords['Payment_Method'] ?? __('Payment Method') }} </th>
-                                                <th scope="col">{{ $keywords['Receipt'] ?? __('Receipt') }}</th>
-                                                <th scope="col">{{ $keywords['Actions'] ?? __('Actions') }}</th>
+                                                <th scope="col">{{ __('Transaction Id') }} </th>
+                                                <th scope="col">{{ __('Package') }}</th>
+                                                <th scope="col">{{ __('Amount') }}</th>
+                                                <th scope="col">{{ __('Payment Status') }} </th>
+                                                <th scope="col">{{ __('Payment Method') }} </th>
+                                                <th scope="col">{{ __('Receipt') }}</th>
+                                                <th scope="col">{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
+                                    
                                         <tbody>
                                             @foreach ($memberships as $key => $membership)
                                                 <tr>
                                                     <td>{{ strlen($membership->transaction_id) > 30 ? mb_substr($membership->transaction_id, 0, 30, 'UTF-8') . '...' : $membership->transaction_id }}
                                                     </td>
                                                     <td>
+                                                        
                                                         @if (!empty($membership->package))
-                                                            {{ $membership->package->title }}
+                                                            {{ __($membership->package->title) }}
                                                             <span
-                                                                class="badge badge-secondary badge-xs">{{ $membership->package->term }}</span>
+                                                                class="badge badge-secondary badge-xs">{{ __($membership->package->term) }}</span>
                                                         @endif
                                                     </td>
                                                     @php
@@ -77,7 +75,7 @@
                                                     @endphp
                                                     <td>
                                                         @if ($membership->price == 0)
-                                                            {{ $keywords['Free'] ?? __('Free') }}
+                                                            {{ __('Free') }}
                                                         @else
                                                             {{ format_price($membership->price) }}
                                                         @endif
@@ -85,21 +83,21 @@
                                                     <td>
                                                         @if ($membership->status == 1)
                                                             <h3 class="d-inline-block badge badge-success">
-                                                                {{ $keywords['Success'] ?? __('Success') }}</h3>
+                                                                {{ __('Success') }}</h3>
                                                         @elseif ($membership->status == 0)
                                                             <h3 class="d-inline-block badge badge-warning">
-                                                                {{ $keywords['Pending'] ?? __('Pending') }}</h3>
+                                                                {{ __('Pending') }}</h3>
                                                         @elseif ($membership->status == 2)
                                                             <h3 class="d-inline-block badge badge-danger">
-                                                                {{ $keywords['Rejected'] ?? __('Rejected') }}</h3>
+                                                                {{ __('Rejected') }}</h3>
                                                         @endif
                                                     </td>
-                                                    <td>{{ $membership->payment_method }}</td>
+                                                    <td>{{ __($membership->payment_method) }}</td>
                                                     <td>
                                                         @if (!empty($membership->receipt))
                                                             <a class="btn btn-sm btn-info" href="#"
                                                                 data-toggle="modal"
-                                                                data-target="#receiptModal{{ $membership->id }}">{{ $keywords['Show'] ?? __('Show') }}</a>
+                                                                data-target="#receiptModal{{ $membership->id }}">{{ __('Show') }}</a>
                                                         @else
                                                             -
                                                         @endif
@@ -108,7 +106,7 @@
                                                         @if (!empty($membership->name !== 'anonymous'))
                                                             <a class="btn btn-sm btn-info" href="#"
                                                                 data-toggle="modal"
-                                                                data-target="#detailsModal{{ $membership->id }}">{{ $keywords['Details'] ?? __('Details') }}</a>
+                                                                data-target="#detailsModal{{ $membership->id }}">{{ __('Details') }}</a>
                                                         @else
                                                             -
                                                         @endif
@@ -121,7 +119,7 @@
                                                         <div class="modal-content">
                                                             <div class="modal-header">
                                                                 <h5 class="modal-title" id="exampleModalLabel">
-                                                                    {{ $keywords['Receipt_Image'] ?? __('Receipt Image') }}
+                                                                    {{ __('Receipt Image') }}
                                                                 </h5>
                                                                 <button type="button" class="close" data-dismiss="modal"
                                                                     aria-label="Close">
@@ -134,7 +132,7 @@
                                                             </div>
                                                             <div class="modal-footer">
                                                                 <button type="button" class="btn btn-secondary"
-                                                                    data-dismiss="modal">{{ $keywords['Close'] ?? __('Close') }}
+                                                                    data-dismiss="modal">{{ __('Close') }}
                                                                 </button>
                                                             </div>
                                                         </div>
@@ -147,7 +145,7 @@
                                                         <div class="modal-content">
                                                             <div class="modal-header">
                                                                 <h5 class="modal-title" id="exampleModalLabel">
-                                                                    {{ $keywords['Owner_Details'] ?? __('Owner Details') }}
+                                                                    {{ __('Owner Details') }}
                                                                 </h5>
                                                                 <button type="button" class="close" data-dismiss="modal"
                                                                     aria-label="Close">
@@ -156,48 +154,48 @@
                                                             </div>
                                                             <div class="modal-body">
                                                                 <h3 class="text-warning">
-                                                                    {{ $keywords['Member_details'] ?? __('Member details') }}
+                                                                    {{ __('Member details') }}
                                                                 </h3>
-                                                                <label>{{ $keywords['Name'] ?? __('Name') }}</label>
+                                                                <label>{{ __('Name') }}</label>
                                                                 <p>{{ $membership->user->first_name . ' ' . $membership->user->last_name }}
                                                                 </p>
-                                                                <label>{{ $keywords['Email'] ?? __('Email') }}</label>
+                                                                <label>{{ __('Email') }}</label>
                                                                 <p>{{ $membership->user->email }}</p>
-                                                                <label>{{ $keywords['Phone'] ?? __('Phone') }}</label>
+                                                                <label>{{ __('Phone') }}</label>
                                                                 <p>{{ $membership->user->phone }}</p>
                                                                 <h3 class="text-warning">
-                                                                    {{ $keywords['Payment_details'] ?? __('Payment details') }}
+                                                                    {{ __('Payment details') }}
                                                                 </h3>
-                                                                <p><strong>{{ $keywords['Cost'] ?? __('Cost') }}:
+                                                                <p><strong>{{ __('Cost') }}:
                                                                     </strong>
-                                                                    {{ $membership->price == 0 ? 'Free' : $membership->price }}
+                                                                    {{ $membership->price == 0 ? __('Free') : $membership->price }}
                                                                 </p>
-                                                                <p><strong>{{ $keywords['Currency'] ?? __('Currency') }}:
+                                                                <p><strong>{{ __('Currency') }}:
                                                                     </strong> {{ $membership->currency }}
                                                                 </p>
-                                                                <p><strong>{{ $keywords['Method'] ?? __('Method') }}:
+                                                                <p><strong>{{ __('Method') }}:
                                                                     </strong>
                                                                     {{ $membership->payment_method }}
                                                                 </p>
                                                                 <h3 class="text-warning">
-                                                                    {{ $keywords['Package_Details'] ?? __('Package Details') }}
+                                                                    {{ __('Package Details') }}
                                                                 </h3>
-                                                                <p><strong>{{ $keywords['Title'] ?? __('Title') }}:
-                                                                    </strong>{{ $membership->package->title }}
+                                                                <p><strong>{{ __('Title') }}:
+                                                                    </strong>{{ __($membership->package->title) }}
                                                                 </p>
-                                                                <p><strong>{{ $keywords['Term'] ?? __('Term') }}:
-                                                                    </strong> {{ $membership->package->term }}
+                                                                <p><strong>{{ __('Term') }}:
+                                                                    </strong> {{ __($membership->package->term) }}
                                                                 </p>
-                                                                <p><strong>{{ $keywords['Start_Date'] ?? __('Start Date') }}:
+                                                                <p><strong>{{ __('Start Date') }}:
                                                                     </strong>
                                                                     @if (\Illuminate\Support\Carbon::parse($membership->start_date)->format('Y') == '9999')
                                                                         <span
-                                                                            class="badge badge-danger">{{ $keywords['Never_Activated'] ?? __('Never Activated') }}</span>
+                                                                            class="badge badge-danger">{{ __('Never Activated') }}</span>
                                                                     @else
                                                                         {{ \Illuminate\Support\Carbon::parse($membership->start_date)->format('M-d-Y') }}
                                                                     @endif
                                                                 </p>
-                                                                <p><strong>{{ $keywords['Expire_Date'] ?? __('Expire  Date') }}:
+                                                                <p><strong>{{ __('Expire Date') }}:
                                                                     </strong>
 
                                                                     @if (\Illuminate\Support\Carbon::parse($membership->start_date)->format('Y') == '9999')
@@ -205,27 +203,28 @@
                                                                     @else
                                                                         @if ($membership->modified == 1)
                                                                             {{ \Illuminate\Support\Carbon::parse($membership->expire_date)->addDay()->format('M-d-Y') }}
-                                                                            <span
-                                                                                class="badge badge-primary btn-xs">{{ $keywords['modified_by_Admin'] ?? __('modified by Admin') }}</span>
+                                                                            <span class="badge badge-primary btn-xs">
+                                                                                {{ __('modified by Admin') }}
+                                                                            </span>
                                                                         @else
-                                                                            {{ $membership->package->term == 'lifetime' ? 'Lifetime' : \Illuminate\Support\Carbon::parse($membership->expire_date)->format('M-d-Y') }}
+                                                                            {{ $membership->package->term == 'lifetime' ? __('Lifetime') : \Illuminate\Support\Carbon::parse($membership->expire_date)->format('M-d-Y') }}
                                                                         @endif
                                                                     @endif
                                                                 </p>
                                                                 <p>
-                                                                    <strong>{{ $keywords['Purchase_Type'] ?? __('Purchase Type') }}:
+                                                                    <strong>{{ __('Purchase Type') }}:
                                                                     </strong>
                                                                     @if ($membership->is_trial == 1)
-                                                                        {{ $keywords['Trial'] ?? __('Trial') }}
+                                                                        {{ __('Trial') }}
                                                                     @else
-                                                                        {{ $membership->price == 0 ? $keywords['Free'] ?? __('Free') : $keywords['Regular'] ?? __('Regular') }}
+                                                                        {{ $membership->price == 0 ? __('Free') : __('Regular') }}
                                                                     @endif
                                                                 </p>
                                                             </div>
                                                             <div class="modal-footer">
                                                                 <button type="button" class="btn btn-secondary"
                                                                     data-dismiss="modal">
-                                                                    {{ $keywords['Close'] ?? __('Close') }}
+                                                                    {{ __('Close') }}
                                                                 </button>
                                                             </div>
                                                         </div>

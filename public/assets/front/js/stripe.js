@@ -59,15 +59,16 @@ cardElement.mount('#stripe-element');
 // Handle form submission
 var form = document.getElementById('my-checkout-form');
 form.addEventListener('submit', function (event) {
+
     var payment_gateway = $('.selected-payment-gateway').val();
-    console.log(payment_gateway);
     event.preventDefault();
     if (payment_gateway == 'Stripe') {
         stripe.createToken(cardElement).then(function (result) {
             if (result.error) {
                 // Display errors to the customer
                 var errorElement = document.getElementById('stripe-errors');
-                errorElement.textContent = result.error.message;
+                // errorElement.textContent = result.error.message;
+                errorElement.textContent = stripeError;
             } else {
                 // Send the token to your server
                 stripeTokenHandler(result.token);
@@ -117,16 +118,32 @@ function sendPaymentDataToAnet() {
     Accept.dispatchData(secureData, responseHandler);
 }
 
+// this code written by rakib for translate error message
+function translateMessage(message) {
+    const translations = {
+        "Please provide valid credit card number.": anetCardError, 
+        "Please provide valid expiration year.": anetYearError,
+        "Please provide valid expiration month.": anetMonthError,
+        "Expiration date must be in the future.": anetExpirationDateError,
+        "Please provide valid CVV.": anetCvvInvalidError,
+    };
+
+    return translations[message] || message; 
+}
+
 function responseHandler(response) {
     if (response.messages.resultCode === "Error") {
         var i = 0;
         let errorLists = ``;
         while (i < response.messages.message.length) {
+            const errorMessage = response.messages.message[i].text;
+            const translatedMessage = translateMessage(errorMessage); // Translate the message
+
             console.log(
                 response.messages.message[i].code + ": " +
-                response.messages.message[i].text
+                errorMessage
             );
-            errorLists += `<li class="text-danger">${response.messages.message[i].text}</li>`;
+            errorLists += `<li class="text-danger">${translatedMessage}</li>`; // Use translated message
 
             i = i + 1;
         }
@@ -136,6 +153,26 @@ function responseHandler(response) {
         paymentFormUpdate(response.opaqueData);
     }
 }
+
+// function responseHandler(response) {
+//     if (response.messages.resultCode === "Error") {
+//         var i = 0;
+//         let errorLists = ``;
+//         while (i < response.messages.message.length) {
+//             console.log(
+//                 response.messages.message[i].code + ": " +
+//                 response.messages.message[i].text
+//             );
+//             errorLists += `<li class="text-danger">${response.messages.message[i].text}</li>`;
+
+//             i = i + 1;
+//         }
+//         $("#anetErrors").show();
+//         $("#anetErrors").html(errorLists);
+//     } else {
+//         paymentFormUpdate(response.opaqueData);
+//     }
+// }
 
 function paymentFormUpdate(opaqueData) {
     document.getElementById("opaqueDataDescriptor").value = opaqueData.dataDescriptor;

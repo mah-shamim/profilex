@@ -1,11 +1,14 @@
 <script>
-  "use strict";
-  var mainurl = "{{ url('/') }}";
-  var imgupload = "{{ route('user.summernote.upload') }}";
-  var storeUrl = "";
-  var removeUrl = "";
-  var rmvdbUrl = "";
-  var audio = new Audio("{{ asset('assets/front/files/new-order-notification.mp3') }}");
+    "use strict";
+    var mainurl = "{{ url('/') }}";
+    var imgupload = "{{ route('user.summernote.upload') }}";
+    var storeUrl = "";
+    var removeUrl = "";
+    var rmvdbUrl = "";
+    var audio = new Audio("{{ asset('assets/front/files/new-order-notification.mp3') }}");
+    // var curr_url = "{{ url()->current() . '?language=' }}";
+     var curr_url = "{{ url()->current() }}"; // Current URL without query parameters
+
 </script>
 <!--   Core JS Files   -->
 <script src="{{ asset('assets/admin/js/core/jquery-3.4.1.min.js') }}"></script>
@@ -75,73 +78,81 @@
 
 @yield('vuescripts')
 <script>
-  let $delete_title = "{{ $keywords['Are_you_sure?'] ?? __('Are you sure?') }}";
-  let $delete_subtitle =
-    "{{ $keywords['You_won_not_be_able_to_revert_this!'] ?? __('You won not be able to revert this!') }}";
-  let $delete_btntext = "{{ $keywords['Yes_delete_it!'] ?? __('Yes delete it!') }}";
-  let $cancel_btntext = "{{ $keywords['Cancel'] ?? __('Cancel') }}";
+    let $delete_title = "{{ __('Are you sure?') }}";
+    let $delete_subtitle =
+        "{{  __('You won not be able to revert this!') }}";
+    let $delete_btntext = "{{ __('Yes delete it!') }}";
+    let $cancel_btntext = "{{  __('Cancel') }}";
+
+    let search = "{{ __('Search:') }}";
+    let lengthMenu = "{{ __('Show') }} _MENU_ {{ __('Entries') }}";
+    let info =
+        "{{ __('Showing') }} _START_ {{ __('to') }} _END_ {{ __('of') }} _TOTAL_ {{ __('Entries') }}";
+    let nextForDatatable = "{{ __('Next') }}";
+    let previousForDatatable = "{{ __('Previous') }}";
 </script>
+
 <script>
-  $(document).ready(function() {
-    "use strict";
-    $("#toggle-btn").on('change', function() {
-      var value = null;
-      if (this.checked) {
-        value = this.getAttribute('data-on');
-      } else {
-        value = this.getAttribute('data-off');
-      }
-      $.post('{{ route('user-status') }}', {
-          value: value
-        },
-        function(data) {
-          history.go(0);
+    $(document).ready(function() {
+        "use strict";
+        $("#toggle-btn").on('change', function() {
+            var value = null;
+            if (this.checked) {
+                value = this.getAttribute('data-on');
+            } else {
+                value = this.getAttribute('data-off');
+            }
+            $.post('{{ route('user-status') }}', {
+                    value: value
+                },
+                function(data) {
+                    history.go(0);
+                });
         });
     });
-  });
 </script>
 
 @if (session()->has('success'))
-  <script>
-    "use strict";
-    var content = {};
+    <script>
+        "use strict";
+        var content = {};
 
-    content.message = '{{ session('success') }}';
-    content.title = "{{ $keywords['success'] ?? 'Success' }}";
-    content.icon = 'fa fa-bell';
+        content.message = '{{ session('success') }}';
+        content.title = "{{ __('Success') }}";
+        content.icon = 'fa fa-bell';
 
-    $.notify(content, {
-      type: 'success',
-      placement: {
-        from: 'top',
-        align: 'right'
-      },
-      showProgressbar: true,
-      time: 1000,
-      delay: 4000,
-    });
-  </script>
+        $.notify(content, {
+            type: 'success',
+            placement: {
+                from: 'top',
+                align: 'right'
+            },
+            showProgressbar: true,
+            time: 1000,
+            delay: 4000,
+        });
+    </script>
 @endif
 
 
 @if (session()->has('warning'))
-  <script>
-    "use strict";
-    var content = {};
+    <script>
+        "use strict";
+        var content = {};
 
-    content.message = '{{ session('warning') }}';
-    content.title = "{{ $keywords['warning'] ?? 'Warning' }}";
-    content.icon = 'fa fa-bell';
+        content.message = '{{ session('warning') }}';
+        content.title = "{{ __('Warning') }}";
+        content.icon = 'fa fa-bell';
 
-    $.notify(content, {
-      type: 'warning',
-      placement: {
-        from: 'top',
-        align: 'right'
-      },
-      showProgressbar: true,
-      time: 1000,
-      delay: 4000,
-    });
-  </script>
+        $.notify(content, {
+            type: 'warning',
+            placement: {
+                from: 'top',
+                align: 'right'
+            },
+            showProgressbar: true,
+            time: 1000,
+            delay: 4000,
+        });
+    </script>
 @endif

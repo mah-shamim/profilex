@@ -17,7 +17,7 @@ class CheckPermissionUser
      */
     public function handle($request, Closure $next, $permission)
     {
-        // if the admin is logged in & he has a role defined then this check will be applied
+           // if the admin is logged in & he has a role defined then this check will be applied
         if (Auth::check()) {
             $user = Auth::user();
             $permissions = UserPermissionHelper::packagePermission($user->id);

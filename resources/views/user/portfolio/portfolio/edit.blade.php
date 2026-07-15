@@ -19,7 +19,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Edit_Portfolio'] ?? __('Edit Portfolio') }}</h4>
+        <h4 class="page-title">{{ __('Edit Portfolio') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -30,13 +30,13 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Portfolio_Page'] ?? __('Portfolio Page') }}</a>
+                <a href="#">{{ __('Portfolio Page') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Edit_Portfolio'] ?? __('Edit Portfolio') }}</a>
+                <a href="#">{{ __('Edit Portfolio') }}</a>
             </li>
         </ul>
     </div>
@@ -44,13 +44,13 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title d-inline-block">{{ $keywords['Edit_Portfolio'] ?? __('Edit Portfolio') }}</div>
+                    <div class="card-title d-inline-block">{{ __('Edit Portfolio') }}</div>
                     <a class="btn btn-info btn-sm float-right d-inline-block"
                         href="{{ route('user.portfolio.index') . '?language=' . $portfolio->language->code }}">
                         <span class="btn-label">
                             <i class="fas fa-backward"></i>
                         </span>
-                        {{ $keywords['Back'] ?? __('Back') }}
+                        {{ __('Back') }}
                     </a>
                 </div>
                 <div class="card-body pt-5 pb-5">
@@ -61,7 +61,7 @@
                             {{-- Slider images upload start --}}
                             <div class="px-2">
                                 <label for=""
-                                    class="mb-2"><strong>{{ $keywords['Slider_Images'] ?? __('Slider Images') }}
+                                    class="mb-2"><strong>{{ __('Slider Images') }}
                                         **</strong></label>
                                 <div class="row">
                                     <div class="col-12">
@@ -87,7 +87,7 @@
                                         <div class="form-group">
                                             <div class="col-12 mb-2">
                                                 <label
-                                                    for="image"><strong>{{ $keywords['Image'] ?? __('Image') }}</strong></label>
+                                                    for="image"><strong>{{ __('Image') }}</strong></label>
                                             </div>
                                             <div class="col-md-12 showImage mb-3">
                                                 <img src="{{ isset($portfolio->image) ? asset('assets/front/img/user/portfolios/' . $portfolio->image) : asset('assets/admin/img/noimage.jpg') }}"
@@ -99,17 +99,17 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Title'] ?? __('Title') }} **</label>
+                                    <label for="">{{ __('Title') }} **</label>
                                     <input type="text" class="form-control" name="title"
                                         value="{{ $portfolio->title }}"
-                                        placeholder="{{ $keywords['Enter_title'] ?? __('Enter title') }}">
+                                        placeholder="{{ __('Enter title') }}">
                                     <p id="errtitle" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Category'] ?? __('Category') }} **</label>
+                                    <label for="">{{ __('Category') }} **</label>
                                     <select class="form-control" name="category">
                                         <option value="" selected disabled>
-                                            {{ $keywords['Select_a_category'] ?? __('Select a category') }}</option>
+                                            {{ __('Select a category') }}</option>
                                         @foreach ($categories as $key => $category)
                                             <option value="{{ $category->id }}"
                                                 {{ !empty($portfolio->bcategory) ? ($category->id == $portfolio->bcategory->id ? 'selected' : '') : '' }}>
@@ -119,39 +119,39 @@
                                     <p id="errcategory" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Content'] ?? __('Content') }} **</label>
+                                    <label for="">{{ __('Content') }} **</label>
                                     <textarea class="form-control summernote" name="content" data-height="300"
-                                        placeholder="{{ $keywords['Enter_content'] ?? __('Enter content') }}">{{ replaceBaseUrl($portfolio->content) }}</textarea>
+                                        placeholder="{{  __('Enter content') }}">{{ replaceBaseUrl($portfolio->content) }}</textarea>
                                     <p id="errcontent" class="mb-0 text-danger em"></p>
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Serial_Number'] ?? __('Serial Number') }}
+                                    <label for="">{{ __('Serial Number') }}
                                         **</label>
                                     <input type="number" class="form-control ltr" name="serial_number"
                                         value="{{ $portfolio->serial_number }}"
-                                        placeholder="{{ $keywords['Enter_Serial_Number'] ?? __('Enter Serial Number') }}">
+                                        placeholder="{{ __('Enter Serial Number') }}">
                                     <p id="errserial_number" class="mb-0 text-danger em"></p>
                                     <p class="text-warning">
-                                        <small>{{ $keywords['portfolio_Serial_Number_msg'] ?? __('The higher the serial number is, the later the portfolio will be shown') }}.</small>
+                                        <small>{{ __('The higher the serial number is, the later the portfolio will be shown') }}.</small>
                                     </p>
                                 </div>
                                 <div class="form-group">
                                     <label for="featured"
-                                        class="my-label mr-3">{{ $keywords['Featured'] ?? __('Featured') }}</label>
+                                        class="my-label mr-3">{{ __('Featured') }}</label>
                                     <input id="featured" type="checkbox" name="featured" value="1"
                                         {{ $portfolio->featured == 1 ? 'checked' : '' }}>
                                     <p id="errfeatured" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Meta_Keywords'] ?? __('Meta Keywords') }}</label>
+                                    <label for="">{{ __('Meta Keywords') }}</label>
                                     <input type="text" class="form-control" name="meta_keywords"
                                         value="{{ $portfolio->meta_keywords }}" data-role="tagsinput">
                                     <p id="errmeta_keywords" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
                                     <label
-                                        for="">{{ $keywords['Meta_Description'] ?? __('Meta Description') }}</label>
+                                        for="">{{ __('Meta Description') }}</label>
                                     <textarea type="text" class="form-control" name="meta_description" rows="5">{{ $portfolio->meta_description }}</textarea>
                                     <p id="errmeta_description" class="mb-0 text-danger em"></p>
                                 </div>
@@ -164,7 +164,7 @@
                         <div class="form-group from-show-notify row">
                             <div class="col-12 text-center">
                                 <button type="submit" id="" data-form="ajaxForm"
-                                    class="submitBtn btn btn-success">{{ $keywords['Update'] ?? __('Update') }}</button>
+                                    class="submitBtn btn btn-success">{{ __('Update') }}</button>
                             </div>
                         </div>
                     </div>
@@ -208,8 +208,8 @@
 
                 var content = {};
 
-                content.message = 'Slider images added successfully!';
-                content.title = 'Success';
+                content.message = "{{ __('Slider image uploaded successfully!') }}";
+                content.title = "{{ __('Success') }}"
                 content.icon = 'fa fa-bell';
 
                 $.notify(content, {
@@ -241,8 +241,8 @@
                     if (data == "minimum_one") {
                         var content = {};
 
-                        content.message = 'Minimum one slider image is required!';
-                        content.title = 'Warning';
+                        content.message = "{{ __('Minimum one slider image is required!') }}";
+                        content.title = "{{ __('Warning') }}";
                         content.icon = 'fa fa-bell';
 
                         $.notify(content, {
@@ -260,8 +260,8 @@
 
                         var content = {};
 
-                        content.message = 'Slider image deleted successfully!';
-                        content.title = 'Success';
+                        content.message = "{{ __('Slider image deleted successfully!') }}";
+                        content.title = "{{ __('Success') }}";
                         content.icon = 'fa fa-bell';
 
                         $.notify(content, {
@@ -309,8 +309,8 @@
                     if (data == "minimum_one") {
                         var content = {};
 
-                        content.message = 'Minimum one slider image is required!';
-                        content.title = 'Warning';
+                        content.message = "{{ __('Minimum one slider image is required!') }}";
+                        content.title = "{{ __('Warning') }}";
                         content.icon = 'fa fa-bell';
 
                         $.notify(content, {
@@ -328,8 +328,8 @@
                         $("#trdb" + indb).remove();
                         var content = {};
 
-                        content.message = 'Slider image deleted successfully!';
-                        content.title = 'Success';
+                        content.message = "{{ __('Slider image deleted successfully!') }}";
+                        content.title = "{{ __('Success') }}";
                         content.icon = 'fa fa-bell';
 
                         $.notify(content, {

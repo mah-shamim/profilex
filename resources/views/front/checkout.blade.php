@@ -215,7 +215,8 @@
                                     <h3>{{ __('Package Summary') }}</h3>
                                     <div class="order_list_info">
                                         <ul>
-                                            <li>{{ __('Package') }} <span>{{ $package->title }}</span></li>
+
+                                            <li>{{ __('Package') }} <span>{{ __($package->title) }}</span></li>
                                             <li>{{ __('Start Date') }}
                                                 <span>{{ \Carbon\Carbon::today()->format('d-m-Y') }}</span>
                                             </li>
@@ -323,10 +324,11 @@
                                             <select id="payment-gateway" class="selected-payment-gateway">
                                                 <option value="" selected disabled>{{ __('Choose an option') }}
                                                 </option>
+
                                                 @foreach ($payment_methods as $payment_method)
                                                     <option value="{{ $payment_method->name }}"
                                                         {{ old('payment_method') == $payment_method->name ? 'selected' : '' }}>
-                                                        {{ $payment_method->name }}
+                                                        {{ __($payment_method->name) }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -343,6 +345,7 @@
                             <div id="stripe-element" style="margin-top: 70px;" class="mb-2 ">
                                 <!-- A Stripe Element will be inserted here. -->
                             </div>
+
                             <!-- Used to display form errors -->
                             <div id="stripe-errors" class="pb-2 " role="alert"></div>
                             {{-- END: Stripe Card Details Form --}}
@@ -353,25 +356,25 @@
                                 <div class="col-lg-6">
                                     <div class="form_group mb-3">
                                         <input class="form_control" type="text" id="anetCardNumber"
-                                            placeholder="Card Number" disabled />
+                                            placeholder="{{ __('Card Number') }}" disabled />
                                     </div>
                                 </div>
                                 <div class="col-lg-6 mb-3">
                                     <div class="form_group">
                                         <input class="form_control" type="text" id="anetExpMonth"
-                                            placeholder="Expire Month" disabled />
+                                            placeholder="{{ __('Expire Month') }}" disabled />
                                     </div>
                                 </div>
                                 <div class="col-lg-6 ">
                                     <div class="form_group">
                                         <input class="form_control" type="text" id="anetExpYear"
-                                            placeholder="Expire Year" disabled />
+                                            placeholder="{{ __('Expire Year') }}" disabled />
                                     </div>
                                 </div>
                                 <div class="col-lg-6 ">
                                     <div class="form_group">
                                         <input class="form_control" type="text" id="anetCardCode"
-                                            placeholder="Card Code" disabled />
+                                            placeholder="{{ __('Card Code') }}" disabled />
                                     </div>
                                 </div>
                                 <input type="hidden" name="opaqueDataValue" id="opaqueDataValue" disabled />
@@ -404,9 +407,15 @@
         </div>
     </section>
     <!--====== End saas_checkout ======-->
+    @php
+        $couponApplied =  __('Coupon applied successfully') ;
+        $Receipt =  __('Receipt') ;
+        $ReceiptMsg =  __('Receipt image must be') ;
+    @endphp
 @endsection
 
 @section('scripts')
+
     <script src="https://js.stripe.com/v3/"></script>    
     <script>
         "use strict";
@@ -433,7 +442,8 @@
                             $("#couponReload").load(location.href + " #couponReload", function() {
                                 $('select').niceSelect();
                             });
-                            toastr['success']("Coupon applied successfully!");
+                            toastr['success']($couponApplied);
+                            
                         } else {
                             toastr['warning'](data);
                         }
@@ -506,9 +516,9 @@
                                 var description = `<div></div>`;
                             }
                             let receipt = `<div class="form-element mb-2">
-                                              <label>Receipt<span>*</span></label><br>
+                                              <label>${{!! json_encode($Receipt) !!}}<span>*</span></label><br>
                                               <input type="file" name="receipt" value="" class="file-input" required>
-                                              <p class="mb-0 text-warning">** Receipt image must be .jpg / .jpeg / .png</p>
+                                              <p class="mb-0 text-warning">** ${{!! json_encode($ReceiptMsg) !!}} .jpg / .jpeg / .png</p>
                                            </div>`;
                             if (data.is_receipt == 1) {
                                 $("#is_receipt").val(1);
@@ -547,8 +557,6 @@
                 $(".gateway-details").hide();
                 $(".gateway-details input").attr('disabled', true);
 
-               
-
                 if (paymentMethod == 'Authorize.net') {
                     $("#tab-anet").show();
                     $("#tab-anet input").removeAttr('disabled');
@@ -578,14 +586,15 @@
                                 var description = `<div></div>`;
                             }
                             let receipt = `<div class="form-element mb-2">
-                                              <label>Receipt<span>*</span></label><br>
+                                              <label>${{!! json_encode($Receipt) !!}}<span>*</span></label><br>
                                               <input type="file" name="receipt" value="" class="file-input" required>
-                                              <p class="mb-0 text-warning">** Receipt image must be .jpg / .jpeg / .png</p>
+                                              <p class="mb-0 text-warning">** ${{!! json_encode($ReceiptMsg) !!}} .jpg / .jpeg / .png</p>
                                            </div>`;
                             if (data.is_receipt == 1) {
                                 $("#is_receipt").val(1);
                                 let finalInstruction = instructions + description + receipt;
                                 instruction.html(finalInstruction);
+                                $("input[name='receipt']").attr('required', 'required');
                             } else {
                                 $("#is_receipt").val(0);
                                 let finalInstruction = instructions + description;
@@ -597,6 +606,7 @@
                     })
                 } else {
                     $('#instructions').fadeOut();
+                    $("#is_receipt").val(0);
                 }
             });
         });
@@ -614,11 +624,25 @@
         } else {
             $anetSrc = 'https://js.authorize.net/v1/Accept.js';
         }
+
+        $stripeError = __('Your card number is incomplete');
+        $anetCardError = __('Please provide valid credit card number');
+        $anetYearError = __('Please provide valid expiration year');
+        $anetMonthError = __('Please provide valid expiration month');
+        $anetExpirationDateError = __('Expiration date must be in the future');
+        $anetCvvInvalidError = __('Please provide valid CVV');
     @endphp
     <script>
+     
         let stripe_key = "{{ $stripe_key }}";
         let anit_public_key = "{{ $anerInfo['public_key'] }}";
         let login_id = "{{ $anerInfo['login_id'] }}";
+        let stripeError = "{{ $stripeError }}";
+        let anetCardError = "{{ $anetCardError }}";
+        let anetYearError = "{{ $anetYearError }}";
+        let anetMonthError = "{{ $anetMonthError }}";
+        let anetExpirationDateError = "{{ $anetExpirationDateError }}";
+        let anetCvvInvalidError = "{{ $anetCvvInvalidError }}";
     </script>
     <script type="text/javascript" src="{{ $anetSrc }}" charset="utf-8"></script>
    

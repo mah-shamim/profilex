@@ -199,6 +199,7 @@
         </div>
     </header>
     <!--====== End Template Header ======-->
+      
     @yield('content')
     <!--====== Template Footer Start ======-->
     <footer class="template-footer bg-primary-color">

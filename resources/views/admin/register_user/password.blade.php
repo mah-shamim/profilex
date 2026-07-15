@@ -1,4 +1,15 @@
 @extends('admin.layout')
+@if (Session::has('admin_lang'))
+    @php
+        $admin_lang = Session::get('admin_lang');
+        $cd = str_replace('admin_', '', $admin_lang);
+        $default = \App\Models\Language::where('code', $cd)->first();
+    @endphp
+@else
+    @php
+        $default = \App\Models\Language::where('is_default', 1)->first();
+    @endphp
+@endif
 
 @section('content')
     <div class="page-header">
@@ -33,7 +44,7 @@
                                 <div class="card-title">{{ __('Update Password') }} ({{ $user->username }})</div>
                             </div>
                             <div class="col-6 text-right">
-                                <a href="{{ route('admin.register.user') }}" class="btn btn-sm btn-primary">{{__('Back')}}</a>
+                                <a href="{{ route('admin.register.user') . '?language=' . $default->code }}" class="btn btn-sm btn-primary">{{__('Back')}}</a>
                             </div>
                         </div>
                     </div>

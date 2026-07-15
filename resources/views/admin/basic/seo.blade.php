@@ -45,7 +45,8 @@
     <div class="row">
         <div class="col-md-12">
             <div class="card">
-                <form action="{{ route('admin.seo.update') }}" method="post">
+                <form action="{{ route('admin.seo.update', ['language' => request()->input('language')]) }}" method="post">
+
                     @csrf
                     <div class="card-header">
                         <div class="row">
@@ -54,7 +55,7 @@
                             </div>
 
                             <div class="col-lg-3">
-                                
+
                             </div>
                         </div>
                     </div>

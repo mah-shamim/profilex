@@ -68,7 +68,7 @@ class CvSectionController extends Controller
         $section->order = $maxOrder + 1;
         $section->save();
 
-        $request->session()->flash('success', toastrMsg('Store_successfully!'));
+        $request->session()->flash('success', __('Store successfully') . '!');
         return "success";
     }
 
@@ -102,7 +102,7 @@ class CvSectionController extends Controller
         }
         $section->save();
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -147,12 +147,7 @@ class CvSectionController extends Controller
             'left_borders.*' => 'required',
         ];
 
-        $messages = [
-            'left_borders.*.required' => 'The Icon field cannot be empty',
-        ];
-
-
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -187,7 +182,7 @@ class CvSectionController extends Controller
 
         $section->save();
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
         return 'success';
     }
 
@@ -204,7 +199,7 @@ class CvSectionController extends Controller
             return back();
         }
         $section->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 }

@@ -95,7 +95,7 @@
                                                         <input type="checkbox" class="bulk-check"
                                                             data-val="{{ $package->id }}">
                                                     </td>
-                                                    <td>{{ strlen($package->title) > 30 ? mb_substr($package->title, 0, 30, 'UTF-8') . '...' : $package->title }}
+                                                    <td>{{ strlen($package->title) > 30 ? mb_substr($package->title, 0, 30, 'UTF-8') . '...' : __($package->title) }}
                                                     </td>
                                                     <td>
                                                         @if ($package->price == 0)
@@ -120,7 +120,7 @@
                                                     </td>
                                                     <td>
                                                         <a class="btn btn-secondary btn-sm"
-                                                            href="{{ route('admin.package.edit', $package->id) . '?language=' . request()->input('language') }}">
+                                                            href="{{ route('admin.package.edit', $package->id) . '?language=' . $default->code }}">
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>
@@ -212,7 +212,8 @@
                                     <span class="selectgroup-button">{{ __('QR Builder') }}</span>
                                 </label>
                                 <label class="selectgroup-item">
-                                    <input type="checkbox" name="features[]" value="vCard" class="selectgroup-input">
+                                    <input type="checkbox" name="features[]" value="vCard" class="selectgroup-input"
+                                        id="vcards">
                                     <span class="selectgroup-button">{{ __('vCard') }}</span>
                                 </label>
                                 <label class="selectgroup-item">
@@ -226,11 +227,12 @@
                                     <span class="selectgroup-button">{{ __('Follow/Unfollow') }}</span>
                                 </label>
                                 <label class="selectgroup-item">
-                                    <input type="checkbox" name="features[]" value="Blog" class="selectgroup-input">
+                                    <input type="checkbox" name="features[]" value="Blog" id="blogs"
+                                        class="selectgroup-input">
                                     <span class="selectgroup-button">{{ __('Blog') }}</span>
                                 </label>
                                 <label class="selectgroup-item">
-                                    <input type="checkbox" name="features[]" value="Portfolio"
+                                    <input type="checkbox" name="features[]" value="Portfolio" id="portfolios"
                                         class="selectgroup-input">
                                     <span class="selectgroup-button">{{ __('Portfolio') }}</span>
                                 </label>
@@ -240,15 +242,17 @@
                                     <span class="selectgroup-button">{{ __('Achievements') }}</span>
                                 </label>
                                 <label class="selectgroup-item">
-                                    <input type="checkbox" name="features[]" value="Skill" class="selectgroup-input">
+                                    <input type="checkbox" name="features[]" value="Skill" class="selectgroup-input"
+                                        id="skills">
                                     <span class="selectgroup-button">{{ __('Skill') }}</span>
                                 </label>
                                 <label class="selectgroup-item">
-                                    <input type="checkbox" name="features[]" value="Service" class="selectgroup-input">
+                                    <input type="checkbox" name="features[]" value="Service" class="selectgroup-input"
+                                        id="services">
                                     <span class="selectgroup-button">{{ __('Service') }}</span>
                                 </label>
                                 <label class="selectgroup-item">
-                                    <input type="checkbox" name="features[]" value="Experience"
+                                    <input type="checkbox" name="features[]" value="Experience" id="experiences"
                                         class="selectgroup-input">
                                     <span class="selectgroup-button">{{ __('Experience') }}</span>
                                 </label>
@@ -335,10 +339,175 @@
                             </select>
                             <p id="errstatus" class="mb-0 text-danger em"></p>
                         </div>
+                        <div class="form-group  blog-number ">
+                            <label for="">{{ __('Number of blog') }} * </label>
+                            <input type="number" class="form-control" name="number_of_blogs" value="">
+                            <p id="errnumber_of_blogs" class="mb-0 text-danger em"></p>
+                            <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                            </p>
+                        </div>
+                        <div class="form-group blog-category-number">
+                            <label for="">{{ __('Number of blog categories') }} * </label>
+                            <input type="number" class="form-control" name="number_of_blog_categories" value="">
+                            <p id="errnumber_of_blog_categories" class="mb-0 text-danger em"></p>
+                            <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                            </p>
+                        </div>
+
+                        <div class="form-group  portfolio-number ">
+                            <label for="">{{ __('Number of portfolios') }} * </label>
+                            <input type="number" class="form-control" name="number_of_portfolios" value="">
+                            <p id="errnumber_of_portfolios" class="mb-0 text-danger em"></p>
+                            <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                            </p>
+                        </div>
+                        <div class="form-group  portfolio-category-number ">
+                            <label for="">{{ __('Number of portfolio categories') }} * </label>
+                            <input type="number" class="form-control" name="number_of_portfolio_categories"
+                                value="">
+                            <p id="errnumber_of_portfolio_categories" class="mb-0 text-danger em"></p>
+                            <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                            </p>
+                        </div>
+
+                        <div class="form-group  skill-number ">
+                            <label for="">{{ __('Number of skills') }} * </label>
+                            <input type="number" class="form-control" name="number_of_skills" value="">
+                            <p id="errnumber_of_skills" class="mb-0 text-danger em"></p>
+                            <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                            </p>
+                        </div>
+                        <div class="form-group  service-number ">
+                            <label for="">{{ __('Number of services') }} * </label>
+                            <input type="number" class="form-control" name="number_of_services" value="">
+                            <p id="errnumber_of_services" class="mb-0 text-danger em"></p>
+                            <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                            </p>
+                        </div>
+                        <div class="form-group  exprience-number ">
+                            <label for="">{{ __('Number of job experiences') }} * </label>
+                            <input type="number" class="form-control" name="number_of_job_expriences" value="">
+                            <p id="errnumber_of_job_expriences" class="mb-0 text-danger em"></p>
+                            <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                            </p>
+                        </div>
+
+                        <div class="form-group  education-number ">
+                            <label for="">{{ __('Number of educations') }} * </label>
+                            <input type="number" class="form-control" name="number_of_education" value="">
+                            <p id="errnumber_of_education" class="mb-0 text-danger em"></p>
+                            <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                            </p>
+                        </div>
+
                         <div class="form-group v-card-box vcrd-none">
                             <label for="">{{ __('Number of vcards') }} * </label>
                             <input type="number" class="form-control" name="number_of_vcards" value="">
+                            <p id="errnumber_of_vcards" class="mb-0 text-danger em"></p>
                             <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}</p>
+                        </div>
+
+                        <div class="form-group  language-number ">
+                            <label for="">{{ __('Number of languages') }} * </label>
+                            <input type="number" class="form-control" name="number_of_languages" value="">
+                            <p id="errnumber_of_languages" class="mb-0 text-danger em"></p>
+                            <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                            </p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">{{  __('Themes') }} *</label>
+                            <div class="row">
+                                <div class="col-3 col-sm-2 mb-2">
+                                    <label class="imagecheck mb-2">
+                                        <input name="themes[]" type="checkbox" value="1" class="imagecheck-input">
+                                        <figure class="imagecheck-figure">
+                                            <img src="{{ asset('assets/front/img/user/themes/theme1.jpg') }}"
+                                                alt="title" class="imagecheck-image">
+                                        </figure>
+                                    </label>
+                                    <h5 class="text-center">{{   __('Theme 1') }}</h5>
+                                </div>
+                                <div class="col-3 col-sm-2 mb-2">
+                                    <label class="imagecheck mb-2">
+                                        <input name="themes[]" type="checkbox" value="2" class="imagecheck-input"
+                                            {{ !empty($data->theme) && $data->theme == 2 ? 'checked' : '' }}>
+                                        <figure class="imagecheck-figure">
+                                            <img src="{{ asset('assets/front/img/user/themes/theme2.jpg') }}"
+                                                alt="title" class="imagecheck-image">
+                                        </figure>
+                                    </label>
+                                    <h5 class="text-center">{{  __('Theme 2') }}</h5>
+                                </div>
+                                <div class="col-3 col-sm-2 mb-2">
+                                    <label class="imagecheck mb-2">
+                                        <input name="themes[]" type="checkbox" value="3" class="imagecheck-input"
+                                            {{ !empty($data->theme) && $data->theme == 3 ? 'checked' : '' }}>
+                                        <figure class="imagecheck-figure">
+                                            <img src="{{ asset('assets/front/img/user/themes/theme3.jpg') }}"
+                                                alt="title" class="imagecheck-image">
+                                        </figure>
+                                    </label>
+                                    <h5 class="text-center">{{   __('Theme 3') }}</h5>
+                                </div>
+                                <div class="col-3 col-sm-2 mb-2">
+                                    <label class="imagecheck mb-2">
+                                        <input name="themes[]" type="checkbox" value="4" class="imagecheck-input"
+                                            {{ !empty($data->theme) && $data->theme == 4 ? 'checked' : '' }}>
+                                        <figure class="imagecheck-figure">
+                                            <img src="{{ asset('assets/front/img/user/themes/theme4.jpg') }}"
+                                                alt="title" class="imagecheck-image">
+                                        </figure>
+                                    </label>
+                                    <h5 class="text-center">{{   __('Theme 4') }}</h5>
+                                </div>
+                                <div class="col-3 col-sm-2 mb-2">
+                                    <label class="imagecheck mb-2">
+                                        <input name="themes[]" type="checkbox" value="5" class="imagecheck-input"
+                                            {{ !empty($data->theme) && $data->theme == 5 ? 'checked' : '' }}>
+                                        <figure class="imagecheck-figure">
+                                            <img src="{{ asset('assets/front/img/user/themes/theme5.jpg') }}"
+                                                alt="title" class="imagecheck-image">
+                                        </figure>
+                                    </label>
+                                    <h5 class="text-center">{{   __('Theme 5') }}</h5>
+                                </div>
+                                <div class="col-3 col-sm-2 mb-2">
+                                    <label class="imagecheck mb-2">
+                                        <input name="themes[]" type="checkbox" value="6" class="imagecheck-input"
+                                            {{ !empty($data->theme) && $data->theme == 6 ? 'checked' : '' }}>
+                                        <figure class="imagecheck-figure">
+                                            <img src="{{ asset('assets/front/img/user/themes/theme6.png') }}"
+                                                alt="title" class="imagecheck-image">
+                                        </figure>
+                                    </label>
+                                    <h5 class="text-center">{{  __('Theme 6') }}</h5>
+                                </div>
+                                <div class="col-3 col-sm-2 mb-2">
+                                    <label class="imagecheck mb-2">
+                                        <input name="themes[]" type="checkbox" value="7" class="imagecheck-input"
+                                            {{ !empty($data->theme) && $data->theme == 7 ? 'checked' : '' }}>
+                                        <figure class="imagecheck-figure">
+                                            <img src="{{ asset('assets/front/img/user/themes/theme7.png') }}"
+                                                alt="title" class="imagecheck-image">
+                                        </figure>
+                                    </label>
+                                    <h5 class="text-center">{{ __('Theme 7') }}</h5>
+                                </div>
+                                <div class="col-3 col-sm-2 mb-2">
+                                    <label class="imagecheck mb-2">
+                                        <input name="themes[]" type="checkbox" value="8" class="imagecheck-input"
+                                            {{ !empty($data->theme) && $data->theme == 8 ? 'checked' : '' }}>
+                                        <figure class="imagecheck-figure">
+                                            <img src="{{ asset('assets/front/img/user/themes/theme8.png') }}"
+                                                alt="title" class="imagecheck-image">
+                                        </figure>
+                                    </label>
+                                    <h5 class="text-center">{{   __('Theme 8') }}</h5>
+                                </div>
+                                <div class="col-12">
+                                    <p id="errthemes" class="mb-0 text-danger em"></p>
+                                </div>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label for="">{{ __('Meta Keywords') }}</label>
@@ -353,7 +522,8 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
-                    <button  data-form="ajaxForm" type="button" class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
+                    <button data-form="ajaxForm" type="button"
+                        class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
                 </div>
             </div>
         </div>

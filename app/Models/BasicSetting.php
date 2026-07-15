@@ -34,12 +34,16 @@ class BasicSetting extends Model
         'maintainance_text',
         'maintenance_img',
         'maintenance_status',
-        'secret_path'
-       ];
+        'secret_path',
+        'user_registraion_status',
+        'user_registraion_countries',
+        'user_registration_deactive_img',
+        'user_registration_deactive_text',
+        'user_login_attempts'
+    ];
 
-    public function language() {
+    public function language()
+    {
         return $this->belongsTo('App\Models\Language');
     }
-
-
 }

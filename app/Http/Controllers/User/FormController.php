@@ -66,9 +66,9 @@ class FormController extends Controller
             ])->get();
         }
         $messages = [
-            'options.*.required_if' => 'Options are required if field type is select dropdown/checkbox',
-            'placeholder.required_unless' => 'The placeholder field is required ',
-            'file_extensions.required_if' => 'The file extensions field is required '
+            'options.*.required_if' => __('Options are required'),
+            'placeholder.required_unless' => __('The placeholder field is required'),
+            'file_extensions.required_if' => __('The file extensions field is required')
         ];
         $rules = [
             'label' => [
@@ -76,7 +76,7 @@ class FormController extends Controller
                 function ($attribute, $value, $fail) use ($inname, $inputs) {
                     foreach ($inputs as $input) {
                         if (strtolower($input->name) == strtolower($inname)) {
-                            $fail("Input field already exists.");
+                            $fail(__('Input field already exists') . '.');
                         }
                     }
                 },
@@ -120,7 +120,7 @@ class FormController extends Controller
             }
         }
 
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
 
@@ -129,7 +129,7 @@ class FormController extends Controller
         $input = FormInput::where('user_id', Auth::guard('web')->user()->id)->where('id', $request->input_id)->firstOrFail();
         $input->form_input_options()->delete();
         $input->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 
@@ -163,9 +163,9 @@ class FormController extends Controller
         }
         // return $request->options;
         $messages = [
-            'options.required_if' => 'Options are required',
-            'placeholder.required_unless' => 'Placeholder is required',
-            'file_extensions.required_if' => 'The file extensions field is required '
+            'options.required_if' => __('Options are required'),
+            'placeholder.required_unless' => __('The placeholder field is required'),
+            'file_extensions.required_if' => __('The file extensions field is required')
         ];
 
         $rules = [
@@ -174,7 +174,7 @@ class FormController extends Controller
                 function ($attribute, $value, $fail) use ($inname, $inputs, $input) {
                     foreach ($inputs as $in) {
                         if (strtolower($in->name) == strtolower($inname) && strtolower($inname) != strtolower($input->name)) {
-                            $fail("Input field already exists.");
+                            $fail(__('Input field already exists') . ".");
                         }
                     }
                 },
@@ -188,7 +188,7 @@ class FormController extends Controller
                     if ($request->type == 2 || $request->type == 3) {
                         foreach ($request->options as $option) {
                             if (empty($option)) {
-                                $fail('All option fields are required.');
+                                $fail(__('All option fields are required') . '.');
                             }
                         }
                     }
@@ -224,7 +224,7 @@ class FormController extends Controller
                 $op->save();
             }
         }
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -281,7 +281,7 @@ class FormController extends Controller
         $quote->status = $request->status;
         $quote->save();
 
-        Session::flash('success', toastrMsg('Status_Changed_successfully!'));
+        Session::flash('success', __('Status Changed successfully') . '!');
         return back();
     }
 
@@ -353,14 +353,14 @@ class FormController extends Controller
             }
         }
 
-        Session::flash('success', toastrMsg('Mail_sent_successfully!'));
+        Session::flash('success', __('Mail sent successfully') . '!');
         return "success";
     }
 
     public function delete(Request $request)
     {
         Quote::where('user_id', Auth::guard('web')->user()->id)->where('id', $request->quote_id)->firstOrFail()->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 
@@ -370,7 +370,7 @@ class FormController extends Controller
         foreach ($ids as $id) {
             Quote::where('user_id', Auth::guard('web')->user()->id)->where('id', $id)->firstOrFail()->delete();
         }
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully') . "!");
         return "success";
     }
 }

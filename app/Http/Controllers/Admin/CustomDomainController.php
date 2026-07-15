@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Helpers\MegaMailer;
 use App\Models\BasicExtended;
 use App\Models\BasicSetting;
+use App\Models\Language;
 use App\Models\User\UserCustomDomain;
 use Illuminate\Http\Request;
 use PHPMailer\PHPMailer\PHPMailer;
@@ -14,12 +15,41 @@ use Validator;
 
 class CustomDomainController extends Controller
 {
-    public function texts() {
-        $data['abe'] = BasicExtended::select('domain_request_success_message', 'cname_record_section_title', 'cname_record_section_text')->first();
+    public function texts()
+    {
+        $adminLangCode = session()->get('admin_lang');
+        $langParts = explode('_', $adminLangCode);
+
+        if (session()->has('admin_lang')) {
+            $currentLang = Language::where('code', $langParts[1])->first();
+        } else {
+            $currentLang = Language::where('is_default', 1)->first();
+        }
+        if ($currentLang == null) {
+            $currentLang = Language::where('is_default', 1)->first();
+        }
+        $data['abe'] = BasicExtended::where('language_id', $currentLang->id)
+        ->select('domain_request_success_message', 
+        'cname_record_section_title', 
+        'cname_record_section_text', 'language_id')->first();
+
         return view('admin.domains.custom-texts', $data);
     }
 
-    public function updateTexts(Request $request) {
+    public function updateTexts(Request $request)
+    {
+        $adminLangCode = session()->get('admin_lang');
+        $langParts = explode('_', $adminLangCode);
+        // dd($langParts[1]);
+        if (session()->has('admin_lang')) {
+            $currentLang = Language::where('code', $langParts[1])->first();
+        } else {
+            $currentLang = Language::where('is_default', 1)->first();
+        }
+        if ($currentLang == null) {
+            $currentLang = Language::where('is_default', 1)->first();
+        }
+    
         $rules = [
             'success_message' => 'required|max:255',
             'cname_record_section_title' => 'required|max:255',
@@ -27,29 +57,32 @@ class CustomDomainController extends Controller
         ];
         $request->validate($rules);
 
-        $be = BasicExtended::first();
+        $be = BasicExtended::where('language_id', $currentLang->id)->first();
         $be->domain_request_success_message = clean($request->success_message);
         $be->cname_record_section_title = $request->cname_record_section_title;
         $be->cname_record_section_text = clean($request->cname_record_section_text);
         $be->save();
 
-        $request->session()->flash('success', __('Updated successfully'));
+        $request->session()->flash('success', __('Updated successfully!'));
         return back();
     }
 
-    public function index(Request $request) {
+    public function index(Request $request)
+    {
+
+        // dd($request->type);
         $rcDomains = UserCustomDomain::orderBy('id', 'DESC')
-        ->when($request->domain, function ($query) use ($request) {
-            return $query->where(function ($query) use ($request) {
-                        $query->where('current_domain', 'LIKE', '%' . $request->domain . '%')
+            ->when($request->domain, function ($query) use ($request) {
+                return $query->where(function ($query) use ($request) {
+                    $query->where('current_domain', 'LIKE', '%' . $request->domain . '%')
                         ->orWhere('requested_domain', 'LIKE', '%' . $request->domain . '%');
-            });
-        })
-        ->when($request->username, function ($query) use ($request) {
-            return $query->whereHas('user', function($query) use ($request) {
-                    $query->where('username',$request->username);
                 });
-        });
+            })
+            ->when($request->username, function ($query) use ($request) {
+                return $query->whereHas('user', function ($query) use ($request) {
+                    $query->where('username', $request->username);
+                });
+            });
         if (empty($request->type)) {
             $rcDomains = $rcDomains->paginate(10);
         } elseif ($request->type == 'pending') {
@@ -65,7 +98,8 @@ class CustomDomainController extends Controller
         return view('admin.domains.custom', $data);
     }
 
-    public function status(Request $request) {
+    public function status(Request $request)
+    {
         $rcDomain = UserCustomDomain::findOrFail($request->domain_id);
         $rcDomain->status = $request->status;
         $rcDomain->save();
@@ -113,17 +147,30 @@ class CustomDomainController extends Controller
             }
         }
 
-        $request->session()->flash('success', __('Updated successfully'));
+        $request->session()->flash('success', __('Updated successfully!'));
         return back();
     }
 
 
     public function mail(Request $request)
     {
+        // dd($request->all());
         $rules = [
             'email' => 'required',
             'subject' => 'required',
-            'message' => 'required'
+            'message' => [
+                'required',
+                'string',
+                function ($attribute, $value, $fail) {
+                    // Sanitize the message for validation
+                    $sanitizedMessage = strip_tags(trim($value));
+
+                    // Check if the sanitized message is empty
+                    if (empty($sanitizedMessage)) {
+                        $fail(__('The message field cannot be empty') . '.');
+                    }
+                },
+            ],
         ];
 
         $validator = Validator::make($request->all(), $rules);
@@ -165,7 +212,6 @@ class CustomDomainController extends Controller
 
                 $mail->send();
             } catch (\Exception $e) {
-
             }
         } else {
             try {
@@ -181,7 +227,6 @@ class CustomDomainController extends Controller
 
                 $mail->send();
             } catch (\Exception $e) {
-
             }
         }
 

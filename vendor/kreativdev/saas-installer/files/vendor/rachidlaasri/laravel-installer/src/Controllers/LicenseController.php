@@ -32,7 +32,6 @@ class LicenseController extends Controller
             'purchase_code' => 'required'
         ];
 
-
         $rules['email'] = 'required';
 
         $request->validate($rules);
@@ -40,7 +39,6 @@ class LicenseController extends Controller
         $itemid = config('installer.item_id');
         $itemname = config('installer.item_name');
         $emailCollectorApi = config('installer.email_api');
-
 
         try {
             $requestPurchaseCode = $request->purchase_code; // Get the purchase code from the URL parameter

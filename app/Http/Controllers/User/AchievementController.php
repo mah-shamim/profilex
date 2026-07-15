@@ -15,19 +15,19 @@ class AchievementController extends Controller
 {
     public function index(Request $request)
     {
-        if ($request->has('language')) {
+        $userId = Auth::guard('web')->user()->id;
+        if (session()->has('userDashboardLang')) {
             $lang = Language::where([
-                ['code', $request->language],
-                ['user_id', Auth::id()]
+                ['code', session()->get('userDashboardLang')],
+                ['user_id', $userId]
             ])->first();
-            Session::put('currentLangCode', $request->language);
+            session()->put('currentLangCode', session()->get('userDashboardLang'));
         } else {
             $lang = Language::where([
                 ['is_default', 1],
-                ['user_id', Auth::id()]
-            ])
-                ->first();
-            Session::put('currentLangCode', $lang->code);
+                ['user_id', $userId]
+            ])->first();
+            session()->put('currentLangCode', $lang->code);
         }
         $data['achievements'] = Achievement::where([
             ['language_id', '=', $lang->id],
@@ -46,10 +46,6 @@ class AchievementController extends Controller
      */
     public function store(Request $request)
     {
-        $messages = [
-            'user_language_id.required' => 'The language field is required',
-        ];
-
         $rules = [
             'user_language_id' => 'required',
             'title' => 'required|max:255',
@@ -57,7 +53,7 @@ class AchievementController extends Controller
             'serial_number' => 'required|integer'
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -69,7 +65,7 @@ class AchievementController extends Controller
         $achievement = new Achievement;
         $achievement->create($input);
 
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
 
@@ -82,7 +78,7 @@ class AchievementController extends Controller
     public function edit(Achievement $achievement)
     {
         if ($achievement->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', toastrMsg('Authorization_Failed'));
+            Session::flash('warning', __('Authorization Failed'));
             return back();
         }
         $data['achievement'] = $achievement;
@@ -119,7 +115,7 @@ class AchievementController extends Controller
         $input['slug'] = $slug;
         $input['user_id'] = Auth::id();
         $achievement->update($input);
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -127,7 +123,7 @@ class AchievementController extends Controller
     {
         $achievement = Achievement::where('user_id', Auth::user()->id)->where('id', $request->achievement_id)->firstOrFail();
         $achievement->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
     public function bulkDelete(Request $request)
@@ -137,7 +133,7 @@ class AchievementController extends Controller
             $achievement = Achievement::where('user_id', Auth::user()->id)->where('id', $id)->firstOrFail();
             $achievement->delete();
         }
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully') . '!');
         return "success";
     }
 }

@@ -1,6 +1,8 @@
 <html>
 	<head>
-        <title>{{$bs->website_title}} - Maintainance Mode</title>
+	
+
+        <title>{{isset($bs) ? $bs->website_title : ''}} - Maintainance Mode</title>
 		<!-- favicon -->
 		<link rel="shortcut icon" href="{{asset('assets/front/img/'.$bs->favicon)}}" type="image/x-icon">
 		<!-- bootstrap css -->

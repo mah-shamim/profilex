@@ -1,10 +1,13 @@
 @import url('https://fonts.googleapis.com/css?family=Open+Sans:400,700');
+@import url('https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@100..800&display=swap');
 
 * {
     margin: 0;
     padding: 0;
     line-height: 1.5;
-    font-family: 'Open Sans', sans-serif;
+    font-family: "Playpen Sans Arabic",
+    'Anek Bangla',
+    sans-serif;
     color: #333542;
 }
 div {

@@ -3,7 +3,7 @@
 @section('content')
 @if (!empty($features) && is_array($features) && in_array('Subdomain', $features))
 <div class="page-header">
-    <h4 class="page-title">{{$keywords['Subdomain_and_Path_URL'] ?? __('Subdomain & Path URL')}}</h4>
+    <h4 class="page-title">{{ __('Subdomain & Path URL')}}</h4>
     <ul class="breadcrumbs">
         <li class="nav-home">
             <a href="{{route('user-dashboard')}}">
@@ -14,19 +14,19 @@
             <i class="flaticon-right-arrow"></i>
         </li>
         <li class="nav-item">
-            <a href="#">{{$keywords['Domains_and_URLs'] ?? __('Domains & URLs')}}</a>
+            <a href="#">{{ __('Domains & URLs')}}</a>
         </li>
         <li class="separator">
             <i class="flaticon-right-arrow"></i>
         </li>
         <li class="nav-item">
-            <a href="#">{{$keywords['Subdomain_and_Path_URL'] ?? __('Subdomain & Path URL')}}</a>
+            <a href="#">{{ __('Subdomain & Path URL')}}</a>
         </li>
     </ul>
 </div>
 @else
 <div class="page-header">
-    <h4 class="page-title">{{$keywords['Path_Based_URL'] ?? __('Path Based URL')}} </h4>
+    <h4 class="page-title">{{__('Path Based URL')}} </h4>
     <ul class="breadcrumbs">
         <li class="nav-home">
             <a href="{{route('user-dashboard')}}">
@@ -37,7 +37,7 @@
             <i class="flaticon-right-arrow"></i>
         </li>
         <li class="nav-item">
-            <a href="#">{{$keywords['Path_Based_URL'] ?? __('Path Based URL')}}</a>
+            <a href="#">{{ __('Path Based URL')}}</a>
         </li>
     </ul>
 </div>
@@ -51,7 +51,7 @@
                 <div class="card-header">
                     <div class="row">
                         <div class="col-lg-4">
-                            <div class="card-title d-inline-block">{{$keywords['Subdomain'] ?? __('Subdomain')}}</div>
+                            <div class="card-title d-inline-block">{{ __('Subdomain')}}</div>
                         </div>
                     </div>
                 </div>
@@ -62,7 +62,7 @@
                                 <table class="table table-striped">
                                     <thead>
                                         <tr>
-                                            <th scope="col">{{$keywords['Subdomain'] ?? __('Subdomain')}}</th>
+                                            <th scope="col">{{ __('Subdomain')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -90,14 +90,14 @@
     <div class="{{cPackageHasSubdomain(Auth::user()) ? 'col-md-6' : 'col-md-12'}}">
         <div class="card">
             <div class="card-header card-title">
-                {{$keywords['Path_Based_URL'] ?? __('Path Based URL')}}
+                {{ __('Path Based URL')}}
             </div>
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table-striped table">
                         <thead>
                             <tr>
-                                <th>{{$keywords['URLs'] ?? __('URL')}}</th>
+                                <th>{{ __('URL')}}</th>
                             </tr>
                         </thead>
                         <tbody>

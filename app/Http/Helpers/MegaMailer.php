@@ -74,6 +74,7 @@ class MegaMailer
             $currentLang = Language::where('is_default', 1)->first();
         }
         $be = $currentLang->basic_extended;
+
         $mail = new PHPMailer(true);
         $mail->CharSet = 'UTF-8';
         if ($be->is_smtp == 1) {
@@ -132,14 +133,15 @@ class MegaMailer
 
             // Attachments
             if (array_key_exists('attachments', $data)) {
-                $mail->addAttachment(public_path('front/invoices/' . $data['attachments'])); // Add attachments
+                $mail->addAttachment(public_path('front/invoices/' . $data['attachments'])); 
             }
 
             // Content
-            $mail->isHTML(true);  // Set email format to HTML
+            $mail->isHTML(true);  
             $mail->Subject = $data['subject'];
             $mail->Body = $data['body'];
-            $mail->addReplyTo($data['fromMail']);  // reply to
+            $mail->addReplyTo($data['fromMail']);
+            $mail->CharSet = "UTF-8";
             $mail->send();
         } catch (\Exception $e) {
             Session::flash('error', $e->getMessage());
@@ -147,16 +149,22 @@ class MegaMailer
     }
     public function mailContactMessage($data)
     {
+
         if (session()->has('lang')) {
             $currentLang = Language::where('code', session()->get('lang'))->first();
         } else {
             $currentLang = Language::where('is_default', 1)->first();
         }
+
         $be = $currentLang->basic_extended;
+
         $mail = new PHPMailer(true);
+
         if ($be->is_smtp == 1) {
+
             try {
                 $mail->isSMTP();
+
                 $mail->Host       = $be->smtp_host;
                 $mail->SMTPAuth   = true;
                 $mail->Username   = $be->smtp_username;
@@ -170,13 +178,17 @@ class MegaMailer
         }
 
         try {
+
             //Recipients
             $mail->setFrom($be->from_mail, $be->from_name);
             $mail->addAddress($data['toMail'], $data['toName']);
+
             // Content
             $mail->isHTML(true);
+
             $mail->Subject = $data['subject'];
             $mail->Body    = $data['body'];
+            $mail->CharSet = "UTF-8";
             $mail->send();
         } catch (Exception $e) {
             Session::flash('error', $e);
@@ -186,7 +198,9 @@ class MegaMailer
 
     public function mailFromTanent($data)
     {
+
         $temp = UserEmailTemplate::where('email_type', '=', $data['templateType'])->where('user_id', $data['user']->id)->first();
+
         $body = $temp->email_body;
 
         if (array_key_exists('customer_name', $data)) {
@@ -218,9 +232,11 @@ class MegaMailer
         }
         $be = BasicExtended::firstorFail();
         $userBe = BasicSetting::where('user_id', $data['user']->id)->select('from_name', 'email')->firstorFail();
-     
+
+
         $mail = new PHPMailer(true);
         if ($be->is_smtp == 1) {
+
             try {
                 $mail->isSMTP();
                 $mail->Host = $be->smtp_host;
@@ -235,6 +251,7 @@ class MegaMailer
             }
         }
         try {
+
             //Recipients
             $mail->setFrom($be->from_mail, $userBe->from_name ?? User::findOrFail($data['user']->id)->username);
             $mail->addAddress($data['toMail'], $data['toName']);
@@ -243,15 +260,17 @@ class MegaMailer
             // Attachments
             if (array_key_exists('user_appointment', $data)) {
                 $mail->addAttachment(public_path('assets/front/invoices/' . $data['user_appointment']));
+                // @unlink(public_path('assets/front/invoices/' . $data['user_appointment']));
             }
 
             // Content
             $mail->isHTML(true);
             $mail->Subject = $temp->email_subject;
             $mail->Body = $body;
-
+            $mail->CharSet = "UTF-8";
             $mail->send();
         } catch (Exception $e) {
+            
             Session::flash('error', $e->getMessage());
             return back();
         }

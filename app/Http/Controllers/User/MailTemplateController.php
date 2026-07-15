@@ -45,7 +45,7 @@ class MailTemplateController extends Controller
             'email_subject' => $request->email_subject,
         ]);
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
 
         return redirect()->back();
     }

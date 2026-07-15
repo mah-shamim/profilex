@@ -38,7 +38,7 @@ class SubscriberController extends Controller
                         ['user_id', $user->id]
                     ])->get();
                     if ($subscriber->count() > 0) {
-                        Session::flash('error', 'You already subscribed this user');
+                        Session::flash('error', __('You already subscribed this user') . '.');
                         $fail(':attribute already subscribed for this user');
                     }
                 },
@@ -46,7 +46,7 @@ class SubscriberController extends Controller
         ]);
         $request['user_id'] = $user->id;
         Subscriber::create($request->all());
-        Session::flash('success', toastrMsg('You_subscribed_successfully!'));
+        Session::flash('success', __('You subscribed successfully') . '!');
         return back();
     }
 
@@ -66,15 +66,12 @@ class SubscriberController extends Controller
         $request->validate([
             'email' => 'required',
             'from_name' => 'required'
-        ], [
-            'email.required' => 'The email field is required',
-            'from_name.required' => 'The from name field is required'
         ]);
         $info = \App\Models\User\BasicSetting::where('user_id', Auth::guard('web')->user()->id)->first();
         $info->email = $request->email;
         $info->from_name = $request->from_name;
         $info->save();
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return back();
     }
 
@@ -102,20 +99,21 @@ class SubscriberController extends Controller
         if ($be->is_smtp == 1) {
             try {
                 //Server settings
-                $mail->isSMTP();                                            // Send using SMTP
-                $mail->Host = $be->smtp_host;                    // Set the SMTP server to send through
-                $mail->SMTPAuth = true;                                   // Enable SMTP authentication
-                $mail->Username = $be->smtp_username;                     // SMTP username
-                $mail->Password = $be->smtp_password;                               // SMTP password
-                $mail->SMTPSecure = $be->encryption;         // Enable TLS encryption; `PHPMailer::ENCRYPTION_SMTPS` encouraged
-                $mail->Port = $be->smtp_port;                                    // TCP port to connect to, use 465 for `PHPMailer::ENCRYPTION_SMTPS` above
+                $mail->isSMTP();                                          
+                $mail->Host = $be->smtp_host;                   
+                $mail->SMTPAuth = true;                                  
+                $mail->Username = $be->smtp_username;                   
+                $mail->Password = $be->smtp_password;                             
+                $mail->SMTPSecure = $be->encryption;        
+                $mail->Port = $be->smtp_port;
+                $mail->CharSet = "UTF-8";                                  
                 $mail->addReplyTo($email);
 
                 //Recipients
                 $mail->setFrom($be->from_mail, $name);
 
                 foreach ($subscs as $key => $subsc) {
-                    $mail->addAddress($subsc->email);     // Add a recipient
+                    $mail->addAddress($subsc->email);     
                 }
             } catch (Exception $e) {
 
@@ -139,7 +137,7 @@ class SubscriberController extends Controller
 
         $mail->send();
 
-        Session::flash('success', toastrMsg('Mail_sent_successfully!'));
+        Session::flash('success', __('Mail sent successfully') . '!');
         return back();
     }
 
@@ -147,7 +145,7 @@ class SubscriberController extends Controller
     public function delete(Request $request)
     {
         Subscriber::findOrFail($request->subscriber_id)->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 
@@ -157,7 +155,7 @@ class SubscriberController extends Controller
         foreach ($ids as $id) {
             Subscriber::findOrFail($id)->delete();
         }
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully') . '!');
         return "success";
     }
 }

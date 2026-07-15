@@ -91,7 +91,7 @@
                                                         </td>
                                                         <td>
                                                             <a class="btn btn-secondary btn-sm"
-                                                                href="{{ route('admin.user.edit', $user->id) }}">
+                                                                href="{{ route('admin.user.edit', $user->id) . '?language=' . $default->code }}">
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-edit"></i>
                                                                 </span>

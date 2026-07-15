@@ -311,7 +311,7 @@ $(function() {
                         if ((data.errors)) {
                             $this.find(".err-email").html(data.errors.email[0]);
                         } else {
-                            toastr["success"]("You are subscribed successfully!");
+                            toastr["success"](data.message);
                             $this.trigger('reset');
                             $this.find(".err-email").html('');
                         }

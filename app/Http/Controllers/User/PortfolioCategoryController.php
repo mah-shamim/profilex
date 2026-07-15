@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\User\Language;
+use App\Models\User\Language as UserLanguage;
 use App\Models\User\PortfolioCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -19,19 +20,19 @@ class PortfolioCategoryController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->has('language')) {
-            $lang = Language::where([
-                ['code', $request->language],
-                ['user_id', Auth::id()]
+        $userId = Auth::guard('web')->user()->id;
+        if (session()->has('userDashboardLang')) {
+            $lang = UserLanguage::where([
+                ['code', session()->get('userDashboardLang')],
+                ['user_id', $userId]
             ])->first();
-            Session::put('currentLangCode', $request->language);
+            session()->put('currentLangCode', session()->get('userDashboardLang'));
         } else {
-            $lang = Language::where([
+            $lang = UserLanguage::where([
                 ['is_default', 1],
-                ['user_id', Auth::id()]
-            ])
-                ->first();
-            Session::put('currentLangCode', $lang->code);
+                ['user_id', $userId]
+            ])->first();
+            session()->put('currentLangCode', $lang->code);
         }
         $data['categories'] = PortfolioCategory::where([
             ['language_id', '=', $lang->id],
@@ -60,12 +61,6 @@ class PortfolioCategoryController extends Controller
      */
     public function store(Request $request)
     {
-        $messages = [
-            'user_language_id.required' => 'The language field is required',
-            'name' => 'The name field is required',
-            'status' => 'The status field is required',
-            'serial_number' => 'The serial number field is required',
-        ];
 
         $rules = [
             'user_language_id' => 'required',
@@ -74,7 +69,7 @@ class PortfolioCategoryController extends Controller
             'serial_number' => 'required|integer',
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -88,7 +83,7 @@ class PortfolioCategoryController extends Controller
         $bcategory->serial_number = $request->serial_number;
         $bcategory->save();
 
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
 
@@ -123,11 +118,6 @@ class PortfolioCategoryController extends Controller
      */
     public function update(Request $request)
     {
-        $messages = [
-            'name' => 'The name field is required',
-            'status' => 'The status field is required',
-            'serial_number' => 'The serial number field is required',
-        ];
 
         $rules = [
             'name' => 'required|max:255',
@@ -135,7 +125,7 @@ class PortfolioCategoryController extends Controller
             'serial_number' => 'required|integer',
         ];
 
-        $validator = Validator::make($request->all(), $rules,$messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -150,7 +140,7 @@ class PortfolioCategoryController extends Controller
         $bcategory->serial_number = $request->serial_number;
         $bcategory->save();
 
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -168,11 +158,11 @@ class PortfolioCategoryController extends Controller
     public function delete(Request $request){
         $bcategory = PortfolioCategory::where('user_id', Auth::user()->id)->where('id', $request->bcategory_id)->firstOrFail();
         if ($bcategory->portfolios()->count() > 0) {
-            Session::flash('warning', 'First,_delete_all_the_portfolios_under_this_category!');
+            Session::flash('warning', __('First, delete all the portfolios under this category') . '.');
             return back();
         }
         $bcategory->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 
@@ -183,7 +173,7 @@ class PortfolioCategoryController extends Controller
         foreach ($ids as $id) {
             $bcategory = PortfolioCategory::where('user_id', Auth::user()->id)->where('id', $id)->firstOrFail();
             if ($bcategory->portfolios()->count() > 0) {
-                Session::flash('warning', 'First,_delete_all_the_portfolios_under_the_selected_categories!');
+                Session::flash('warning', __('First, delete all the portfolios under the selected categories') . '.');
                 return "success";
             }
         }
@@ -193,7 +183,7 @@ class PortfolioCategoryController extends Controller
             $bcategory->delete();
         }
 
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully') . '!');
         return "success";
     }
 }

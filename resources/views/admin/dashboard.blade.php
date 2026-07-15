@@ -2,9 +2,13 @@
 
 @if (Session::has('admin_lang'))
     @php
+    
         $admin_lang = Session::get('admin_lang');
         $cd = str_replace('admin_', '', $admin_lang);
         $default = \App\Models\Language::where('code', $cd)->first();
+        if(empty($default)){
+          $default = \App\Models\Language::where('is_default', 1)->first();  
+        }
     @endphp
 @else
     @php
@@ -13,16 +17,18 @@
 @endif
 
 @php
+
     $admin = Auth::guard('admin')->user();
     if (!empty($admin->role)) {
         $permissions = $admin->role->permissions;
         $permissions = json_decode($permissions, true);
     }
+    
 @endphp
 
 @section('content')
     <div class="mt-2 mb-4">
-        <h2 class="text-white pb-2">{{ __('Welcome back') }}, {{ Auth::guard('admin')->user()->first_name }}
+        <h2 class="pb-2">{{ __('Welcome back') }}, {{ Auth::guard('admin')->user()->first_name }}
             {{ Auth::guard('admin')->user()->last_name }}!</h2>
     </div>
     <div class="row">
@@ -142,7 +148,7 @@
         @if (empty($admin->role) || (!empty($permissions) && in_array('Blogs', $permissions)))
             <div class="col-sm-6 col-md-4">
                 <a class="card card-stats card-primary card-round"
-                    href="{{ route('admin.blog.index', ['language' => $defaultLang->code]) }}">
+                    href="{{ route('admin.blog.index', ['language' => $default->code]) }}">
                     <div class="card-body ">
                         <div class="row">
                             <div class="col-5">
@@ -153,7 +159,7 @@
                             <div class="col-7 col-stats">
                                 <div class="numbers">
                                     <p class="card-category">{{ __('Blogs') }}</p>
-                                    <h4 class="card-title">{{ $defaultLang->blogs()->count() }}</h4>
+                                    <h4 class="card-title">{{ $default->blogs()->count() }}</h4>
                                 </div>
                             </div>
                         </div>

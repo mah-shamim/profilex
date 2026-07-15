@@ -37,6 +37,7 @@
         $dt = Carbon\carbon::parse($appointment_summary['date']);
     @endphp
     <!--====== PROFILE PART START ======-->
+
     <section class="dashboard-area">
         <div class="container">
             <form action="{{ route('front.user.appointment.checkout', getParam()) }}" method="POST"
@@ -69,7 +70,10 @@
                                             <span>
                                                 <Strong>{{ $keywords['Catgory'] ?? 'Catgory' }} : </Strong>
                                                 @php
-                                                    $catg = App\Models\User\Category::where('id', $appointment_summary['category_id'])
+                                                    $catg = App\Models\User\Category::where(
+                                                        'id',
+                                                        $appointment_summary['category_id'],
+                                                    )
                                                         ->where('language_id', $userCurrentLang->id)
                                                         ->where('user_id', getUser()->id)
                                                         ->first()->name;
@@ -106,7 +110,7 @@
                                         <input type="hidden" value="{{ $total_fee }}" name="total_price">
                                         <input type="hidden" value="{{ $price }}" name="price">
                                         <div class="select-wrapper">
-                                            <select required name="payment_method" id="payment-gateway"
+                                            <select name="payment_method" id="payment-gateway"
                                                 class="olima_select form_control anyClass  mt-3 selected-payment-gateway">
                                                 <option value="" selected disabled>
                                                     {{ $keywords['Choose_an_option'] ?? __('Choose an option') }}
@@ -114,7 +118,7 @@
                                                 @foreach ($payment_methods as $payment_method)
                                                     <option value="{{ $payment_method->name }}"
                                                         {{ old('payment_method') == $payment_method->name ? 'selected' : '' }}>
-                                                        {{ $payment_method->name }}
+                                                        {{$keywords[$payment_method->name] ?? $payment_method->name }}
                                                     </option>
                                                 @endforeach
                                                 @foreach ($offline as $payment_method)
@@ -147,25 +151,25 @@
                                 <div class="col-lg-6">
                                     <div class="form_group mb-3">
                                         <input class="form-control" type="text" id="anetCardNumber"
-                                            placeholder="Card Number" disabled />
+                                            placeholder="{{ __('Card Number') }}" disabled />
                                     </div>
                                 </div>
                                 <div class="col-lg-6 mb-3">
                                     <div class="form_group">
                                         <input class="form-control" type="text" id="anetExpMonth"
-                                            placeholder="Expire Month" disabled />
+                                            placeholder="{{ __('Expire Month') }}" disabled />
                                     </div>
                                 </div>
                                 <div class="col-lg-6 ">
                                     <div class="form_group">
                                         <input class="form-control" type="text" id="anetExpYear"
-                                            placeholder="Expire Year" disabled />
+                                            placeholder="{{ __('Expire Year') }}" disabled />
                                     </div>
                                 </div>
                                 <div class="col-lg-6 ">
                                     <div class="form_group">
-                                        <input class="form-control" type="text" id="anetCardCode" placeholder="Card Code"
-                                            disabled />
+                                        <input class="form-control" type="text" id="anetCardCode"
+                                            placeholder="{{ __('Card Code') }}" disabled />
                                     </div>
                                 </div>
                                 <input type="hidden" name="opaqueDataValue" id="opaqueDataValue" disabled />
@@ -178,17 +182,21 @@
                                 <div id="instructions"></div>
                                 <div class="form-element mb-2 payment_rec d-none">
                                     <label>{{ $keywords['Receipt'] ?? __('Receipt') }}<span>*</span></label><br>
-                                    <input type="file" name="receipt" value="1" class="file-input">
+                                    <input type="file" name="receipt" value="1" class="file-input" id="has_receipt">
+
                                     <p class="mb-0 text-warning">**
                                         {{ $keywords['Receipt_image_must_be'] ?? __('Receipt image must be') }} .jpg /
                                         .jpeg / .png</p>
+                                    @if ($errors->has('receipt'))
+                                        <span class="error">
+                                            <strong>{{ $errors->first('receipt') }}</strong>
+                                        </span>
+                                    @endif
                                 </div>
-                                <input type="hidden" name="is_receipt" value="0" id="is_receipt">
-                                @if ($errors->has('receipt'))
-                                    <span class="error">
-                                        <strong>{{ $errors->first('receipt') }}</strong>
-                                    </span>
-                                @endif
+                                <input type="hidden" name="is_receipt" value="{{ old('is_receipt', 0) }}" id="is_receipt">
+                                {{-- @php
+                                    dd($errors->has('receipt'));
+                                @endphp --}}
                             </div>
                             <div class="text-center">
                                 <button
@@ -201,6 +209,7 @@
                 </div>
             </form>
         </div>
+
     </section>
     <!--====== PROFILE PART ENDS ======-->
 @endsection
@@ -211,7 +220,29 @@
         "use strict";
         let instructionText = "{{ $keywords['Instructions'] ?? __('Instructions') }}"
         let shortDesText = "{{ $keywords['Short_Description'] ?? __('Short Description') }}"
+        let receiptError = "{{ session('receipt_error') }}";  
+        let requiredError = "{{ $errors->has('receipt') }}"; 
+        let finalInstruction;
+
+        // Check if finalInstruction is stored in session storage
+        let storedInstruction = sessionStorage.getItem('finalInstruction');
+        console.log(storedInstruction);
+
+        if (storedInstruction && (receiptError || requiredError)) {
+            $("#instructions").html(storedInstruction);
+            $('#instructions').fadeIn();
+            $('.payment_rec').removeClass('d-none');
+        }
+
         $("#payment-gateway").on('change', function() {
+
+            // To clear all items in session storage
+            sessionStorage.removeItem('finalInstruction');
+            $('.payment_rec').addClass('d-none');
+            $('.error').addClass('d-none');
+            $('.method-error').addClass('d-none');
+            $('#instructions').fadeOut();
+            console.log(finalInstruction)
             let offline = @php echo json_encode($offline) @endphp;
             let data = [];
             offline.map(({
@@ -225,6 +256,7 @@
 
             $(".gateway-details").hide();
             $(".gateway-details input").attr('disabled', true);
+            $("input[name='receipt']").removeAttr("required").val("").removeClass("is-invalid");
 
 
             if (paymentMethod == 'Stripe') {
@@ -251,6 +283,8 @@
                     cache: false,
                     data: formData,
                     success: function(data) {
+                        console.log(data.is_receipt)
+
                         function nl2br(str) {
                             return str.replace(/(?:\r\n|\r|\n)/g, '<br>');
                         }
@@ -274,14 +308,20 @@
                             $('.payment_rec').removeClass('d-none')
                             $("#is_receipt").val(1);
                             $("#is_receipt").attr('required', true);
-                            let finalInstruction = instructions + description;
+                            $("#has_receipt").attr('required', true);
+                            finalInstruction = instructions + description;
                             instruction.html(finalInstruction);
+                            // Store finalInstruction in session storage
+                            sessionStorage.setItem('finalInstruction', finalInstruction);
                         } else {
                             $("#is_receipt").val(0);
                             $("#is_receipt").attr('required', false);
+                            $("#has_receipt").attr('required', false);
                             $('.payment_rec').addClass('d-none')
-                            let finalInstruction = instructions + description;
+                            finalInstruction = instructions + description;
                             instruction.html(finalInstruction);
+                            // Store finalInstruction in session storage
+                            sessionStorage.setItem('finalInstruction', finalInstruction);
                         }
                         $('#instructions').fadeIn();
                     },
@@ -290,9 +330,14 @@
             } else {
                 $('#instructions').fadeOut();
             }
-        });
+                        // Check if there are validation errors and show the modal
+            @if ($errors->has('receipt') || session('receipt_error'))
 
-        // $(document).ready(function() { });
+                $(document).ready(function() {
+                    $("#is_receipt input[name='is_receipt']").val("{{ old('is_receipt') }}");
+                });
+            @endif
+        });
     </script>
 
 
@@ -300,6 +345,13 @@
         $anet = \App\Models\User\UserPaymentGateway::where('user_id', getUser()->id)
             ->where('keyword', 'authorize.net')
             ->first();
+                if ($anet) {
+        $anerInfo = $anet->convertAutoData() ?? [];
+        $anetTest = $anerInfo['sandbox_check'] ?? '';
+    } else {
+        $anerInfo = [];
+        $anetTest = '';
+    }
         $anerInfo = $anet->convertAutoData();
         $anetTest = $anerInfo['sandbox_check'] ?? '';
 
@@ -315,13 +367,26 @@
             ->where('keyword', 'stripe')
             ->first()->information;
         $stripe_key = json_decode($stripe_key);
-        $stripe_key = $stripe_key->key;
+        $stripe_key = $stripe_key->key ?? '';
+        $stripeError = __('Your card number is incomplete');
+        $anetCardError = __('Please provide valid credit card number');
+        $anetYearError = __('Please provide valid expiration year');
+        $anetMonthError = __('Please provide valid expiration month');
+        $anetExpirationDateError = __('Expiration date must be in the future');
+        $anetCvvInvalidError = __('Please provide valid CVV');
+
     @endphp
 
     <script>
         let stripe_key = "{{ $stripe_key }}";
-        let anit_public_key = "{{ $anerInfo['public_key'] }}";
-        let login_id = "{{ $anerInfo['login_id'] }}";
+        let anit_public_key = "{{ $anerInfo['public_key'] ?? ''}}";
+        let login_id = "{{ $anerInfo['login_id'] ?? '' }}";
+        let stripeError = "{{ $stripeError }}";
+        let anetCardError = "{{ $anetCardError }}";
+        let anetYearError = "{{ $anetYearError }}";
+        let anetMonthError = "{{ $anetMonthError }}";
+        let anetExpirationDateError = "{{ $anetExpirationDateError }}";
+        let anetCvvInvalidError = "{{ $anetCvvInvalidError }}";
     </script>
     <script type="text/javascript" src="{{ $anetSrc }}" charset="utf-8"></script>
 

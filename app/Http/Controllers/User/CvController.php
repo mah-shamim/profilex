@@ -20,7 +20,7 @@ class CvController extends Controller
     public function edit(UserCv $cv)
     {
         if ($cv->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', 'Authorization Failed');
+            Session::flash('warning', __('Authorization Failed'));
             return back();
         }
         $data['cv'] = $cv;
@@ -46,7 +46,7 @@ class CvController extends Controller
                     if (!empty($image)) {
                         $ext = $image->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
@@ -78,7 +78,7 @@ class CvController extends Controller
 
         $cv->save();
 
-        $request->session()->flash('success', toastrMsg('Store_successfully!'));
+        $request->session()->flash('success', __('Store successfully') . '!');
         return 'success';
     }
 
@@ -99,7 +99,7 @@ class CvController extends Controller
                     if (!empty($image)) {
                         $ext = $image->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
@@ -125,6 +125,7 @@ class CvController extends Controller
             $filename = uniqid() . '.' . $image->getClientOriginalExtension();
             $dir = public_path('assets/front/img/user/cv/');
             @mkdir($dir, 0775, true);
+            @unlink($dir . $cv->image);
             $request->file('image')->move($dir, $filename);
             $cv->image = $filename;
         }
@@ -133,7 +134,7 @@ class CvController extends Controller
 
         $cv->save();
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
         return 'success';
     }
 
@@ -154,7 +155,7 @@ class CvController extends Controller
             $cv->user_cv_sections()->delete();
         }
         $cv->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success',  __('Deleted successfully') . '!');
         return back();
     }
 
@@ -169,7 +170,7 @@ class CvController extends Controller
             }
             $cv->delete();
         }
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully') . '!');
         return "success";
     }
 
@@ -177,7 +178,7 @@ class CvController extends Controller
     {
 
         if ($cv->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', 'Authorization_Failed');
+            Session::flash('warning',  __('Authorization Failed'));
             return back();
         }
         $data['cv'] = $cv;
@@ -201,9 +202,9 @@ class CvController extends Controller
         ];
 
         $messages = [
-            'icons.*.required' => 'The Icon field cannot be empty',
-            'colors.*.required' => 'The Color field cannot be empty',
-            'contents.*.required' => 'The Content field cannot be empty'
+            'icons.*.required' =>  __('The Icon field cannot be empty'),
+            'colors.*.required' =>  __('The Color field cannot be empty'),
+            'contents.*.required' =>  __('The Content field cannot be empty')
         ];
 
 
@@ -236,7 +237,7 @@ class CvController extends Controller
 
         $cv->save();
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
         return 'success';
     }
 
@@ -256,7 +257,7 @@ class CvController extends Controller
         $cv->contact_title = clean($request->contact_title);
         $cv->save();
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
         return "success";
     }
 }

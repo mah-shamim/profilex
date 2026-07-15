@@ -50,6 +50,13 @@
                         </span>
                         {{ __('Add Frontend Keyword') }}
                     </a>
+                    <a href="#" class="btn btn-success float-right mr-1 editBtn" data-toggle="modal"
+                        data-target="#addModalTenantDashboardKeyword">
+                        <span class="btn-label">
+                            <i class="fas fa-plus"></i>
+                        </span>
+                        {{ __('Add User Dashboard Keyword') }}
+                    </a>
                 </div>
                 <div class="card-body">
                     <div class="row">
@@ -90,7 +97,7 @@
                                                     </td>
                                                     <td>
                                                         <a class="btn btn-secondary btn-sm"
-                                                            href="{{ route('admin.language.editKeyword', $language->id) }}">
+                                                            href="{{ route('admin.language.editKeyword', $language->id) . '?language=' . $default->code }}">
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>
@@ -98,14 +105,29 @@
                                                         </a>
 
                                                         <a class="btn btn-secondary btn-sm"
-                                                            href="{{ route('admin.language.editAdminKeyword', $language->id) }}">
+                                                            href="{{ route('admin.language.editAdminKeyword', $language->id) . '?language=' . $default->code }}">
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>
                                                             {{ __('Edit Admin Keyword') }}
                                                         </a>
+                                                        <a class="btn btn-success btn-sm"
+                                                            href="{{ route('admin.language.editUserKeyword', $language->id) . '?language=' . $default->code }}">
+                                                            <span class="btn-label">
+                                                                <i class="fas fa-edit"></i>
+                                                            </span>
+                                                            {{ __('Edit User Dashboard Keyword') }}
+                                                        </a>
+                                                        <a class="btn btn-success btn-sm"
+                                                            href="{{ route('admin.language.editCustomerKeyword', $language->id) . '?language=' . $default->code }}">
+                                                            <span class="btn-label">
+                                                                <i class="fas fa-edit"></i>
+                                                            </span>
+                                                            {{ __('Edit User Frontend Keyword') }}
+                                                        </a>
+
                                                         <a class="btn btn-secondary btn-sm"
-                                                            href="{{ route('admin.language.edit', $language->id) }}">
+                                                            href="{{ route('admin.language.edit', $language->id) . '?language=' . $default->code }}">
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>
@@ -137,39 +159,38 @@
         </div>
     </div>
 
-
     {{-- modal start --}}
     <div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
         aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLongTitle">{{ __('Add Admin Keyword') }}</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form id="admiAdKeyword" action="{{ route('admin.language_management.add_keyword') }}" method="POST">
-                        @csrf
+        <form id="adminAddKeyword" action="{{ route('admin.language_management.add_keyword') }}" method="POST">
+            @csrf
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">{{ __('Add Admin Keyword') }}</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
                         <div class="form-group">
                             <label for="">{{ __('Keyword') }}*</label>
                             <input type="text" class="form-control" name="keyword"
                                 placeholder="{{ __('Enter Keyword') }}">
                             <p id="errkeyword" class="mb-0 text-danger em"></p>
                         </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">
-                        {{ __('Close') }}
-                    </button>
-                    <button data-form="admiAdKeyword" type="submit" class="submitBtn btn btn-primary btn-sm">
-                        {{ __('Submit') }}
-                    </button>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">
+                            {{ __('Close') }}
+                        </button>
+                        <button data-form="adminAddKeyword" type="submit" class="submitBtn btn btn-primary btn-sm">
+                            {{ __('Submit') }}
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
+        </form>
     </div>
     {{-- modal start end --}}
 
@@ -208,6 +229,9 @@
             </div>
         </form>
     </div>
+    {{-- modal start end --}}
+    {{-- modal start --}}
+    @includeif('admin.language.add-user-dashboard-keyword')
     {{-- modal start end --}}
     <!-- Create Language Modal -->
     @includeif('admin.language.create')

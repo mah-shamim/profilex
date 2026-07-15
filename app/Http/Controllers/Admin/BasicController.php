@@ -317,6 +317,8 @@ class BasicController extends Controller
             $bs->whatsapp_header_title = $request->whatsapp_header_title;
             $bs->whatsapp_popup_message = Purifier::clean($request->whatsapp_popup_message);
             $bs->whatsapp_popup = $request->whatsapp_popup;
+            $bs->analytics_status = $request->analytics_status;
+            $bs->measurement_id = $request->measurement_id;
 
             $bs->save();
         }
@@ -482,7 +484,6 @@ class BasicController extends Controller
         // first, get the language info from db
         $language = Language::where('code', $request->language)->first();
         $langId = $language->id;
-
         // then, get the seo info of that language from db
         $seo = SEO::where('language_id', $langId)->first();
 

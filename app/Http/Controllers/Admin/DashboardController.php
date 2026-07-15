@@ -27,6 +27,7 @@ class DashboardController extends Controller
       ])
       ->get();
     $data['defaultLang'] = Language::where('is_default', 1)->first();
+    // dd($data['defaultLang']);
 
 
     return view('admin.dashboard', $data);

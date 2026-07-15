@@ -176,7 +176,13 @@
                 </div>
 
                 <div class="card-footer">
-                    {{ $rcDomains->appends(['type' => request()->input('type'), 'username' => request()->input('username'), 'domain' => request()->input('domain')])->links() }}
+                    {{ $rcDomains->appends([
+                        'type' => request()->input('type'), 
+                        'username' => request()->input('username'), 
+                        'domain' => request()->input('domain'),
+                        'language' => $default->code,
+
+                        ])->links() }}
                 </div>
 
 

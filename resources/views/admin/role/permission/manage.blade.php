@@ -40,7 +40,7 @@
             <div class="card">
                 <div class="card-header">
                     <div class="card-title d-inline-block">{{ __('Permissions Management') }}</div>
-                    <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('admin.role.index') }}">
+                    <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('admin.role.index') . '?language=' . $default->code }}">
                         <span class="btn-label">
                             <i class="fas fa-backward"></i>
                         </span>

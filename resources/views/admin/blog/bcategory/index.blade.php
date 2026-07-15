@@ -105,10 +105,10 @@
                                                     <td>
                                                         @if ($bcategory->status == 1)
                                                             <h2 class="d-inline-block"><span
-                                                                    class="badge badge-success">Active</span></h2>
+                                                                    class="badge badge-success">{{ __('Active') }}</span></h2>
                                                         @else
                                                             <h2 class="d-inline-block"><span
-                                                                    class="badge badge-danger">Deactive</span></h2>
+                                                                    class="badge badge-danger">{{ __('Deactive') }}</span></h2>
                                                         @endif
                                                     </td>
                                                     <td>{{ $bcategory->serial_number }}</td>

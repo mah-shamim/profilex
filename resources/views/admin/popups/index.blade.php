@@ -68,7 +68,7 @@ $selLang = \App\Models\Language::where('code', request()->input('language'))->fi
 
                         </div>
                         <div class="col-lg-4 offset-lg-1 mt-2 mt-lg-0">
-                            <a href="{{ route('admin.popup.types') }}" class="btn btn-primary float-right btn-sm"><i
+                            <a href="{{ route('admin.popup.types') . '?language='. $default->code}}" class="btn btn-primary float-right btn-sm"><i
                                     class="fas fa-plus"></i> {{ __('Add Popup') }}</a>
                             <button class="btn btn-danger float-right btn-sm mr-2 d-none bulk-delete"
                                 data-href="{{ route('admin.popup.bulk.delete') }}"><i class="flaticon-interface-5"></i>

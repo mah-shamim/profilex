@@ -13,10 +13,10 @@ return [
     |
     */
     'core' => [
-        'minPhpVersion' => '8.1.0',
+        'minPhpVersion' => '8.2.0',
     ],
     'final' => [
-        'key' => false,
+        'key' => true,
         'publish' => false,
     ],
     'requirements' => [
@@ -30,7 +30,7 @@ return [
             'cURL',
             'fileinfo',
             'exif',
-            //'gmp',
+            'gmp',
             'imagick'
         ],
     ],

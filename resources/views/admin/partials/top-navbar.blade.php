@@ -20,6 +20,20 @@
     </div>
     <!-- End Logo Header -->
 
+    @if (Session::has('admin_lang'))
+    @php
+        $admin_lang = Session::get('admin_lang');
+        $cd = str_replace('admin_', '', $admin_lang);
+        $default = \App\Models\Language::where('code', $cd)->first();
+    @endphp
+@else
+    @php
+        $default = \App\Models\Language::where('is_default', 1)->first();
+    @endphp
+    
+@endif
+
+
     <!-- Navbar Header -->
     <nav class="navbar navbar-header navbar-expand-lg"
         @if (request()->cookie('admin-theme') == 'dark') data-background-color="dark" @endif>
@@ -33,7 +47,7 @@
                 
                             @foreach ($langs as $lang)
                                 <option value="{{ $lang->code }}"
-                                    {{ 'admin_' . $lang->code == Session::get('admin_lang') ? 'selected' : '' }}>
+                                    {{ 'admin_' . $lang->code == 'admin_' . $default->code ? 'selected' : '' }}>
                                     {{ $lang->name }}</option>
                             @endforeach
                         </select>

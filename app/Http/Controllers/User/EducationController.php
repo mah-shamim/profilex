@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\User\Education;
+use App\Models\User\Language as UserLanguage;
 use App\Models\User\Language;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,19 +21,19 @@ class EducationController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->has('language')) {
-            $lang = Language::where([
-                ['code', $request->language],
-                ['user_id', Auth::id()]
+        $userId = Auth::guard('web')->user()->id;
+        if (session()->has('userDashboardLang')) {
+            $lang = UserLanguage::where([
+                ['code', session()->get('userDashboardLang')],
+                ['user_id', $userId]
             ])->first();
-            Session::put('currentLangCode', $request->language);
+            session()->put('currentLangCode', session()->get('userDashboardLang'));
         } else {
-            $lang = Language::where([
+            $lang = UserLanguage::where([
                 ['is_default', 1],
-                ['user_id', Auth::id()]
-            ])
-                ->first();
-            Session::put('currentLangCode', $lang->code);
+                ['user_id', $userId]
+            ])->first();
+            session()->put('currentLangCode', $lang->code);
         }
         $data['educations'] = Education::query()
             ->where('lang_id', $lang->id)
@@ -59,11 +60,6 @@ class EducationController extends Controller
      */
     public function store(Request $request)
     {
-        $messages = [
-            'user_language_id.required'=> 'The language field is required',
-            'degree_name.required' => 'The degree name field is required',
-            'serial_number.required' => 'The serial number field is required'
-        ];
 
         $slug = make_slug($request->degree_name);
         $rules = [
@@ -72,7 +68,7 @@ class EducationController extends Controller
             'serial_number' => 'required|integer'
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -85,7 +81,7 @@ class EducationController extends Controller
         $education = new Education();
         $education->create($input);
 
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
 
@@ -110,7 +106,7 @@ class EducationController extends Controller
     {
 
         if ($education->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', 'Authorization_Failed');
+            Session::flash('warning',  __('Authorization Failed'));
             return back();
         }
         $data['education'] = $education;
@@ -146,7 +142,7 @@ class EducationController extends Controller
         $input['user_id'] = Auth::id();
         $input['short_description'] = Purifier::clean($request->short_description);
         $education->update($input);
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -154,7 +150,7 @@ class EducationController extends Controller
     {
         $education = Education::where('user_id', Auth::user()->id)->where('id', $request->id)->firstOrFail();
         $education->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 
@@ -165,7 +161,7 @@ class EducationController extends Controller
             $education = Education::where('user_id', Auth::user()->id)->where('id', $id)->firstOrFail();
             $education->delete();
         }
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully') . '!');
         return "success";
     }
 }

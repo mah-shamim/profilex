@@ -33,7 +33,7 @@
             </li>
         </ul>
 
-        <a href="{{ route('admin.register.user') }}" class="btn-md btn btn-primary ml-auto">{{ __('Back') }}</a>
+        <a href="{{ route('admin.register.user') . '?language=' . $default->code }}" class="btn-md btn btn-primary ml-auto">{{ __('Back') }}</a>
     </div>
     <div class="row">
         <div class="col-md-3">
@@ -333,8 +333,8 @@
                                 class="form-control form-control-sm {{ $user->online_status == 0 ? 'bg-success' : ($user->status == 1 ? 'bg-danger' : '') }}"
                                 name="online_status"
                                 onchange="document.getElementById('onlineStatus{{ $user->id }}').submit();">
-                                <option value="0" {{ $user->online_status == 0 ? 'selected' : '' }}>Yes</option>
-                                <option value="1" {{ $user->online_status == 1 ? 'selected' : '' }}>No</option>
+                                <option value="0" {{ $user->online_status == 0 ? 'selected' : '' }}>{{ __('Yes') }}</option>
+                                <option value="1" {{ $user->online_status == 1 ? 'selected' : '' }}>{{ __('No') }}</option>
                              </select>
                             </form>
                         </div>

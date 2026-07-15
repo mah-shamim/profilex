@@ -22,25 +22,38 @@ use App\Models\Package;
 use App\Models\User;
 use App\Models\User\UserPermission;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Session;
+use App\Models\User\Language as UserLanguage;
+use Auth;
 
 class UserCheckoutController extends Controller
 {
     public function checkout(ExtendRequest $request)
-    {
+    {        
         $offline_payment_gateways = OfflineGateway::all()->pluck('name')->toArray();
-        $currentLang = session()->has('lang') ?
-            (Language::where('code', session()->get('lang'))->first())
-            : (Language::where('is_default', 1)->first());
+        $userId = Auth::guard('web')->user()->id;
+        if (session()->has('userDashboardLang')) {
+            $currentLang = Language::where([
+                ['code', session()->get('userDashboardLang')],
+            ])->first();
+            session()->put('currentLangCode', session()->get('userDashboardLang'));
+        } else {
+            $currentLang = UserLanguage::where([
+                ['is_default', 1],
+                ['user_id', $userId]
+            ])->first();
+            session()->put('currentLangCode', $currentLang->code);
+        }
+        
         $bs = $currentLang->basic_setting;
         $be = $currentLang->basic_extended;
         $request['status'] = "1";
         $request['receipt_name'] = null;
         $request['email'] = auth()->user()->email;
         Session::put('paymentFor', 'extend');
-        $title = "You are extending your membership";
-        $description = "Congratulation you are going to join our membership.Please make a payment for confirming your membership now!";
+        $title = __('You are extending your membership');
+        $description = __('Congratulation you are going to join our membership.Please make a payment for confirming your membership now') . "!";
         if($request->price == 0){
             $request['price'] = 0.00;
             $request['payment_method'] = "-";
@@ -49,8 +62,8 @@ class UserCheckoutController extends Controller
             $package = Package::find($request['package_id']);
             $transaction_id = UserPermissionHelper::uniqidReal(8);
             $user = $this->store($request->all(), $transaction_id, $transaction_details, $request['price'],$be,$password);
-            $subject = "You made your membership purchase successful";
-            $body = "You made a payment. This is a confirmation mail from us. Please see the invoice attachment below";
+            $subject = __('You made your membership purchase successful');
+            $body = __('You made a payment. This is a confirmation mail from us. Please see the invoice attachment below');
             $file_name = $this->makeInvoice($request->all(),"extend",$user,$password,$request['price'],$request["payment_method"],$user->phone_number,$be->base_currency_symbol_position,$be->base_currency_symbol,$be->base_currency_text,$transaction_id,$package->title);
             $this->sendMailWithPhpMailer($request->all(),$file_name,$be,$subject,$body,$user->email,$user->first_name.' '.$user->last_name);
             Session::forget('request');
@@ -89,10 +102,12 @@ class UserCheckoutController extends Controller
             $payStack = new PaystackController();
             return $payStack->paymentProcess($request, $amount, $email, $success_url, $be);
         } elseif ($request->payment_method == "Razorpay") {
+           
             if ($be->base_currency_text != "INR") {
-                session()->flash('warning', $be->base_currency_text . " is not allowed for Razorpay");
-                return back($request->all());
+                session()->flash('warning', $be->base_currency_text . ' ' . __('is not allowed for') . ' ' .__('Razorpay'));
+                return back()->withInput($request->all());
             }
+ 
             $amount = $request->price;
             $item_number = uniqid('razorpay-') . time();
             $cancel_url = route('membership.razorpay.cancel');
@@ -101,11 +116,11 @@ class UserCheckoutController extends Controller
             return $razorpay->paymentProcess($request, $amount, $item_number, $cancel_url, $success_url, $title, $description, $bs, $be);
         } elseif ($request->payment_method == "Instamojo") {
             if ($be->base_currency_text != "INR") {
-                session()->flash('warning', $be->base_currency_text . " is not allowed for Instamojo");
+                session()->flash('warning', $be->base_currency_text . ' ' . __('is not allowed for') . ' ' . __('Instamojo'));
                 return back()->withInput($request->all());
             }
             if ($request->price < 9) {
-                return redirect()->back()->with('error', 'Minimum 10 INR required for this payment gateway')->withInput($request->all());
+                return redirect()->back()->with('error', __('Minimum 10 INR required for this payment gateway'))->withInput($request->all());
             }
             $amount = $request->price;
             $success_url = route('membership.instamojo.success');
@@ -113,11 +128,13 @@ class UserCheckoutController extends Controller
             $instaMojo = new InstamojoController();
             return $instaMojo->paymentProcess($request, $amount, $success_url, $cancel_url, $title, $be);
         } elseif ($request->payment_method == "Mercado Pago") {
+            
             if ($be->base_currency_text != "BRL") {
                 session()->flash('warning', __('only_mercadopago_BRL'));
                 return back()->withInput($request->all());
             }
             $amount = $request->price;
+            
             $email = $request->email;
             $success_url = route('membership.mercadopago.success');
             $cancel_url = route('membership.mercadopago.cancel');
@@ -128,7 +145,7 @@ class UserCheckoutController extends Controller
                 'BIF', 'CAD', 'CDF', 'CVE', 'EUR', 'GBP', 'GHS', 'GMD', 'GNF', 'KES', 'LRD', 'MWK', 'NGN', 'RWF', 'SLL', 'STD', 'TZS', 'UGX', 'USD', 'XAF', 'XOF', 'ZMK', 'ZMW', 'ZWD'
             );
             if (!in_array($be->base_currency_text, $available_currency)) {
-                session()->flash('warning', $be->base_currency_text . " is not allowed for Flutterwave.");
+                session()->flash('warning', $be->base_currency_text . ' ' . __('is not allowed for') . ' ' . __('Flutterwave'));
                 return back()->withInput($request->all());
             }
             $amount = $request->price;
@@ -139,6 +156,7 @@ class UserCheckoutController extends Controller
             $flutterWave = new FlutterWaveController();
             return $flutterWave->paymentProcess($request, $amount, $email, $item_number, $success_url, $cancel_url, $be);
         } elseif ($request->payment_method == "Authorize.net") {
+           
             $available_currency = array('USD', 'CAD', 'CHF', 'DKK', 'EUR', 'GBP', 'NOK', 'PLN', 'SEK', 'AUD', 'NZD');
             if (!in_array($be->base_currency_text, $available_currency)) {
                 return redirect()->back()->with('error', __('invalid_currency'))->withInput($request->all());
@@ -148,9 +166,10 @@ class UserCheckoutController extends Controller
             $anetPayment = new AuthorizenetController();
             return $anetPayment->paymentProcess($request, $amount, $cancel_url, $title, $be);
         } elseif ($request->payment_method == "Mollie Payment") {
+           
             $available_currency = array('AED', 'AUD', 'BGN', 'BRL', 'CAD', 'CHF', 'CZK', 'DKK', 'EUR', 'GBP', 'HKD', 'HRK', 'HUF', 'ILS', 'ISK', 'JPY', 'MXN', 'MYR', 'NOK', 'NZD', 'PHP', 'PLN', 'RON', 'RUB', 'SEK', 'SGD', 'THB', 'TWD', 'USD', 'ZAR');
             if (!in_array($be->base_currency_text, $available_currency)) {
-                session()->flash('warning', $be->base_currency_text . " is not allowed for Mollie");
+                session()->flash('warning', $be->base_currency_text . ' ' . __('is not allowed for') . ' ' . __('Mollie'));
                 return back()->withInput($request->all());
             }
             $amount = $request->price;

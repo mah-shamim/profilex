@@ -23,6 +23,7 @@ class CustomerController extends Controller
 {
     public function login(Request $request, $domain)
     {
+      
         $user = getUser();
         $id = $user->id;
         $data['user'] = $user;
@@ -35,6 +36,7 @@ class CustomerController extends Controller
         } else {
             $userCurrentLang = Language::where('is_default', 1)->where('user_id', $user->id)->first();
         }
+
         $ubs = BasicSetting::where('user_id', $user->id)->firstOrFail();
         if ($ubs->theme == 1 || $ubs->theme == 2) {
             $data['folder'] = "profile1";
@@ -143,11 +145,31 @@ class CustomerController extends Controller
         } else {
             $redirectURL = null;
         }
+
+        $user = getUser();
+        $keywords = getUserLanguageKeywords($user);
+
+        $messages = [
+            'email_required' => $keywords['email_required'] ?? __('The email field is required.') . '.',
+            'email_invalid' => $keywords['email_invalid'] ?? __('The email must be a valid email address.') . '.',
+            'password_required' => $keywords['password_required'] ?? __('The password field is required.') . '.',
+            'email_not_verified' => $keywords['email_not_verified'] ?? __('Please, verify your email address.') . '.',
+            'account_deactivated' => $keywords['account_deactivated'] ?? __('Sorry, your account has been deactivated.') . '.',
+            'credentials_mismatch' => $keywords['credentials_mismatch'] ?? __('The provided credentials do not match our records') . '!',
+        ];
+
         $rules = [
             'email' => 'required|email',
             'password' => 'required'
         ];
-        $validator = Validator::make($request->all(), $rules);
+
+        $customMessages = [
+            'email.required' => $messages['email_required'],
+            'email.email' => $messages['email_invalid'],
+            'password.required' => $messages['password_required'],
+        ];
+
+        $validator = Validator::make($request->all(), $rules, $customMessages);
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
@@ -158,14 +180,14 @@ class CustomerController extends Controller
             $authUser = Auth::guard('customer')->user();
             // first, check whether the user's email address verified or not
             if ($authUser->email_verified_at == null) {
-                $request->session()->flash('error', 'Please, verify your email address.');
+                $request->session()->flash('error', $messages['email_not_verified']);
                 // logout auth user as condition not satisfied
                 Auth::guard('customer')->logout();
                 return redirect()->back();
             }
             // second, check whether the user's account is active or not
             if ($authUser->status == 0) {
-                $request->session()->flash('error', 'Sorry, your account has been deactivated.');
+                $request->session()->flash('error', $messages['account_deactivated']);
                 // logout auth user as condition not satisfied
                 Auth::guard('customer')->logout();
                 return redirect()->back();
@@ -179,43 +201,74 @@ class CustomerController extends Controller
                 return redirect($redirectURL);
             }
         } else {
-            $request->session()->flash('error', 'The provided credentials do not match our records!');
+            $request->session()->flash('error', $messages['credentials_mismatch']);
             return redirect()->back();
         }
     }
 
     public function sendMail(Request $request)
     {
+        $user = getUser();
+        $keywords = getUserLanguageKeywords($user);
+
+        $messages = [
+            'email_required' => $keywords['email_required'] ?? __('The email field is required') . '.',
+            'email_invalid' => $keywords['email_invalid'] ?? __('The email must be a valid email address') . '.',
+            'mail_sent_success' => $keywords['mail_sent_success'] ?? __('A mail has been sent to your email address') . '.',
+            'mail_send_error' => $keywords['mail_send_error'] ?? __('Mail could not be sent!') . '.',
+            'user_not_found' => $keywords['user_not_found'] ?? __('User with this email does not exist') . '.',
+        ];
+
         $rules = [
             'email' => [
                 'required',
                 'email:rfc,dns',
-                ]
-            ];
-            $validator = Validator::make($request->all(), $rules);
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            }
-            $user = Customer::where('email', $request->email)->first();
-            // first, get the mail template information from db
-            $mailTemplate = UserEmailTemplate::where('user_id', getUser()->id)->where('email_type', 'reset_password')->first();
-            $mailSubject = $mailTemplate->email_subject;
-            $mailBody = $mailTemplate->email_body;
-            // second, send a password reset link to user via email
-            $info = DB::table('basic_extendeds')
+            ]
+        ];
+
+        $customMessages = [
+            'email.required' => $messages['email_required'],
+            'email.email' => $messages['email_invalid'],
+        ];
+        $validator = Validator::make($request->all(), $rules, $customMessages);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        $user = Customer::where('email', $request->email)->first();
+
+        if (!$user) {
+            $request->session()->flash('error', $messages['user_not_found']);
+            return redirect()->back()->withInput();
+        }
+
+        // first, get the mail template information from db
+        $mailTemplate = UserEmailTemplate::where('user_id', getUser()->id)
+            ->where('email_type', 'reset_password')
+            ->first();
+
+        $mailSubject = $mailTemplate->email_subject;
+        $mailBody = $mailTemplate->email_body;
+
+        // second, send a password reset link to user via email
+        $info = DB::table('basic_extendeds')
             ->select('is_smtp', 'smtp_host', 'smtp_port', 'encryption', 'smtp_username', 'smtp_password', 'from_mail', 'from_name')
             ->first();
-            $websiteInfo = DB::table('user_basic_settings')->where('user_id',getUser()->id)
+
+        $websiteInfo = DB::table('user_basic_settings')->where('user_id', getUser()->id)
             ->select('website_title')
             ->first();
-        
+
         $name = $user->first_name . ' ' . $user->last_name;
         $link = '<a href=' . route('customer.reset_password', getParam()) . '>Click Here</a>';
+
         $mailBody = str_replace('{customer_name}', $name, $mailBody);
         $mailBody = str_replace('{password_reset_link}', $link, $mailBody);
         $mailBody = str_replace('{website_title}', $websiteInfo->website_title, $mailBody);
+
         // initialize a new mail
         $mail = new PHPMailer(true);
+
         // if smtp status == 1, then set some value for PHPMailer
         if ($info->is_smtp == 1) {
             $mail->isSMTP();
@@ -223,11 +276,13 @@ class CustomerController extends Controller
             $mail->SMTPAuth   = true;
             $mail->Username   = $info->smtp_username;
             $mail->Password   = $info->smtp_password;
+            $mail->CharSet    = "UTF-8";
             if ($info->encryption == 'TLS') {
                 $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             }
             $mail->Port = $info->smtp_port;
         }
+
         // finally, add other information and send the mail
         try {
             $mail->setFrom($info->from_mail, $info->from_name);
@@ -236,9 +291,9 @@ class CustomerController extends Controller
             $mail->Subject = $mailSubject;
             $mail->Body = $mailBody;
             $mail->send();
-            $request->session()->flash('success', 'A mail has been sent to your email address.');
+            $request->session()->flash('success', $messages['mail_sent_success']);
         } catch (Exception $e) {
-            $request->session()->flash('error', 'Mail could not be sent!');
+            $request->session()->flash('error', $messages['mail_send_error']);
         }
         // store user email in session to use it later
         $request->session()->put('userEmail', $user->email);
@@ -277,6 +332,7 @@ class CustomerController extends Controller
     public function resetPasswordSubmit(Request $request, $domain)
     {
         $author = getUser();
+        $keywords = getUserLanguageKeywords($author);
         // get the user email from session
         $emailAddress = $request->session()->get('userEmail');
 
@@ -286,19 +342,23 @@ class CustomerController extends Controller
         ];
 
         $messages = [
-            'new_password.confirmed' => 'Password confirmation failed.',
-            'new_password_confirmation.required' => 'The confirm new password field is required.'
+            'new_password.required' => $keywords['new_password_required'] ?? __('The new password field is required') . '.',
+            'new_password.confirmed' => $keywords['new_password_confirmed'] ?? __('Password confirmation failed') . '.',
+            'new_password_confirmation.required' => $keywords['new_password_confirmation_required'] ?? __('The confirm new password field is required') . '.',
         ];
 
         $validator = Validator::make($request->all(), $rules, $messages);
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator);
         }
+
         $user = Customer::where('email', $emailAddress)->where('user_id', $author->id)->first();
         $user->update([
             'password' => Hash::make($request->new_password)
         ]);
-        $request->session()->flash('success', 'Password updated successfully.');
+
+        $request->session()->flash('success', $keywords['password_updated_successfully'] ?? __('Password updated successfully.') . '.');
+
         return redirect()->route('customer.login', getParam());
     }
 
@@ -374,25 +434,38 @@ class CustomerController extends Controller
     public function signupSubmit(Request $request, $domain)
     {
         $user = getUser();
+        $keywords = getUserLanguageKeywords($user);
+
+        $messages = [
+            'username.required' => $keywords['username_required'] ?? __('The username field is required') . '.',
+            'username.max' => $keywords['username_max'] ?? __('The username may not be greater than 255 characters') . '.',
+            'email.required' => $keywords['email_required'] ?? __('The email field is required') . '.',
+            'email.email' => $keywords['email_invalid'] ?? __('The email must be a valid email address') . '.',
+            'email.max' => $keywords['email_max'] ?? __('The email may not be greater than 255 characters') . '.',
+            'password.required' => $keywords['password_required'] ?? __('The password field is required') . '.',
+            'password.confirmed' => $keywords['password_confirmed'] ?? __('Password confirmation failed') . '.',
+            'password_confirmation.required' => $keywords['password_confirmation_required'] ?? __('The confirm password field is required') . '.',
+        ];
+
         $rules = [
             'username' => [
                 'required',
                 'max:255',
-                function ($attribute, $value, $fail) use ($user) {
+                function ($attribute, $value, $fail) use ($user, $keywords) {
                     if (Customer::where('username', $value)->where('user_id', $user->id)->count() > 0) {
-                        $fail('Username has already been taken');
+                        $fail($keywords['username_taken'] ?? __('Username has already been taken') . '.');
                     }
                 }
             ],
-            'email' => ['required', 'email', 'max:255', function ($attribute, $value, $fail) use ($user) {
+            'email' => ['required', 'email', 'max:255', function ($attribute, $value, $fail) use ($user, $keywords) {
                 if (Customer::where('email', $value)->where('user_id', $user->id)->count() > 0) {
-                    $fail('Email has already been taken');
+                    $fail($keywords['email_taken'] ?? __('Email has already been taken') . '.');
                 }
             }],
             'password' => 'required|confirmed',
             'password_confirmation' => 'required'
         ];
-        $validator = Validator::make($request->all(), $rules);
+        $validator = Validator::make($request->all(), $rules, $messages);
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
@@ -409,18 +482,28 @@ class CustomerController extends Controller
         $customer->save();
         // send a mail to user for verify his/her email address
         $this->sendVerificationMail($request, $token);
+
         return redirect()
             ->back()
-            ->with('sendmail', 'We need to verify your email address. We have sent an email to  ' . $request->email . ' to verify your email address. Please click link in that email to continue.');
+            ->with('sendmail',  $keywords['email_verification_needed'] ?? __('We need to verify your email address. We have sent an email to') . ' ' . $request->email . ' ' .
+                $keywords['email_verification_instruction'] ?? __('to verify your email address. Please click the link in that email to continue') . '.');
     }
 
     public function sendVerificationMail(Request $request, $token)
     {
         $user = getUser();
+        $keywords = getUserLanguageKeywords($user);
+
         // first get the mail template information from db
-        $mailTemplate = UserEmailTemplate::where('email_type', 'email_verification')->where('user_id', $user->id)->first();
-        $mailSubject = $mailTemplate->email_subject;
-        $mailBody = $mailTemplate->email_body;
+        $mailTemplate = UserEmailTemplate::where('email_type', 'email_verification')
+            ->where('user_id', $user->id)
+            ->first();
+        // Check if the mail template exists
+
+
+        $mailSubject = $mailTemplate->email_subject ?? ($keywords['email_verification_subject_missing'] ?? __('Email verification subject missing'));
+        $mailBody = $mailTemplate->email_body ?? ($keywords['email_verification_body_missing'] ?? __('Email verification body missing'));
+
         // second get the website title & mail's smtp information from db
         $info = DB::table('basic_extendeds')
             ->select('is_smtp', 'smtp_host', 'smtp_port', 'encryption', 'smtp_username', 'smtp_password', 'from_mail', 'from_name')
@@ -430,16 +513,21 @@ class CustomerController extends Controller
             ->select('website_title')
             ->first();
 
-        $link = '<a href=' . route('customer.signup.verify', ['token' => $token, getParam()]) . '>Click Here</a>';
+        $clickHere = $keywords['click_here'] ?? __('Click Here');
+
+        $link = '<a href="' . route('customer.signup.verify', ['token' => $token, getParam()]) . '">' . $clickHere . '</a>';
         // replace template's curly-brace string with actual data
         $mailBody = str_replace('{customer_name}', $request->username, $mailBody);
         $mailBody = str_replace('{verification_link}', $link, $mailBody);
         $mailBody = str_replace('{website_title}', $websiteInfo->website_title, $mailBody);
+
         $userInfo = BasicSetting::where('user_id', $user->id)->select('email', 'from_name')->first();
+
         $email = $userInfo->email ?? $user->email;
         $name = $userInfo->from_name ?? $user->username;
         // initialize a new mail
         $mail = new PHPMailer(true);
+
         // if smtp status == 1, then set some value for PHPMailer
         if ($info->is_smtp == 1) {
             $mail->isSMTP();
@@ -452,6 +540,7 @@ class CustomerController extends Controller
             }
             $mail->Port = $info->smtp_port;
         }
+
         // finally, add other information and send the mail
         try {
             $mail->setFrom($info->from_mail, $name);
@@ -460,29 +549,40 @@ class CustomerController extends Controller
             $mail->isHTML(true);
             $mail->Subject = $mailSubject;
             $mail->Body = $mailBody;
+            $mail->CharSet = "UTF-8";
             $mail->send();
-            $request->session()->flash('success', 'A verification mail has been sent to your email address.');
+
+            $request->session()->flash('success', $keywords['verification_mail_sent'] ?? __('A verification mail has been sent to your email address.') . '.');
         } catch (Exception $e) {
-            $request->session()->flash('error', 'Mail could not be sent!');
+
+            $request->session()->flash('error', $keywords['mail_send_error'] ?? __('Mail could not be sent') . '!');
         }
         return;
     }
+
     public function signupVerify(Request $request, $domain, $token)
     {
         try {
             $user = Customer::where('verification_token', $token)->firstOrFail();
+
+            $keywords = getUserLanguageKeywords($user);
+
             // after verify user email, put "null" in the "verification token"
             $user->update([
                 'email_verified_at' => date('Y-m-d H:i:s'),
                 'status' => 1,
                 'verification_token' => null
             ]);
-            $request->session()->flash('success', 'Your email has verified.');
+
+            $request->session()->flash('success', $keywords['email_verified_success'] ?? __('Your email has been verified') . '.');
+
             // after email verification, authenticate this user
             Auth::guard('customer')->login($user);
+
             return redirect()->route('customer.dashboard', getParam());
         } catch (ModelNotFoundException $e) {
-            $request->session()->flash('error', 'Could not verify your email!');
+
+            $request->session()->flash('error', $keywords['email_verification_failed'] ?? __('Could not verify your email') . '!');
             return redirect()->route('customer.signup', getParam());
         }
     }
@@ -561,6 +661,9 @@ class CustomerController extends Controller
 
         $authUser = Auth::guard('customer')->user();
 
+        $user = getUser();
+        $keywords = getUserLanguageKeywords($user);
+
         if ($request->hasFile('image')) {
             // first, delete the previous image from local storage
             @unlink(public_path('assets/user/img/users/' . $authUser->image));
@@ -578,7 +681,9 @@ class CustomerController extends Controller
             'image' => $request->exists('image') ? $picName : $authUser->image
         ]);
 
-        $request->session()->flash('success', 'Your profile updated successfully.');
+        $successMessage = $keywords['profile_updated_successfully'] ?? __('Your profile updated successfully') . '.';
+
+        $request->session()->flash('success', $successMessage . '!');
 
         return redirect()->back();
     }
@@ -618,12 +723,16 @@ class CustomerController extends Controller
 
     public function updatePassword(Request $request)
     {
+        $user = getUser();
+        $keywords = getUserLanguageKeywords($user);
+
         $rules = [
             'current_password' => [
                 'required',
-                function ($attribute, $value, $fail) {
+                function ($attribute, $value, $fail) use ($keywords) {
                     if (!Hash::check($value, Auth::guard('customer')->user()->password)) {
-                        $fail('Your password was not updated, since the provided current password does not match.');
+
+                        $fail($keywords['current_password_mismatch'] ?? __('Your password was not updated, since the provided current password does not match') . '.');
                     }
                 }
             ],
@@ -632,9 +741,12 @@ class CustomerController extends Controller
         ];
 
         $messages = [
-            'new_password.confirmed' => 'Password confirmation failed.',
-            'new_password_confirmation.required' => 'The confirm new password field is required.'
+            'current_password.required' => $keywords['current_password_required'] ?? __('The current password field is required') . '.',
+            'new_password.required' => $keywords['new_password_required'] ?? __('The new password field is required') . '.',
+            'new_password.confirmed' => $keywords['new_password_confirmed'] ?? __('Password confirmation does not match') . '.',
+            'new_password_confirmation.required' => $keywords['new_password_confirmation_required'] ?? __('The confirm new password field is required') . '.',
         ];
+
 
         $validator = Validator::make($request->all(), $rules, $messages);
 
@@ -648,7 +760,7 @@ class CustomerController extends Controller
             'password' => Hash::make($request->new_password)
         ]);
 
-        $request->session()->flash('success', 'Password updated successfully.');
+        $request->session()->flash('success', $keywords['password_updated_successfully'] ?? __('Password updated successfully') . '.');
 
         return redirect()->back();
     }

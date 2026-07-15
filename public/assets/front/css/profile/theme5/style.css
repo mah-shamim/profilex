@@ -282,9 +282,7 @@ button {
 }
 .user-box .user-img{
 	display: inline-flex;
-	min-width: 115px;
 	max-width: 115px;
-	height: 115px;
 	margin-bottom: 15px;
 }
 .user-box .user-img img{

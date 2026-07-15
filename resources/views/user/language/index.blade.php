@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Languages'] ?? __('Languages') }}</h4>
+        <h4 class="page-title">{{ __('Languages') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -13,7 +13,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Language_Management'] ?? __('Language Management') }}</a>
+                <a href="#">{{ __('Language Management') }}</a>
             </li>
         </ul>
     </div>
@@ -22,24 +22,24 @@
 
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title d-inline-block">{{ $keywords['Languages'] ?? __('Languages') }}</div>
+                    <div class="card-title d-inline-block">{{ __('Languages') }}</div>
                     <a href="#" class="btn btn-primary float-right" data-toggle="modal" data-target="#createModal">
                         <i class="fas fa-plus"></i>
-                        {{ $keywords['Add_Language'] ?? __('Add Language') }}
+                        {{ __('Add Language') }}
                     </a>
                     {{-- <a href="#" class="btn btn-secondary float-right mr-1 " data-toggle="modal"
                         data-target="#addModal">
                         <span class="btn-label">
                             <i class="fas fa-plus"></i>
                         </span>
-                        {{ $keywords['Add_New_Keyword'] ?? __('Add New Keyword') }}
+                        {{ __('Add New Keyword') }}
                     </a> --}}
                 </div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col-lg-12">
                             @if (count($languages) == 0)
-                                <h3 class="text-center">{{ $keywords['NO_LANGUAGE_FOUND'] ?? __('NO LANGUAGE FOUND') }}
+                                <h3 class="text-center">{{ __('NO LANGUAGE FOUND') }}
                                 </h3>
                             @else
                                 <div class="table-responsive">
@@ -47,31 +47,31 @@
                                         <thead>
                                             <tr>
                                                 <th scope="col">#</th>
-                                                <th scope="col">{{ $keywords['Name'] ?? __('Name') }}</th>
-                                                <th scope="col">{{ $keywords['Code'] ?? __('Code') }}</th>
+                                                <th scope="col">{{ __('Name') }}</th>
+                                                <th scope="col">{{ __('Code') }}</th>
                                                 <th scope="col">
-                                                    {{ $keywords['Appearance_in_Website'] ?? __('Appearance in Website') }}
+                                                    {{ __('Appearance in Website') }}
                                                 </th>
-                                                <th scope="col">{{ $keywords['Actions'] ?? __('Actions') }}</th>
+                                                <th scope="col">{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             @foreach ($languages as $key => $language)
                                                 <tr>
-                                                    <td>{{ $loop->iteration + 1 }}</td>
+                                                    <td>{{ $loop->iteration }}</td>
                                                     <td>{{ $language->name }}</td>
                                                     <td>{{ $language->code }}</td>
                                                     <td>
                                                         @if ($language->is_default == 1)
                                                             <strong
-                                                                class="badge badge-success">{{ $keywords['Default'] ?? __('Default') }}</strong>
+                                                                class="badge badge-success">{{ __('Default') }}</strong>
                                                         @else
                                                             <form class="d-inline-block"
                                                                 action="{{ route('user.language.default', $language->id) }}"
                                                                 method="post">
                                                                 @csrf
                                                                 <button class="btn btn-primary btn-sm" type="submit"
-                                                                    name="button">{{ $keywords['Make_Default'] ?? __('Make Default') }}</button>
+                                                                    name="button">{{ __('Make Default') }}</button>
                                                             </form>
                                                         @endif
                                                     </td>
@@ -81,14 +81,14 @@
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>
-                                                            {{ $keywords['Edit_Keyword'] ?? __('Edit Keyword') }}
+                                                            {{ __('Edit Keyword') }}
                                                         </a>
                                                         <a class="btn btn-secondary btn-sm"
                                                             href="{{ route('user.language.edit', $language->id) . '?language=' . request('language') }}">
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>
-                                                            {{ $keywords['Edit'] ?? __('Edit') }}
+                                                            {{ __('Edit') }}
                                                         </a>
                                                         <form class="deleteform d-inline-block"
                                                             action="{{ route('user.language.delete', $language->id) }}"
@@ -98,7 +98,7 @@
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-trash"></i>
                                                                 </span>
-                                                                {{ $keywords['Delete'] ?? __('Delete') }}
+                                                                {{ __('Delete') }}
                                                             </button>
                                                         </form>
                                                     </td>

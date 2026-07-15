@@ -38,7 +38,7 @@
                 <div class="col-lg-9">
                     <div class="profile-dashboard mt-30">
                         <div class="profile-sidebar-title">
-                            <h4 class="title">{{ $keywords['My_Appointments'] ?? 'My Appointments' }}</h4>
+                            <h4 class="title">{{ $keywords['My_Appointments'] ?? __('My Appointments') }}</h4>
                         </div>
                         <div class="profile-dashboard-wrapper">
                             <div class="row">
@@ -48,8 +48,8 @@
                                             <div class="main-info">
                                                 @if (count($appointments) == 0)
                                                     <h3 class="text-center">
-                                                        {{ $keywords['No_Appointment_Found'] ?? __('No Appointment Found') }}
-                                                        !</h3>
+                                                        {{ $keywords['No_Appointment_Found'] ?? __('No Appointment Found!') }}
+                                                        </h3>
                                                 @else
                                                     <div class="table-responsive">
                                                         <table class="table table-striped mt-3" id="basic-datatables">
@@ -61,7 +61,7 @@
                                                                         {{ $keywords['Booking_Date'] ?? __('Booking date') }}
                                                                     </th>
                                                                     <th scope="col">
-                                                                        {{ $keywords['Time_Slots'] ?? __('Time slots') }}
+                                                                        {{ $keywords['Time_slots'] ?? __('Time slots') }}
                                                                     </th>
 
                                                                     <th scope="col">

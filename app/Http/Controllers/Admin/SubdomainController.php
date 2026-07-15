@@ -46,7 +46,7 @@ class SubdomainController extends Controller
         $user->subdomain_status = $request->status;
         $user->save();
 
-        $request->session()->flash('success', __('Updated successfully'));
+        $request->session()->flash('success', __('Updated successfully!'));
         return back();
     }
 }

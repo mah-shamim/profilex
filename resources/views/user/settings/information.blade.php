@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Information'] ?? __('Information') }}</h4>
+        <h4 class="page-title">{{ __('Information') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -13,13 +13,13 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Basic_Settings'] ?? __('Basic Settings') }}</a>
+                <a href="#">{{ __('Basic Settings') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Information'] ?? __('Information') }}</a>
+                <a href="#">{{  __('Information') }}</a>
             </li>
         </ul>
     </div>
@@ -32,7 +32,7 @@
                     <div class="card-header">
                         <div class="row">
                             <div class="col-lg-10">
-                                <div class="card-title">{{ $keywords['Update_Information'] ?? __('Update Information') }}
+                                <div class="card-title">{{  __('Update Information') }}
                                 </div>
                             </div>
                         </div>
@@ -42,10 +42,10 @@
                         <div class="row">
                             <div class="col-lg-6 offset-lg-3">
                                 <div class="form-group">
-                                    <label>{{ $keywords['Website_Title'] ?? __('Website Title') }}</label>
+                                    <label>{{  __('Website Title') }}</label>
                                     <input type="text" class="form-control" name="website_title"
                                         value="{{ isset($data->website_title) ? $data->website_title : '' }}"
-                                        placeholder="{{ $keywords['Enter_Website_Title'] ?? __('Enter Website Title') }}">
+                                        placeholder="{{  __('Enter Website Title') }}">
                                     <p id="errwebsite_title" class="em text-danger mb-0"></p>
                                 </div>
                                 <div class="row">
@@ -53,14 +53,14 @@
                                         <div class="form-group">
                                             <br>
                                             <h3 class="text-warning">
-                                                {{ $keywords['Currency_Settings'] ?? __('Currency Settings') }}</h3>
+                                                {{  __('Currency Settings') }}</h3>
                                             <hr class="divider">
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
                                         <div class="form-group">
 
-                                            <label>{{ $keywords['Base_Currency_Symbol'] ?? __('Base Currency Symbol') }}
+                                            <label>{{  __('Base Currency Symbol') }}
                                                 **</label>
                                             <input type="text" class="form-control ltr" name="base_currency_symbol"
                                                 value="{{ $data->base_currency_symbol }}">
@@ -69,16 +69,16 @@
                                     </div>
                                     <div class="col-lg-6">
                                         <div class="form-group">
-                                            <label>{{ $keywords['Base_Currency_Symbol_Position'] ?? __('Base Currency Symbol Position') }}
+                                            <label>{{  __('Base Currency Symbol Position') }}
                                                 **</label>
                                             <select name="base_currency_symbol_position" class="form-control ltr">
                                                 <option value="left"
                                                     {{ $data->base_currency_symbol_position == 'left' ? 'selected' : '' }}>
-                                                    {{ $keywords['Left'] ?? __('Left') }}
+                                                    {{  __('Left') }}
                                                 </option>
                                                 <option value="right"
                                                     {{ $data->base_currency_symbol_position == 'right' ? 'selected' : '' }}>
-                                                    {{ $keywords['Right'] ?? __('Right') }}
+                                                    {{  __('Right') }}
                                                 </option>
                                             </select>
                                             <p id="errbase_currency_symbol_position" class="em text-danger mb-0"></p>
@@ -86,7 +86,7 @@
                                     </div>
                                     <div class="col-lg-4">
                                         <div class="form-group">
-                                            <label>{{ $keywords['Base_Currency_Text'] ?? __('Base Currency Text') }}
+                                            <label>{{  __('Base Currency Text') }}
                                                 **</label>
                                             <input type="text" class="form-control ltr" name="base_currency_text"
                                                 value="{{ $data->base_currency_text }}">
@@ -95,16 +95,16 @@
                                     </div>
                                     <div class="col-lg-4">
                                         <div class="form-group">
-                                            <label>{{ $keywords['Base_Currency_Text_Position'] ?? __('Base Currency Text Position') }}
+                                            <label>{{ __('Base Currency Text Position') }}
                                                 **</label>
                                             <select name="base_currency_text_position" class="form-control ltr">
                                                 <option value="left"
                                                     {{ $data->base_currency_text_position == 'left' ? 'selected' : '' }}>
-                                                    {{ $keywords['Left'] ?? __('Left') }}
+                                                    {{  __('Left') }}
                                                 </option>
                                                 <option value="right"
                                                     {{ $data->base_currency_text_position == 'right' ? 'selected' : '' }}>
-                                                    {{ $keywords['Right'] ?? __('Right') }}
+                                                    {{  __('Right') }}
                                                 </option>
                                             </select>
                                             <p id="errbase_currency_text_position" class="em text-danger mb-0"></p>
@@ -112,7 +112,7 @@
                                     </div>
                                     <div class="col-lg-4">
                                         <div class="form-group">
-                                            <label>{{ $keywords['Base_Currency_Rate'] ?? __('Base Currency Rate') }}
+                                            <label>{{  __('Base Currency Rate') }}
                                                 **</label>
                                             <div class="input-group mb-2">
                                                 <div class="input-group-prepend">
@@ -136,7 +136,7 @@
                             <div class="col-12 text-center">
                                 <button type="submit" data-form="ajaxForm" id=""
                                     class="submitBtn btn btn-success">
-                                    {{ $keywords['Update'] ?? __('Update') }}
+                                    {{ __('Update') }}
                                 </button>
                             </div>
                         </div>

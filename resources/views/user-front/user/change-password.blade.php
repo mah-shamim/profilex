@@ -73,7 +73,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <div class="single-form mt-2 mb-4">
-                                        <button class="@if ($userBs->theme == 1 || $userBs->theme == 2 ) template-btn @else main-btn @endif">{{ $keywords['Submit'] ?? __('Save Change') }}</button>
+                                        <button class="@if ($userBs->theme == 1 || $userBs->theme == 2 ) template-btn @else main-btn @endif">{{ $keywords['save_change'] ?? __('Save Change') }}</button>
                                     </div>
                                 </div>
                             </div>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\User\Language;
+use App\Models\User\Language as UserLanguage;
 use App\Models\User\Blog;
 use App\Models\User\BlogCategory;
 use Illuminate\Http\Request;
@@ -21,19 +22,19 @@ class BlogController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->has('language')) {
-            $lang = Language::where([
-                ['code', $request->language],
-                ['user_id', Auth::id()]
+        $userId = Auth::guard('web')->user()->id;
+        if (session()->has('userDashboardLang')) {
+            $lang = UserLanguage::where([
+                ['code', session()->get('userDashboardLang')],
+                ['user_id', $userId]
             ])->first();
-            Session::put('currentLangCode', $request->language);
+            session()->put('currentLangCode', session()->get('userDashboardLang'));
         } else {
-            $lang = Language::where([
+            $lang = UserLanguage::where([
                 ['is_default', 1],
-                ['user_id', Auth::id()]
-            ])
-                ->first();
-            Session::put('currentLangCode', $lang->code);
+                ['user_id', $userId]
+            ])->first();
+            session()->put('currentLangCode', $lang->code);
         }
         $data['blogs'] = Blog::where([
             ['language_id', '=', $lang->id],
@@ -72,14 +73,6 @@ class BlogController extends Controller
     {
         $img = $request->file('image');
         $allowedExts = array('jpg', 'png', 'jpeg');
-        $messages = [
-            'user_language_id.required' => 'The language field is required',
-            'title.required' => 'The title field is required',
-            'category.required' => 'The category field is required',
-            'content.required' => 'The content field is required',
-            'serial_number.required' => 'The serial number field is required',
-            'image.required' => 'The image field is required',
-        ];
 
         $slug = make_slug($request->title);
         $rules = [
@@ -94,14 +87,15 @@ class BlogController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
+
                         }
                     }
                 },
             ],
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -123,7 +117,7 @@ class BlogController extends Controller
         $blog = new Blog;
         $blog->create($input);
 
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
 
@@ -146,8 +140,9 @@ class BlogController extends Controller
      */
     public function edit(Blog $blog)
     {
+
         if ($blog->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', 'Authorization_Failed');
+            Session::flash('warning', __('Authorization Failed'));
             return back();
         }
         $data['blog'] = $blog;
@@ -184,7 +179,7 @@ class BlogController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
@@ -202,6 +197,7 @@ class BlogController extends Controller
         }
         $input['category_id'] = $request->category;
         $input['slug'] = $slug;
+        $input['admin_approval_status'] = 0;
         $input['user_id'] = Auth::id();
 
         if ($request->hasFile('image')) {
@@ -212,7 +208,7 @@ class BlogController extends Controller
         }
         $input['content'] = Purifier::clean($request->content);
         $blog->update($input);
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -238,7 +234,7 @@ class BlogController extends Controller
             @unlink(public_path('assets/front/img/user/blogs/' . $blog->image));
         }
         $blog->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 
@@ -252,7 +248,7 @@ class BlogController extends Controller
             }
             $blog->delete();
         }
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully') . '!');
         return "success";
     }
 }

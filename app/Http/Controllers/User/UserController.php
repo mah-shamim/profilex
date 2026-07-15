@@ -22,7 +22,6 @@ class UserController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
-        $this->middleware('setlang');
     }
 
     public function index()
@@ -95,9 +94,9 @@ class UserController extends Controller
         $user->save();
         $msg = '';
         if ($request->value == 1) {
-            $msg = "Profile has been made visible";
+            $msg = __('Profile has been made visible');
         } else {
-            $msg = "Profile has been hidden";
+            $msg = __('Profile has been hidden');
         }
         Session::flash('success', $msg);
         return "success";
@@ -111,6 +110,9 @@ class UserController extends Controller
 
     public function profileupdate(Request $request)
     {
+       
+        $img = $request->file('photo');
+        $allowedExts = array('jpg', 'png', 'jpeg', 'svg', 'gif');
         $request->validate([
             'first_name' => 'required',
             'last_name' => 'required',
@@ -120,7 +122,17 @@ class UserController extends Controller
             'state' => 'required',
             'country' => 'required',
             'address' => 'required',
-        ]);
+            'photo' => [
+                function ($attribute, $value, $fail) use ($request, $img, $allowedExts) {
+                    if ($request->hasFile('photo')) {
+                        $ext = $img->getClientOriginalExtension();
+                        if (!in_array($ext, $allowedExts)) {
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
+                        }
+                    }
+                },
+            ],
+        ]); 
 
         //--- Validation Section Ends
         $input = $request->all();
@@ -134,7 +146,7 @@ class UserController extends Controller
             $input['photo'] = $name;
         }
         $data->update($input);
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Profile Updated successfully'). '!');
         return "success";
     }
 
@@ -157,15 +169,15 @@ class UserController extends Controller
                 if ($request->new_password == $request->confirmation_password) {
                     $input['password'] = Hash::make($request->new_password);
                 } else {
-                    return back()->with('err', __('Confirm password does not match.'));
+                    return back()->with('err', __('Confirm password does not match') . '.');
                 }
             } else {
-                return back()->with('err', __('Current password Does not match.'));
+                return back()->with('err', __('Current password Does not match') . '.');
             }
         }
 
         $user->update($input);
-        Session::flash('success', toastrMsg('Successfully_change_your_password'));
+        Session::flash('success', __('Successfully change your password'));
         return back();
     }
 
@@ -180,11 +192,8 @@ class UserController extends Controller
             'password' => 'required|confirmed',
             'password_confirmation' => 'required'
         ];
-        $messages = [
-            'password.confirmed' => 'Password confirmation failed.',
-            'password_confirmation.required' => 'The confirm new password field is required.'
-        ];
-        $validator = Validator::make($request->all(), $rules, $messages);
+
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator);
         }
@@ -193,7 +202,7 @@ class UserController extends Controller
         $user->password = bcrypt($request->password);
         $user->save();
 
-        Session::flash('success', toastrMsg('Password_changed_successfully!'));
+        Session::flash('success', __('Password_changed_successfully!'));
 
         return redirect()->back();
     }
@@ -217,10 +226,9 @@ class UserController extends Controller
             "shpping_country" => 'required',
         ]);
 
-
         Auth::user()->update($request->all());
 
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return back();
     }
 
@@ -245,7 +253,7 @@ class UserController extends Controller
 
         Auth::user()->update($request->all());
 
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return back();
     }
 
@@ -253,7 +261,6 @@ class UserController extends Controller
     {
         return redirect()->back()->withCookie(cookie()->forever('user-theme', $request->theme));
     }
-
 
     // registerd customer 
 
@@ -271,7 +278,7 @@ class UserController extends Controller
     public function changePassCstmr(Customer $customer)
     {
         if ($customer->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', 'Authorization Failed');
+            Session::flash('warning', __('Authorization Failed'));
             return back();
         }
         $data['customer'] = $customer;
@@ -280,18 +287,16 @@ class UserController extends Controller
 
     public function updatePasswordCstmr(Request $request)
     {
+       
         $rules = [
             'password' => 'required|confirmed',
             'password_confirmation' => 'required'
         ];
-        $messages = [
-            'password.confirmed' => 'Password confirmation failed.',
-            'password_confirmation.required' => 'The confirm new password field is required.'
-        ];
+
         $validator = Validator::make($request->all(), [
             'password' => 'required|confirmed'
-        ], $messages);
-        $validator = Validator::make($request->all(), $rules, $messages);
+        ]);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator);
         }
@@ -299,7 +304,7 @@ class UserController extends Controller
         $user = Customer::findOrFail($request->customer_id);
         $user->password = bcrypt($request->password);
         $user->save();
-        Session::flash('success', toastrMsg('Password_changed_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return redirect()->back();
     }
 
@@ -309,7 +314,7 @@ class UserController extends Controller
         //user report delete/
         @unlink(public_path('assets/user/img/users/' . $user->image));
         $user->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
     public function bulkdelete(Request $request)
@@ -320,7 +325,7 @@ class UserController extends Controller
             @unlink(public_path('assets/user/img/users/' . $user->image));
             $user->delete();
         }
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') .'!');
         return "success";
     }
 
@@ -330,7 +335,7 @@ class UserController extends Controller
         $user->update([
             'status' => $request->status,
         ]);
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return back();
     }
     public function emailStatus(Request $request)
@@ -344,7 +349,7 @@ class UserController extends Controller
         $user->update([
             'email_verified_at' => $v,
         ]);
-        Session::flash('success', __('Email status updated for ') . $user->username);
+        Session::flash('success', __('Email status updated for') . ' ' .$user->username);
         return back();
     }
 
@@ -352,7 +357,7 @@ class UserController extends Controller
     public function view(Customer $customer)
     {
         if ($customer->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', toastrMsg('Authorization_Failed'));
+            Session::flash('warning', __('Authorization Failed'));
             return back();
         }
         $data['statuses'] = ([
@@ -364,5 +369,16 @@ class UserController extends Controller
         $data['user'] = $customer;
         // dd($user);
         return view('user.register_customer.details', $data);
+    }
+
+    public function changeLanguage(Request $request)
+    {
+
+        $adminLang = Language::where('code', $request->code)->first();
+        if ($adminLang) {
+            session()->put('userDashboardLang', $adminLang->code);
+            app()->setLocale($request->code);
+        }
+        return $request->code;
     }
 }

@@ -21,6 +21,7 @@ class FollowerController extends Controller
         //
     }
     public function follow($id){
+        // dd(app()->getLocale());
       $followCheck = Follower::query()->where([
           ['follower_id',Auth::id()],
           ['following_id',$id],
@@ -30,7 +31,7 @@ class FollowerController extends Controller
           $follow->follower_id = Auth::id();
           $follow->following_id = $id;
           $follow->save();
-          Session::flash('success', toastrMsg('You_have_followed_successfully!'));
+          Session::flash('success', __('You have followed successfully') . '!');
           return redirect()->route('front.user.view');
       }
       else{
@@ -65,10 +66,10 @@ class FollowerController extends Controller
         ])->firstOrFail();
         if(!is_null($followCheck)){
            $followCheck->delete();
-           Session::flash('success', toastrMsg('You_have_unfollowed_successfully!'));
+           Session::flash('success', __('You have unfollowed successfully') . '!');
            return redirect()->back();
         }else{
-            Session::flash('warning', 'You_cannot_unfollow_the_user!');
+            Session::flash('warning', __('You can not unfollow the user') . '!');
             return redirect()->back();
         }
     }

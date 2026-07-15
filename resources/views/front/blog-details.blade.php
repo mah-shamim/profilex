@@ -59,7 +59,7 @@
                             <div class="comment-lists">
                                 <div id="disqus_thread"></div>
                             </div>
-                        </div> <!-- blog details comment -->
+                        </div> 
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-7 col-sm-9">

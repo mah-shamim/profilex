@@ -25,6 +25,7 @@
                         <input type="text" class="form-control" name="code" placeholder="{{ __('Enter code') }}"
                             value="">
                         <p id="errcode" class="mb-0 text-danger em"></p>
+                        <span class="text-warning">{{ __('Please ensure that the language code you provided is valid'). '.' }}</span>
                     </div>
                     <div class="form-group">
                         <label for="">{{ __('Direction') }} **</label>

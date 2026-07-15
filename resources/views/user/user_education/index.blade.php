@@ -5,7 +5,7 @@
     $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Support\Facades\Auth::id()], ['is_default', 1]])->first();
     $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support\Facades\Auth::id())->get();
 @endphp
-@if (!empty($selLang) && $selLang->rtl == 1)
+{{-- @if (!empty($selLang) && $selLang->rtl == 1)
     @section('styles')
         <style>
             form:not(.modal-form) input,
@@ -21,11 +21,11 @@
             }
         </style>
     @endsection
-@endif
+@endif --}}
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Educations'] ?? __('Educations') }}</h4>
+        <h4 class="page-title">{{ __('Educations') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -36,13 +36,13 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Educations_Page'] ?? __('Educations Page') }}</a>
+                <a href="#">{{ __('Educations Page') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Educations'] ?? __('Educations') }}</a>
+                <a href="#">{{ __('Educations') }}</a>
             </li>
         </ul>
     </div>
@@ -52,16 +52,19 @@
                 <div class="card-header">
                     <div class="row">
                         <div class="col-lg-4">
-                            <div class="card-title d-inline-block">{{ $keywords['Educations'] ?? __('Educations') }}</div>
+                            <div class="card-title d-inline-block">{{ __('Educations') }}</div>
                         </div>
-                        <div class="col-lg-4 offset-lg-4 mt-2 mt-lg-0">
+                        <div class="col-lg-3">
+                            @includeif('user.partials.language')
+                        </div>
+                        <div class="col-lg-4 offset-lg-1 mt-2 mt-lg-0">
                             @if (!is_null($userDefaultLang))
                                 <a href="#" class="btn btn-primary float-right btn-sm" data-toggle="modal"
                                     data-target="#createModal"><i class="fas fa-plus"></i>
-                                    {{ $keywords['Add_Educations'] ?? __('Add Educations') }}</a>
+                                    {{ __('Add Educations') }}</a>
                                 <button class="btn btn-danger float-right btn-sm mr-2 d-none bulk-delete"
                                     data-href="{{ route('user.experience.bulk.delete') }}"><i
-                                        class="flaticon-interface-5"></i> {{ $keywords['Delete'] ?? __('Delete') }}</button>
+                                        class="flaticon-interface-5"></i> {{  __('Delete') }}</button>
                             @endif
                         </div>
                     </div>
@@ -70,11 +73,11 @@
                     <div class="row">
                         <div class="col-lg-12">
                             @if (is_null($userDefaultLang))
-                                <h3 class="text-center">{{ $keywords['NO_LANGUAGE_FOUND'] ?? __('NO LANGUAGE FOUND') }}</h3>
+                                <h3 class="text-center">{{ __('NO LANGUAGE FOUND') }}</h3>
                             @else
                                 @if (count($educations) == 0)
                                     <h3 class="text-center">
-                                        {{ $keywords['NO_EDUCATION_FOUND'] ?? __('NO EDUCATION FOUND') }}</h3>
+                                        {{ __('NO EDUCATION FOUND') }}</h3>
                                 @else
                                     <div class="table-responsive">
                                         <table class="table table-striped mt-3" id="basic-datatables">
@@ -83,12 +86,12 @@
                                                     <th scope="col">
                                                         <input type="checkbox" class="bulk-check" data-val="all">
                                                     </th>
-                                                    <th scope="col">{{ $keywords['Degree_Name'] ?? __('Degree Name') }}
+                                                    <th scope="col">{{ __('Degree Name') }}
                                                     </th>
-                                                    <th scope="col">{{ $keywords['Start_Date'] ?? __('Start Date') }}
+                                                    <th scope="col">{{ __('Start Date') }}
                                                     </th>
-                                                    <th scope="col">{{ $keywords['End_Date'] ?? __('End Date') }}</th>
-                                                    <th scope="col">{{ $keywords['Actions'] ?? __('Actions') }}</th>
+                                                    <th scope="col">{{ __('End Date') }}</th>
+                                                    <th scope="col">{{ __('Actions') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -119,7 +122,7 @@
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-edit"></i>
                                                                 </span>
-                                                                {{ $keywords['Edit'] ?? __('Edit') }}
+                                                                {{ __('Edit') }}
                                                             </a>
                                                             <form class="deleteform d-inline-block"
                                                                 action="{{ route('user.experience.delete') }}"
@@ -132,7 +135,7 @@
                                                                     <span class="btn-label">
                                                                         <i class="fas fa-trash"></i>
                                                                     </span>
-                                                                    {{ $keywords['Delete'] ?? __('Delete') }}
+                                                                    {{ __('Delete') }}
                                                                 </button>
                                                             </form>
                                                         </td>
@@ -158,7 +161,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLongTitle">
-                        {{ $keywords['Add_Educations'] ?? __(' Add Educations') }}</h5>
+                        {{ __('Add Educations') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -170,10 +173,10 @@
                         <div class="row">
                             <div class="col-lg-6">
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Language'] ?? __('Language') }} **</label>
+                                    <label for="">{{ __('Language') }} **</label>
                                     <select id="language" name="user_language_id" class="form-control">
                                         <option value="" selected disabled>
-                                            {{ $keywords['Select_a_language'] ?? __('Select a language') }}</option>
+                                            {{ __('Select a language') }}</option>
                                         @foreach ($userLanguages as $lang)
                                             <option value="{{ $lang->id }}">{{ $lang->name }}</option>
                                         @endforeach
@@ -183,30 +186,30 @@
                             </div>
                             <div class="col-lg-6">
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Degree_Name'] ?? __('Degree Name') }} **</label>
+                                    <label for="">{{ __('Degree Name') }} **</label>
                                     <input type="text" class="form-control" name="degree_name"
-                                        placeholder="{{ $keywords['Enter_Degree_Name'] ?? __('Enter degree name') }}"
+                                        placeholder="{{ __('Enter degree name') }}"
                                         value="">
                                     <p id="errdegree_name" class="mb-0 text-danger em"></p>
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="">{{ $keywords['Short_Description'] ?? __('Short Description') }}</label>
+                            <label for="">{{  __('Short Description') }}</label>
                             <textarea name="short_description" class="form-control" rows="5"
-                                placeholder="{{ $keywords['Enter_Short_Description'] ?? __('Enter short description') }}"></textarea>
+                                placeholder="{{ __('Enter short description') }}"></textarea>
                         </div>
                         <div class="row">
                             <div class="col-lg-6">
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Start_Date'] ?? __('Start Date') }} </label>
+                                    <label for="">{{ __('Start Date') }} </label>
                                     <input type="date" class="form-control" name="start_date" value="">
                                     <p id="errstart_date" class="mb-0 text-danger em"></p>
                                 </div>
                             </div>
                             <div class="col-lg-6">
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['End_Date'] ?? __('End Date') }}</label>
+                                    <label for="">{{ __('End Date') }}</label>
                                     <input type="date" class="form-control" id="myDate" name="end_date"
                                         value="">
                                     <p id="errend_date" class="mb-0 text-danger em"></p>
@@ -214,21 +217,21 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="">{{ $keywords['Serial_Number'] ?? __('Serial Number') }} **</label>
+                            <label for="">{{ __('Serial Number') }} **</label>
                             <input type="number" class="form-control ltr" name="serial_number" value=""
-                                placeholder="{{ $keywords['Enter_Serial_Number'] ?? __('Enter Serial Numbers') }}">
+                                placeholder="{{ __('Enter Serial Number') }}">
                             <p id="errserial_number" class="mb-0 text-danger em"></p>
                             <p class="text-warning mb-0">
-                                <small>{{ $keywords['experience_Serial_Number_msg'] ?? __('The higher the serial number is, the later the experience will be shown') }}.</small>
+                                <small>{{  __('The higher the serial number is, the later the experience will be shown') . '.' }}</small>
                             </p>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary"
-                        data-dismiss="modal">{{ $keywords['Close'] ?? __('Close') }}</button>
+                        data-dismiss="modal">{{ __('Close') }}</button>
                     <button id="" data-form="ajaxForm" type="button"
-                        class="submitBtn btn btn-primary">{{ $keywords['Submit'] ?? __('Submit') }}</button>
+                        class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
                 </div>
             </div>
         </div>

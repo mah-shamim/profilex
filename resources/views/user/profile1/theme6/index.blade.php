@@ -57,8 +57,8 @@
                 <div class="col-lg-6 col-md-10">
                     <div class="about-text">
                         <div class="section-heading mb-20">
-                            <span class="tagline">{{ $home_text->about_title ?? 'My Resume' }}</span>
-                            <h2 class="title">{{ $home_text->about_subtitle ?? 'About Me' }}</h2>
+                            <span class="tagline">{{ $home_text->about_title ?? $keywords['My Resume'] }}</span>
+                            <h2 class="title">{{ $home_text->about_subtitle ?? $keywords['About Me'] }}</h2>
                         </div>
                         <p>{!! nl2br($home_text->about_content ?? '') !!}</p>
                     </div>
@@ -72,8 +72,8 @@
         <section class="skill-section section-gap bg-primary-color">
             <div class="container">
                 <div class="section-heading heading-white text-center">
-                    <span class="tagline">{{ $home_text->skills_subtitle ?? __('Technical Skills') }}</span>
-                    <h2 class="title">{{ $home_text->skills_subtitle ?? __('Technical Skills') }}</h2>
+                    <span class="tagline">{{ $home_text->skills_subtitle ?? $keywords['Skills'] }}</span>
+                    <h2 class="title">{{ $home_text->skills_subtitle ?? $keywords['Technical Skills'] }}</h2>
                 </div>
                 <div class="row justify-content-center">
                     @foreach ($skills as $skill)
@@ -97,8 +97,8 @@
         <section class="service-section section-gap">
             <div class="container">
                 <div class="section-heading text-center mb-20">
-                    <span class="tagline">{{ $home_text->service_title ?? __('Services') }}</span>
-                    <h2 class="title">{{ $home_text->service_subtitle ?? __('What I Do ?') }}</h2>
+                    <span class="tagline">{{ $home_text->service_title ?? $keywords['Services'] }}</span>
+                    <h2 class="title">{{ $home_text->service_subtitle ?? $keywords['What I Do'] . '?' }}</h2>
                 </div>
                 <div class="row justify-content-center services-loop">
                     @foreach ($services as $service)
@@ -151,12 +151,12 @@
         <section class="project-section section-gap">
             <div class="container">
                 <div class="section-heading text-center mb-50">
-                    <span class="tagline">{{ $home_text->portfolio_title ?? __('Portfolios') }}</span>
-                    <h2 class="title">{{ $home_text->portfolio_subtitle ?? __('Portfolios') }}</h2>
+                    <span class="tagline">{{ $home_text->portfolio_title ?? $keywords['Portfolios'] }}</span>
+                    <h2 class="title">{{ $home_text->portfolio_subtitle ?? $keywords['Portfolios'] }}</h2>
                 </div>
                 <div class="project-filter">
                     <ul>
-                        <li data-filter="*" class="active">All</li>
+                        <li data-filter="*" class="active">{{ $keywords['All'] ?? __('All')}}</li>
                         @foreach ($portfolio_categories as $portfolio_category)
                             <li data-filter=".cat-{{ $portfolio_category->id }}">{{ $portfolio_category->name }}</li>
                         @endforeach
@@ -194,8 +194,8 @@
         <section class="testimonial-section">
             <div class="container">
                 <div class="section-heading mb-50">
-                    <span class="tagline">{{ $home_text->testimonial_title ?? __('Testimonials') }}</span>
-                    <h2 class="title">{{ $home_text->testimonial_subtitle ?? __('Testimonials') }}</h2>
+                    <span class="tagline">{{ $home_text->testimonial_title ??  $keywords['Testimonials'] }}</span>
+                    <h2 class="title">{{ $home_text->testimonial_subtitle ??  $keywords['Testimonials'] }}</h2>
                 </div>
                 <div class="row testimonial-slider">
                     @foreach ($testimonials as $testimonial)
@@ -230,8 +230,8 @@
         <section class="blog-section section-gap">
             <div class="container">
                 <div class="section-heading text-center mb-20">
-                    <span class="tagline">{{ $home_text->blog_title ?? __('Blogs') }}</span>
-                    <h2 class="title">{{ $home_text->blog_subtitle ?? 'Blogs' }}</h2>
+                    <span class="tagline">{{ $home_text->blog_title ?? $keywords['Blogs'] }}</span>
+                    <h2 class="title">{{ $home_text->blog_subtitle ?? $keywords['Blogs'] }}</h2>
                 </div>
                 <div class="row justify-content-center latest-blog-loop">
                     @foreach ($blogs as $blog)
@@ -272,8 +272,8 @@
         <section class="contact-section section-gap-bottom">
             <div class="container">
                 <div class="section-heading text-center mb-50">
-                    <span class="tagline">{{ $home_text->contact_title ?? __('Get in touch') }}</span>
-                    <h2 class="title">{{ $home_text->contact_subtitle ?? __('Get in touch') }}</h2>
+                    <span class="tagline">{{ $home_text->contact_title ?? $keywords['Get in touch'] }}</span>
+                    <h2 class="title">{{ $home_text->contact_subtitle ?? $keywords['Get in touch'] }}</h2>
                 </div>
                 <div class="contact-form">
                     <form action="{{ route('front.contact.message', [getParam()]) }}" enctype="multipart/form-data"

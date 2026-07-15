@@ -36,17 +36,18 @@ class StripeController extends Controller
 
         $token = $request['stripeToken'];
 
+
         if (!isset($token)) {
-            return back()->with('error', 'Token Problem With Your Token.');
+            return back()->with('error', __('Token Problem With Your Token') . '.');
         }
 
-        $charge = $stripe->charges()->create([
-            'card' => $token,
-            'currency' =>  "USD",
-            'amount' => $price,
-            'description' => $title,
-        ]);
-
+            $charge = $stripe->charges()->create([
+                'card' => $token,
+                'currency' =>  "USD",
+                'amount' => $price,
+                'description' => $title,
+            ]);
+        
         $requestData = Session::get('user_request');
         if ($charge['status'] == 'succeeded') {
             $transaction_id = UserPermissionHelper::uniqidReal(8);

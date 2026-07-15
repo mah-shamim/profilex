@@ -17,8 +17,8 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Edit'] ?? __('Edit') }}
-            {{ $keywords['Job_Experiences'] ?? __('Job Experiences') }}</h4>
+        <h4 class="page-title">{{ __('Edit') }}
+            {{  __('Job Experiences') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user.job.experiences.index') }}">
@@ -29,14 +29,14 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Job_Experiences_Page'] ?? __('Job Experience Page') }}</a>
+                <a href="#">{{  __('Job Experience Page') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Edit'] ?? __('Edit') }}
-                    {{ $keywords['Job_Experiences'] ?? __('Job Experiences') }}</a>
+                <a href="#">{{ __('Edit') }}
+                    {{  __('Job Experiences') }}</a>
             </li>
         </ul>
     </div>
@@ -44,14 +44,14 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title d-inline-block">{{ $keywords['Edit'] ?? __('Edit') }}
-                        {{ $keywords['Job_Experiences'] ?? __('Job Experiences') }}</div>
+                    <div class="card-title d-inline-block">{{  __('Edit') }}
+                        {{  __('Job Experiences') }}</div>
                     <a class="btn btn-info btn-sm float-right d-inline-block"
                         href="{{ route('user.job.experiences.index') . '?language=' . $jobExperience->language->code }}">
                         <span class="btn-label">
                             <i class="fas fa-backward"></i>
                         </span>
-                        {{ $keywords['Back'] ?? __('Back') }}
+                        {{  __('Back') }}
                     </a>
                 </div>
                 <div class="card-body pt-5 pb-5">
@@ -62,42 +62,42 @@
                                 @csrf
                                 <input type="hidden" name="id" value="{{ $jobExperience->id }}">
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Company_Name'] ?? __('Company Name') }}
+                                    <label for="">{{  __('Company Name') }}
                                         **</label>
                                     <input type="text" class="form-control" name="company_name"
-                                        placeholder="Enter company name" value="{{ $jobExperience->company_name }}">
-                                    <p id="errcompany_name" class="mb-0 text-danger em"></p>
+                                        placeholder="{{  __('Enter company name') }}" value="{{ $jobExperience->company_name }}">
+                                    <p id="eerrcompany_name" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
                                     <label
-                                        for="">{{ $keywords['Designation'] ?? __('Designation/Position Name') }}
+                                        for="">{{  __('Designation/Position Name') }}
                                         **</label>
-                                    <input type="text" class="form-control" name="designation" placeholder="Enter name"
+                                    <input type="text" class="form-control" name="designation" placeholder="{{ __('Enter name') }}"
                                         value="{{ $jobExperience->designation }}">
-                                    <p id="errdesignation" class="mb-0 text-danger em"></p>
+                                    <p id="eerrdesignation" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
                                     <label
-                                        for="">{{ $keywords['Content'] ?? __('Content/Job Responsibility') }}</label>
-                                    <textarea class="form-control" name="content" rows="5" placeholder="Enter content">{{ $jobExperience->content }}</textarea>
-                                    <p id="errcontent" class="mb-0 text-danger em"></p>
+                                        for="">{{  __('Content/Job Responsibility') }}</label>
+                                    <textarea class="form-control" name="content" rows="5" placeholder="{{ __('Enter content') }}">{{ $jobExperience->content }}</textarea>
+                                    <p id="eerrcontent" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="row">
                                     <div class="col-lg-6">
                                         <div class="form-group">
-                                            <label for="">{{ $keywords['Start_Date'] ?? __('Start Date') }}
+                                            <label for="">{{  __('Start Date') }}
                                                 **</label>
                                             <input type="date" class="form-control" name="start_date"
                                                 value="{{ $jobExperience->start_date }}">
-                                            <p id="errstart_date" class="mb-0 text-danger em"></p>
+                                            <p id="eerrstart_date" class="mb-0 text-danger em"></p>
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
                                         <div class="form-group">
-                                            <label for="">{{ $keywords['End_Date'] ?? __('End Date') }}</label>
+                                            <label for="">{{  __('End Date') }}</label>
                                             <input type="date" class="form-control" id="myDate" name="end_date"
                                                 value="{{ $jobExperience->end_date }}">
-                                            <p id="errend_date" class="mb-0 text-danger em"></p>
+                                            <p id="eerrend_date" class="mb-0 text-danger em"></p>
                                         </div>
                                     </div>
                                 </div>
@@ -110,18 +110,18 @@
                                                 onchange="valueChanged()"
                                                 {{ $jobExperience->is_continue == 1 ? 'checked' : '' }}>
                                             <label for="is_continue" class="my-label"
-                                                style="margin-right: 20px;">{{ $keywords['Present'] ?? __('Present') }}</label>
+                                                style="margin-right: 20px;">{{  __('Present') }}</label>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Serial_Number'] ?? __('Serial Number') }}
+                                    <label for="">{{ __('Serial Number') }}
                                         **</label>
                                     <input type="number" class="form-control ltr" name="serial_number"
-                                        value="{{ $jobExperience->serial_number }}" placeholder="Enter Serial Number">
-                                    <p id="errserial_number" class="mb-0 text-danger em"></p>
+                                        value="{{ $jobExperience->serial_number }}" placeholder="{{ __('Enter Serial Number') }}">
+                                    <p id="eerrserial_number" class="mb-0 text-danger em"></p>
                                     <p class="text-warning mb-0">
-                                        <small>{{ $keywords['job_Serial_Number_msg'] ?? __('The higher the serial number is, the later the job will be shown') }}.</small>
+                                        <small>{{ __('The higher the serial number is, the later the job will be shown') . '.' }}</small>
                                     </p>
                                 </div>
                             </form>
@@ -133,7 +133,7 @@
                         <div class="form-group from-show-notify row">
                             <div class="col-12 text-center">
                                 <button type="submit" id="updateBtn"
-                                    class="btn btn-success">{{ $keywords['Update'] ?? __('Update') }}</button>
+                                    class="btn btn-success">{{__('Update') }}</button>
                             </div>
                         </div>
                     </div>

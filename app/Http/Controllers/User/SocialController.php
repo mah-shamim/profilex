@@ -31,14 +31,14 @@ class SocialController extends Controller
         $social->serial_number = $request->serial_number;
         $social->user_id = Auth::guard('web')->user()->id;
         $social->save();
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully'). '!');
         return back();
     }
 
     public function edit(Social $social)
     {
         if ($social->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', toastrMsg('Authorization_Failed'));
+            Session::flash('warning', __('Authorization Failed'));
             return back();
         }
         $data['social'] = $social;
@@ -60,7 +60,7 @@ class SocialController extends Controller
         $social->user_id = Auth::guard('web')->user()->id;
         $social->save();
 
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully'). '!');
         return back();
     }
 
@@ -68,7 +68,7 @@ class SocialController extends Controller
     {
         $social = Social::where('user_id', Auth::guard('web')->user()->id)->where('id', $request->socialid)->firstOrFail();
         $social->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 }

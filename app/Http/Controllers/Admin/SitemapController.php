@@ -8,6 +8,7 @@ use Spatie\Sitemap\SitemapGenerator;
 use App\Models\Language;
 use App\Models\Sitemap;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
 
 class SitemapController extends Controller
 {
@@ -18,6 +19,14 @@ class SitemapController extends Controller
     }
 
     public function store(Request $request){
+        $rules = [
+            'sitemap_url' => 'required',
+        ];
+        $validator = Validator::make($request->all(), $rules);
+        if ($validator->fails()) {
+            $errmsgs = $validator->getMessageBag()->add('error', 'true');
+            return response()->json($validator->errors());
+        }
         $data = new Sitemap();
         $input = $request->all();
 

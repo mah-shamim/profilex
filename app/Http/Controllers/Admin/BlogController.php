@@ -8,6 +8,9 @@ use Illuminate\Support\Str;
 use App\Models\Bcategory;
 use App\Models\Language;
 use App\Models\Blog;
+use App\Models\User\Blog as UserBlog;
+use App\Models\User\BlogCategory;
+use Illuminate\Support\Facades\Session as FacadesSession;
 use Purifier;
 use Validator;
 use Session;
@@ -38,10 +41,6 @@ class BlogController extends Controller
         $img = $request->file('image');
         $allowedExts = array('jpg', 'png', 'jpeg');
 
-        $messages = [
-            'language_id.required' => 'The language field is required'
-        ];
-
         $slug = make_slug($request->title);
 
         $rules = [
@@ -55,14 +54,14 @@ class BlogController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
             ],
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -110,7 +109,7 @@ class BlogController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },

@@ -12,16 +12,19 @@
 @section('content')
 @if ($userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8)
 <!--====== Breadcrumbs Start ======-->
+{{-- @php
+    dd($keywords);
+@endphp --}}
 <section class="breadcrumbs-section">
     <div class="container">
         <div class="row align-items-center justify-content-center">
             <div class="col-lg-10">
                 <div class="page-title">
-                    <h1>{{ $keywords['Appointment'] ?? 'Appointment' }}</h1>
+                    <h1>{{ $keywords['Signup'] ?? 'Signup' }}</h1>
                     <ul class="breadcrumbs-link">
                         <li><a href="{{ route('front.user.detail.view', getParam()) }}">{{ $keywords['Home'] ?? 'Home' }}</a>
                         </li>
-                        <li class="">{{ $keywords['Appointment'] ?? 'Appointment' }}</li>
+                        <li class="">{{ $keywords['Signup'] ?? 'Signup' }}</li>
                     </ul>
                 </div>
             </div>
@@ -58,7 +61,7 @@
                             </div>
                             <div class="single-form mb-20">
                                 <label>{{ $keywords['Email_Address'] ?? 'Email Address' }} *</label>
-                                <input type="email" placeholder="{{ $keywords['Enter_email_address'] ?? __('Enter email address') }}" class="form_control" name="email" value="{{ old('email') }}">
+                                <input type="email" placeholder="{{ $keywords['Enter_Email_Address'] ?? __('Enter email address') }}" class="form_control" name="email" value="{{ old('email') }}">
                                 @error('email')
                                 <p class="text-danger">{{ $message }}</p>
                                 @enderror

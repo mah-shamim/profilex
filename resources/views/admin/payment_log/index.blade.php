@@ -65,6 +65,7 @@
                         </div>
                         <div class="col-lg-4 offset-lg-1 mt-2 mt-lg-0">
                             <form action="{{ url()->current() }}" class="d-inline-block float-right">
+                                <input type="hidden" name="language" value="{{ @$default->code }}">
                                 <input class="form-control" type="text" name="search"
                                     placeholder="{{ __('Search by Transaction ID') }}"
                                     value="{{ request()->input('search') ? request()->input('search') : '' }}">
@@ -101,8 +102,8 @@
                                                             href="{{ route('register.user.view', $membership->user_id) }}">{{ $membership->user->username }}</a>
                                                     </td>
                                                     <td><a target="_blank"
-                                                            href="{{ route('admin.package.edit', $membership->package_id) }}">{{ $membership->package->title }}
-                                                            [{{ $membership->package->term }}]</a></td>
+                                                            href="{{ route('admin.package.edit', $membership->package_id) }}">{{ __($membership->package->title) }}
+                                                            [{{ __($membership->package->term) }}]</a></td>
                                                     @php
                                                         $bex = json_decode($membership->settings);
                                                     @endphp
@@ -156,7 +157,7 @@
                                                             </form>
                                                         @endif
                                                     </td>
-                                                    <td>{{ $membership->payment_method }}</td>
+                                                    <td>{{ __($membership->payment_method) }}</td>
                                                     <td>
                                                         @if (!empty($membership->receipt))
                                                             <a class="btn btn-sm btn-info" href="#"
@@ -233,7 +234,7 @@
                                                                     {{ $membership->currency }}
                                                                 </p>
                                                                 <p><strong>{{ __('Method') }}: </strong>
-                                                                    {{ $membership->payment_method }}
+                                                                    {{ __($membership->payment_method) }}
                                                                 </p>
                                                                 <h3 class="text-warning">{{ __('Package Details') }}</h3>
                                                                 <p><strong>{{ __('Title') }}:
@@ -297,7 +298,7 @@
                 <div class="card-footer">
                     <div class="row">
                         <div class="d-inline-block mx-auto">
-                            {{ $memberships->links() }}
+                           {{ $memberships->appends(['language' => $default->code])->links() }}
                         </div>
                     </div>
                 </div>

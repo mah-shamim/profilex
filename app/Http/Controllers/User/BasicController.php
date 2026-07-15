@@ -43,7 +43,7 @@ class BasicController extends Controller
         $data->theme = $request->theme;
         $data->save();
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
 
         return 'success';
     }
@@ -65,7 +65,7 @@ class BasicController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
@@ -92,7 +92,7 @@ class BasicController extends Controller
                 $bs->save();
             }
         }
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return back();
     }
 
@@ -113,7 +113,7 @@ class BasicController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
@@ -141,7 +141,7 @@ class BasicController extends Controller
                 $bs->save();
             }
         }
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully'). '!');
         return back();
     }
 
@@ -162,7 +162,7 @@ class BasicController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg, gif image is allowed");
+                            return $fail(__('Only') . ' ' .' png, jpg, jpeg, gif' . ' ' . __('images are allowed'));
                         }
                     }
                 },
@@ -190,7 +190,7 @@ class BasicController extends Controller
             }
         }
 
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return back();
     }
 
@@ -247,7 +247,7 @@ class BasicController extends Controller
         $homeText->user_id = Auth::id();
         $homeText->language_id = $request->language_id;
         $homeText->save();
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -266,7 +266,7 @@ class BasicController extends Controller
             $homeText->save();
         }
 
-        Session::flash('success', toastrMsg('Image_Removed'));
+        Session::flash('success', __('Image Removed'));
         return "success";
     }
 
@@ -304,7 +304,7 @@ class BasicController extends Controller
                 $bs->save();
             }
         }
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -315,7 +315,7 @@ class BasicController extends Controller
         $bs->cv_original = NULL;
         $bs->save();
 
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 
@@ -361,7 +361,7 @@ class BasicController extends Controller
       // else update the existing seo info of that language
       $seo->update($request->all());
 
-      $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+      $request->session()->flash('success', __('Updated successfully') . '!');
 
       return redirect()->back();
     }
@@ -391,7 +391,7 @@ class BasicController extends Controller
             ]
         );
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
 
         return back();
     }
@@ -418,7 +418,7 @@ class BasicController extends Controller
             ]
         );
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
 
         return back();
     }
@@ -439,7 +439,7 @@ class BasicController extends Controller
             ]
         );
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
 
         return back();
     }
@@ -460,7 +460,7 @@ class BasicController extends Controller
             ]
         );
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
 
         return back();
     }
@@ -481,7 +481,7 @@ class BasicController extends Controller
             ]
         );
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
 
         return back();
     }

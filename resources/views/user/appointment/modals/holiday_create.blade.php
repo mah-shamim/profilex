@@ -5,7 +5,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLongTitle">
-                    {{ $keywords['Add_Holiday'] ?? __('Add Holiday') }}</h5>
+                    {{ __('Add Holiday') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -14,7 +14,7 @@
                 <form action="{{ route('user.holiday.store') }}" id="ajaxForm" method="POST">
                     @csrf
                     <div class="form-group">
-                        <label for="">{{ $keywords['Date'] ?? __('Date') }} *</label>
+                        <label for="">{{ __('Date') }} *</label>
                         <input type="text" name="date" class="form-control datepicker" autocomplete="off">
                         <p id="errdate" class="mb-0 text-danger em"></p>
                     </div>
@@ -22,9 +22,9 @@
             </div>
             <div class="modal-footer justify-content-center">
                 <button type="button" class="btn btn-secondary btn-danger"
-                    data-dismiss="modal">{{ $keywords['Close'] ?? __('Close') }}</button>
+                    data-dismiss="modal">{{ __('Close') }}</button>
                 <button data-form="ajaxForm" id="" type="button"
-                    class="submitBtn btn btn-primary btn-success">{{ $keywords['Add'] ?? __('Add') }}</button>
+                    class="submitBtn btn btn-primary btn-success">{{ __('Add') }}</button>
             </div>
         </div>
     </div>

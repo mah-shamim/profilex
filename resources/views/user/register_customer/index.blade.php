@@ -3,7 +3,7 @@
 @section('content')
     <div class="page-header">
         <h4 class="page-title">
-            {{ $keywords['Registered_User'] ?? __('Registered User') }}
+            {{  __('Registered User') }}
         </h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
@@ -15,7 +15,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Registered_User'] ?? __('Registered User') }}</a>
+                <a href="#">{{ __('Registered User') }}</a>
             </li>
         </ul>
     </div>
@@ -26,20 +26,20 @@
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="card-title">
-                                {{ $keywords['Registered_User'] ?? __('Registered User') }}
+                                {{ __('Registered User') }}
                             </div>
                         </div>
                         <div class="col-lg-6 mt-2 mt-lg-0">
                             <button class="btn btn-danger float-lg-right float-none btn-sm ml-2 mt-1 d-none bulk-delete"
                                 data-href="{{ route('register.customer.bulk.delete') }}"><i
                                     class="flaticon-interface-5"></i>
-                                {{ $keywords['Delete'] ?? __('Delete') }}</button>
+                                {{ __('Delete') }}</button>
                             {{-- <button class="btn btn-primary float-lg-right float-none btn-sm ml-2 mt-1" data-toggle="modal"
                                 data-target="#addUserModal"><i class="fas fa-plus"></i> {{ __('Add User') }}</button> --}}
                             <form action="{{ url()->full() }}" class="float-lg-right float-none">
                                 <input type="text" name="term" class="form-control min-w-250"
                                     value="{{ request()->input('term') }}"
-                                    placeholder="{{ $keywords['Search_by_Username_Email'] ?? __('Search by Username / Email') }}">
+                                    placeholder="{{  __('Search by Username / Email') }}">
                             </form>
                         </div>
                     </div>
@@ -58,7 +58,7 @@
                             @endif
 
                             @if (count($users) == 0)
-                                <h3 class="text-center">{{ $keywords['NO_USER_FOUND'] ?? __('NO USER FOUND') }}</h3>
+                                <h3 class="text-center">{{ __('NO USER FOUND') }}</h3>
                             @else
                                 <div class="table-responsive">
                                     <table class="table table-striped mt-3">
@@ -67,12 +67,12 @@
                                                 <th scope="col">
                                                     <input type="checkbox" class="bulk-check" data-val="all">
                                                 </th>
-                                                <th scope="col">{{ $keywords['User_name'] ?? __('Username') }}</th>
-                                                <th scope="col">{{ $keywords['Email'] ?? __('Email') }}</th>
-                                                <th scope="col">{{ $keywords['Email_Status'] ?? __('Email Status') }}
+                                                <th scope="col">{{ __('Username') }}</th>
+                                                <th scope="col">{{ __('Email') }}</th>
+                                                <th scope="col">{{ __('Email Status') }}
                                                 </th>
-                                                <th scope="col">{{ $keywords['Account'] ?? __('Account') }}</th>
-                                                <td scope="col">{{ $keywords['Actions'] ?? __('Action') }}</td>
+                                                <th scope="col">{{ __('Account') }}</th>
+                                                <td scope="col">{{ __('Action') }}</td>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -94,11 +94,11 @@
                                                                 onchange="document.getElementById('emailForm{{ $user->id }}').submit();">
                                                                 <option value="1"
                                                                     {{ $user->email_verified_at != null ? 'selected' : '' }}>
-                                                                    {{ $keywords['Verified'] ?? __('Verified') }}
+                                                                    {{  __('Verified') }}
                                                                 </option>
                                                                 <option value="0"
                                                                     {{ $user->email_verified_at == null ? 'selected' : '' }}>
-                                                                    {{ $keywords['Unverified'] ?? __('Unverified') }}
+                                                                    {{  __('Unverified') }}
                                                                 </option>
                                                             </select>
                                                             <input type="hidden" name="user_id"
@@ -115,10 +115,10 @@
                                                                 onchange="document.getElementById('userFrom{{ $user->id }}').submit();">
                                                                 <option value="1"
                                                                     {{ $user->status == 1 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Active'] ?? __('Active') }}</option>
+                                                                    {{  __('Active') }}</option>
                                                                 <option value="0"
                                                                     {{ $user->status == 0 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Deactive'] ?? __('Deactive') }}
+                                                                    {{  __('Deactive') }}
                                                                 </option>
                                                             </select>
                                                             <input type="hidden" name="user_id"
@@ -131,13 +131,13 @@
                                                                 type="button" id="dropdownMenuButton"
                                                                 data-toggle="dropdown" aria-haspopup="true"
                                                                 aria-expanded="false">
-                                                                {{ $keywords['Actions'] ?? __('Actions') }}
+                                                                {{  __('Actions') }}
                                                             </button>
                                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                                 <a class="dropdown-item"
-                                                                    href="{{ route('register.customer.view', $user->id) . '?language=' . request('language') }}">{{ $keywords['Details'] ?? __('Details') }}</a>
+                                                                    href="{{ route('register.customer.view', $user->id) . '?language=' . request('language') }}">{{ __('Details') }}</a>
                                                                 <a class="dropdown-item"
-                                                                    href="{{ route('register.customer.changePass', $user->id) . '?language=' . request('language') }}">{{ $keywords['Change_Password'] ?? __('Change Password') }}</a>
+                                                                    href="{{ route('register.customer.changePass', $user->id) . '?language=' . request('language') }}">{{ __('Change Password') }}</a>
                                                                 <form class="deleteform d-block"
                                                                     action="{{ route('register.customer.delete') }}"
                                                                     method="post">
@@ -145,7 +145,7 @@
                                                                     <input type="hidden" name="user_id"
                                                                         value="{{ $user->id }}">
                                                                     <button type="submit" class="deletebtn dropdown-item">
-                                                                        {{ $keywords['Delete'] ?? __('Delete') }}
+                                                                        {{  __('Delete') }}
                                                                     </button>
                                                                 </form>
                                                             </div>
@@ -176,7 +176,7 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLongTitle">{{ $keywords['Add_User'] ?? __('Add User') }}</h5>
+                    <h5 class="modal-title" id="exampleModalLongTitle">{{  __('Add User') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -185,26 +185,26 @@
                     <form action="{{ route('register.user.store') }}" method="POST" id="ajaxForm">
                         @csrf
                         <div class="form-group">
-                            <label for="">{{ $keywords['User_name'] ?? __('Username') }} *</label>
+                            <label for="">{{ __('Username') }} *</label>
                             <input class="form-control" type="text" name="username">
                             <p id="errusername" class="text-danger mb-0 em"></p>
                         </div>
                         <div class="form-group">
-                            <label for="">{{ $keywords['Email'] ?? __('Email') }} *</label>
+                            <label for="">{{ __('Email') }} *</label>
                             <input class="form-control" type="email" name="email">
                             <p id="erremail" class="text-danger mb-0 em"></p>
                         </div>
                         <div class="form-group">
-                            <label for="">{{ $keywords['Password'] ?? __('Password') }} *</label>
+                            <label for="">{{ __('Password') }} *</label>
                             <input class="form-control" type="password" name="password">
                             <p id="errpassword" class="text-danger mb-0 em"></p>
                         </div>
                         <div class="form-group">
-                            <label for="">{{ $keywords['Confirm_Password'] ?? __('Confirm Password') }} *</label>
+                            <label for="">{{ __('Confirm Password') }} *</label>
                             <input class="form-control" type="password" name="password_confirmation">
                         </div>
                         <div class="form-group">
-                            <label for="">{{ $keywords['Package_or_Plan'] ?? __('Package / Plan') }} *</label>
+                            <label for="">{{  __('Package / Plan') }} *</label>
                             <select name="package_id" class="form-control">
                                 @if (!empty($packages))
                                     @foreach ($packages as $package)
@@ -217,7 +217,7 @@
                             <p id="errpackage_id" class="text-danger mb-0 em"></p>
                         </div>
                         <div class="form-group">
-                            <label for="">{{ $keywords['Payment_Gateways'] ?? __('Payment Gateway') }} *</label>
+                            <label for="">{{  __('Payment Gateway') }} *</label>
                             <select name="payment_gateway" class="form-control">
                                 @if (!empty($gateways))
                                     @foreach ($gateways as $gateway)
@@ -228,10 +228,10 @@
                             <p id="errpayment_gateway" class="text-danger mb-0 em"></p>
                         </div>
                         <div class="form-group">
-                            <label for="">{{ $keywords['Publicly_Hidden'] ?? __('Publicly Hidden') }} *</label>
+                            <label for="">{{ __('Publicly Hidden') }} *</label>
                             <select name="online_status" class="form-control">
-                                <option value="1">{{ $keywords['No'] ?? __('No') }}</option>
-                                <option value="0">{{ $keywords['Yes'] ?? __('Yes') }}</option>
+                                <option value="1">{{ __('No') }}</option>
+                                <option value="0">{{ __('Yes') }}</option>
                             </select>
                             <p id="erronline_status" class="text-danger mb-0 em"></p>
                         </div>
@@ -239,7 +239,7 @@
                 </div>
                 <div class="modal-footer text-center">
                     <button id="" data-form="ajaxForm" type="button"
-                        class="submitBtn btn btn-primary">{{ $keywords['Add_User'] ?? __('Add User') }}</button>
+                        class="submitBtn btn btn-primary">{{ __('Add User') }}</button>
                 </div>
             </div>
         </div>

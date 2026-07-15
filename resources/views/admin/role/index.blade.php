@@ -64,7 +64,7 @@
                                                     <td>{{ $role->name }}</td>
                                                     <td>
                                                         <a class="btn btn-info btn-sm editbtn"
-                                                            href="{{ route('admin.role.permissions.manage', $role->id) }}">
+                                                            href="{{ route('admin.role.permissions.manage', $role->id) . '?language=' . $default->code }}">
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>

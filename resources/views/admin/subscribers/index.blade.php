@@ -48,6 +48,7 @@
                                 data-href="{{ route('admin.subscriber.bulk.delete') }}"><i class="flaticon-interface-5"></i>
                                 {{ __('Delete') }}</button>
                             <form action="{{ url()->full() }}" class="float-right">
+                                <input type="hidden" name="language" value="{{ @$default->code }}">
                                 <input type="text" name="term" class="form-control"
                                     value="{{ request()->input('term') }}" placeholder="{{ __('Search by Email') }}">
                             </form>
@@ -105,7 +106,10 @@
                 <div class="card-footer">
                     <div class="row">
                         <div class="d-inline-block mx-auto">
-                            {{ $subscs->appends(['term' => request()->input('term')])->links() }}
+                            {{ $subscs->appends([
+                                'term' => request()->input('term'),
+                                'language' => $default->code
+                                ])->links() }}
                         </div>
                     </div>
                 </div>

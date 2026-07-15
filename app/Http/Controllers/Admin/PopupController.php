@@ -39,10 +39,6 @@ class PopupController extends Controller
     {
         $type = $request->type;
 
-        $messages = [
-            'language_id.required' => 'The language field is required'
-        ];
-
         $rules = [
             'name' => 'required',
             'language_id' => 'required',
@@ -59,7 +55,7 @@ class PopupController extends Controller
                 function ($attribute, $value, $fail) use ($image, $allowedExts) {
                     $extImage = $image->getClientOriginalExtension();
                     if (!in_array($extImage, $allowedExts)) {
-                        return $fail("Only png, jpg, jpeg image is allowed");
+                        return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                     }
                 }
             ];
@@ -74,7 +70,7 @@ class PopupController extends Controller
                 function ($attribute, $value, $fail) use ($background, $allowedBgExts) {
                     $extBackground = $background->getClientOriginalExtension();
                     if (!in_array($extBackground, $allowedBgExts)) {
-                        return $fail("Only png, jpg, jpeg image is allowed");
+                        return $fail(__('Only') . ' ' . implode(', ', $allowedBgExts) . ' ' . __('images are allowed'));
                     }
                 }
             ];
@@ -110,7 +106,7 @@ class PopupController extends Controller
 
 
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());

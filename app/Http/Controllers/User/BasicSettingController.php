@@ -44,7 +44,7 @@ class BasicSettingController extends Controller
             'base_currency_rate' => $request->base_currency_rate,
         ]);
 
-        $request->session()->flash('success', toastrMsg('Updated_successfully!'));
+        $request->session()->flash('success', __('Updated successfully') . '!');
 
         return 'success';
     }

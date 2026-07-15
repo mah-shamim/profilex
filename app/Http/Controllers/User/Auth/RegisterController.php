@@ -45,8 +45,8 @@ class RegisterController extends Controller
         $be = $currentLang->basic_extended;
 
         $messages = [
-            'g-recaptcha-response.required' => 'Please verify that you are not a robot.',
-            'g-recaptcha-response.captcha' => 'Captcha error! try again later or contact site admin.',
+            'g-recaptcha-response.required' => __('Please verify that you are not a robot') . '.',
+            'g-recaptcha-response.captcha' => __('Captcha error! try again later or contact site admin') . '.',
         ];
 
         $rules = [
@@ -82,7 +82,7 @@ class RegisterController extends Controller
         ];
         $mailer->mailFromAdmin($data);
 
-        return back()->with('sendmail', 'We need to verify your email address. We have sent an email to  ' . $request->email . ' to verify your email address. Please click link in that email to continue.');
+        return back()->with('sendmail', __('We need to verify your email address. We have sent an email to') . ' ' . $request->email . ' ' . __('to verify your email address. Please click link in that email to continue') . '.');
     }
 
 
@@ -92,7 +92,7 @@ class RegisterController extends Controller
         if (isset($user)) {
             $user->email_verified = 1;
             $user->update();
-            Session::flash('success', 'Email Verified Successfully');
+            Session::flash('success', __('Email Verified Successfully'));
             if ($mode=== "online"){
                 Auth::guard('web')->login($user);
                 return redirect()->route('user-dashboard');

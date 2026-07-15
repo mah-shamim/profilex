@@ -7,6 +7,7 @@ use App\Models\BasicSetting;
 use App\Models\BasicExtended;
 use App\Models\Language;
 use App\Models\Menu;
+use App\Models\Social;
 
 
 class AppServiceProvider extends ServiceProvider
@@ -45,6 +46,7 @@ class AppServiceProvider extends ServiceProvider
         }
         $data['currentLang'] = $currentLang;
         $data['langs'] = Language::all();
+        $data['socials'] = Social::all();
         view()->share($data);
     }
 }

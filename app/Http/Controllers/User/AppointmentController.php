@@ -29,7 +29,7 @@ class AppointmentController extends Controller
         $data = BasicSetting::where('user_id', Auth::guard('web')->user()->id)->first();
         $data->serial_reset = 0;
         $data->save();
-        Session::flash('success', toastrMsg('Serial_reset_successfully!'));
+        Session::flash('success', __('Serial reset successfully') . '!');
         return back();
     }
     public function updateSetting(Request $request)
@@ -41,12 +41,14 @@ class AppointmentController extends Controller
         $data->advance_percentage  = $request->advance_percentage;
         $data->guest_checkout  = $request->guest_checkout;
         $data->save();
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
     public function timeSlot()
     {
         $data['days'] = UserDay::where('user_id', Auth::guard('web')->user()->id)->get();
+      
+     
         return view('user.appointment.timeSlot', $data);
     }
 
@@ -57,14 +59,16 @@ class AppointmentController extends Controller
         UserDay::where('id', $request->day_id)->update([
             'weekend' => $request->status
         ]);
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return back();
     }
 
 
     public function timeslotManagement(Request $request)
     {
+      
         $data['timeslots'] = UserTimeSlot::where('day', $request->day)->where('user_id', Auth::guard('web')->user()->id)->get();
+        $data['existDay'] = $request->day ?? '';
         return view('user.appointment.timeslot_management', $data);
     }
     public function timeslotStore(Request $request)
@@ -86,11 +90,12 @@ class AppointmentController extends Controller
         $tf->end = $request->end;
         $tf->max_booking = $request->max_booking;
         $tf->save();
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
     public function timeslotUpdate(Request $request)
     {
+        
         $rules = [
             'start' => 'required',
             'end' => 'required',
@@ -101,20 +106,21 @@ class AppointmentController extends Controller
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
         }
+
         $tf = UserTimeSlot::find($request->timeslot_id);
         $tf->user_id = Auth::guard('web')->user()->id;
         $tf->start = $request->start;
         $tf->end = $request->end;
         $tf->max_booking = $request->max_booking;
         $tf->save();
-        Session::flash('success', toastrMsg('Updated_successfully!'));
-        return back();
+        Session::flash('success', __('Updated successfully') . '!');
+        return "success";
     }
     public function timeslotDelete(Request $request)
     {
         $tf = UserTimeSlot::findOrFail($request->timeslot_id);
         $tf->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
     public function appointments(Request $request)
@@ -170,7 +176,7 @@ class AppointmentController extends Controller
         AppointmentBooking::where('id', $request->appointment_id)->update([
             'status' => $request->status
         ]);
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return back();
     }
     public function chnagePaymentStatus(Request $request)
@@ -188,13 +194,13 @@ class AppointmentController extends Controller
 
 
 
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return back();
     }
     public function deleteAppointment(AppointmentBooking $appointment,  Request $request)
     {
         $appointment->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
     public function appointmentBulkDestroy(Request $request)
@@ -204,7 +210,7 @@ class AppointmentController extends Controller
             $appointment = AppointmentBooking::findOrFail($id);
             $appointment->delete();
         }
-        Session::flash('success',  toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success',  __('Bulk Deleted successfully') . '!');
         return 'success';
     }
     public function appointmentDetails(AppointmentBooking $appointment)
@@ -224,6 +230,30 @@ class AppointmentController extends Controller
         return view('user.appointment.edit', $data);
     }
 
+    public function fetchTimeslots(Request $request)
+    {
+
+        $day = strtolower(Carbon::parse($request->date)->format('l'));
+        $timeSlots = UserTimeSlot::where('user_id', Auth::guard('web')->user()->id)->where('day', $day)->get();
+        return $timeSlots;
+    }
+
+    public function checkTheTimeslot(Request $request)
+    {
+        $timeSlots = UserTimeSlot::where('user_id', Auth::guard('web')->user()->id)->where('id', $request->slotId)->first();
+        $max_booking_limit  = $timeSlots->max_booking;
+        $slt = ($timeSlots->start . ' - ' . $timeSlots->end);
+        $countAppointment = AppointmentBooking::where('user_id', Auth::guard('web')->user()->id)->where('date', $request->date)->where('time', $slt)->where('status', '!=', 4)->get();
+        $countAppointment = count($countAppointment);
+        if (!empty($max_booking_limit)) {
+            if ($max_booking_limit == $countAppointment) {
+                return 'booked';
+            }
+        }
+        // $day = strtolower(Carbon::parse($request->date)->format('l'));
+        // return true;
+    }
+
     public function appointmentUpdate(Request $request, AppointmentBooking $appointment)
     {
         $rules = [
@@ -233,13 +263,13 @@ class AppointmentController extends Controller
             'amount' => 'required',
             'category_id' => $appointment->category_id !== null ? 'required': 'null',
         ];
-        $message = [
-            'amount.required' => 'The paid fee is required',
-            'name.required' => 'The name is required',
-            'date.required' => 'Plase select a date',
-            'slot.required' => 'Plase confirm a time slot',
-        ];
-        $validator = Validator::make($request->all(), $rules, $message);
+        // $message = [
+        //     'amount.required' => 'The paid fee is required',
+        //     'name.required' => 'The name is required',
+        //     'date.required' => 'Plase select a date',
+        //     'slot.required' => 'Plase confirm a time slot',
+        // ];
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -253,7 +283,7 @@ class AppointmentController extends Controller
         $appointment->total_amount = $request->total_amount;
         $appointment->due_amount = $request->due_amount;
         $appointment->save();
-        Session::flash('success',  toastrMsg('Updated_successfully!'));
+        Session::flash('success',  __('Updated successfully') . '!');
         return 'success';
     }
     public function holidays()
@@ -278,10 +308,10 @@ class AppointmentController extends Controller
             $tf->user_id = Auth::guard('web')->user()->id;
             $tf->date = $request->date;
             $tf->save();
-            Session::flash('success', toastrMsg('Store_successfully!'));
+            Session::flash('success', __('Store successfully') . '!');
             return "success";
         } else {
-            Session::flash('warning', toastrMsg('This_date_already_taken!'));
+            Session::flash('warning', __('This date already taken') . '!');
             return "success";
         }
     }
@@ -290,7 +320,7 @@ class AppointmentController extends Controller
     {
         $data = UserHoliday::findOrFail($request->holiday_id);
         $data->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 }

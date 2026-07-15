@@ -3,7 +3,7 @@
 @section('content')
     <div class="page-header">
         <h4 class="page-title">
-            {{ $keywords['Appointment_Settings'] ?? __('Appointment Settings') }}
+            {{  __('Appointment Settings') }}
             <ul class="breadcrumbs">
                 <li class="nav-home">
                     <a href="{{ route('user-dashboard') }}">
@@ -15,14 +15,14 @@
                 </li>
                 <li class="nav-item">
                     <a href="{{ route('user.appointment.timeslot', ['language' => request('language')]) }}">
-                        {{ $keywords['Time_Slot_Management'] ?? __('Time Slot Management') }}</a>
+                        {{ __('Time Slot Management') }}</a>
                 </li>
                 <li class="separator">
                     <i class="flaticon-right-arrow"></i>
                 </li>
                 <li class="nav-item">
                     <a href="{{ route('user.appointment.timeslot', ['language' => request('language')]) }}">
-                        {{ $keywords['Days'] ?? __('Days') }}
+                        {{ __('Days') }}
                     </a>
                 </li>
                 <li class="separator">
@@ -30,7 +30,7 @@
                 </li>
                 <li class="nav-item">
                     <a href="#">
-                        {{ request('day') }}
+                        {{ __(@$existDay) }}
                     </a>
                 </li>
             </ul>
@@ -40,29 +40,29 @@
 
             <div class="card">
                 <div class="card-header">
-                    <h3 class="text-capitalize float-left">{{ $keywords['Time_Slots'] ?? __('Time Slots') }}
-                        ({{ request()->input('day') }})</h3>
+                    <h3 class="text-capitalize float-left">{{ __('Time Slots') }}
+                        ({{  __(@$existDay) }})</h3>
                     <a href="{{ route('user.appointment.timeslot') }}"
-                        class="btn btn-info btn-sm float-right">{{ $keywords['Back'] ?? __('Back') }}</a>
+                        class="btn btn-info btn-sm float-right">{{ __('Back') }}</a>
                     <button class="btn btn-primary addTF float-right btn-sm mr-1 "
-                        data-day="monday">{{ $keywords['Add'] ?? __('Add') }}</button>
+                        data-day="monday">{{ __('Add') }}</button>
                 </div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col-lg-12">
                             @if (count($timeslots) == 0)
                                 <h3 class="text-center">
-                                    {{ $keywords['NO_TIMESLOTS_AVAILABLE'] ?? __('NO TIMESLOTS AVAILABLE') }}</h3>
+                                    {{  __('NO TIMESLOTS AVAILABLE') }}</h3>
                             @else
                                 <div class="table-responsive">
                                     <table class="table table-striped">
                                         <thead>
                                             <tr>
-                                                <th scope="col">{{ $keywords['Start_Time'] ?? __('Start Time') }}</th>
-                                                <th scope="col">{{ $keywords['End_Time'] ?? __('End Time') }}</th>
-                                                <th scope="col">{{ $keywords['Max_Booking'] ?? __('Max Booking') }}
+                                                <th scope="col">{{ __('Start Time') }}</th>
+                                                <th scope="col">{{ __('End Time') }}</th>
+                                                <th scope="col">{{  __('Max Booking') }}
                                                 </th>
-                                                <th scope="col">{{ $keywords['Actions'] ?? __('Actions') }}</th>
+                                                <th scope="col">{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -76,7 +76,7 @@
                                                             data-target="#editModal" data-start="{{ $tf->start }}"
                                                             data-end="{{ $tf->end }}"
                                                             data-max_booking="{{ $tf->max_booking }}"
-                                                            data-id="{{ $tf->id }}">{{ $keywords['Edit'] ?? __('Edit') }}</button>
+                                                            data-timeslot_id="{{ $tf->id }}">{{ __('Edit') }}</button>
                                                         <form class="deleteform d-inline-block"
                                                             action="{{ route('user.timeslot.delete') }}" method="post">
                                                             @csrf
@@ -86,7 +86,7 @@
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-trash"></i>
                                                                 </span>
-                                                                {{ $keywords['Delete'] ?? __('Delete') }}
+                                                                {{ __('Delete') }}
                                                             </button>
                                                         </form>
                                                     </td>

@@ -64,6 +64,7 @@ class ForgetController extends Controller
                 $mail->Password   = $be->smtp_password;
                 $mail->SMTPSecure = $be->encryption;
                 $mail->Port       = $be->smtp_port;
+                $mail->CharSet = "UTF-8";
 
                 //Recipients
                 $mail->setFrom($from, $be->from_name);

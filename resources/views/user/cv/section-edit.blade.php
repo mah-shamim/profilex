@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Sections'] ?? __('Sections') }}</h4>
+        <h4 class="page-title">{{ __('Sections') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -13,7 +13,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="{{ route('user.cv') }}">{{ $keywords['CV_Management'] ?? __('CVs Management') }}</a>
+                <a href="{{ route('user.cv') }}">{{ __('CVs Management') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
@@ -26,7 +26,7 @@
             </li>
             <li class="nav-item">
                 <a
-                    href="{{ route('user.cv.section.index', $section->user_cv_id) }}">{{ $keywords['Sections'] ?? __('Sections') }}</a>
+                    href="{{ route('user.cv.section.index', $section->user_cv_id) }}">{{  __('Sections') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
@@ -38,7 +38,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Edit'] ?? __('Edit') }}</a>
+                <a href="#">{{ __('Edit') }}</a>
             </li>
         </ul>
     </div>
@@ -48,14 +48,14 @@
                 <div class="card-header">
                     <div class="row">
                         <div class="col-lg-4">
-                            <div class="card-title d-inline-block">{{ $keywords['Sections'] ?? __('Sections') }}</div>
+                            <div class="card-title d-inline-block">{{ __('Sections') }}</div>
                         </div>
                         <div class="col-lg-4">
                         </div>
                         <div class="col-lg-4 mt-2 mt-lg-0">
                             <a class="btn btn-primary float-right text-white btn-sm"
                                 href="{{ route('user.cv.section.index', $section->user_cv_id) . '?language=' . request('language') }}"><i
-                                    class="fas fa-backward"></i> {{ $keywords['Back'] ?? __('Back') }}</a>
+                                    class="fas fa-backward"></i> {{  __('Back') }}</a>
                         </div>
                     </div>
                 </div>
@@ -64,11 +64,9 @@
                         @if ($section->user_cv->direction == 2)
                             <div class="col-10 offset-1">
                                 <div class="alert alert-info text-dark">
-                                    If you want to enter <strong>LTR word / text</strong> in <strong>Section Name</strong>
-                                    field, then wrap that <strong>word / text</strong> with
-                                    <strong><code>{{ '<span dir="ltr"></span>' }}</code></strong>
+                                    {{ __('If you want to enter') }} <strong>{{ __('LTR word / text') }}</strong> {{ __('in') }} <strong>{{ __('Section Name') }}</strong>{{ __('field, then wrap that') }} <strong>{{ __('word / text') }}</strong> {{ __('with') }} <strong><code>{{ '<span dir="ltr"></span>' }}</code></strong>
                                     <br>
-                                    For example,
+                                    {{ __('For example,') }}
                                     <div class="row">
                                         <div class="col-6">
                                             <ul class="pl-3">
@@ -98,7 +96,7 @@
                                 <div class="row">
                                     <div class="col-lg-6">
                                         <div class="form-group">
-                                            <label for="">{{ $keywords['Icon'] ?? __('Icon') }} **</label>
+                                            <label for="">{{ __('Icon') }} **</label>
                                             <div class="btn-group d-block">
                                                 <button type="button" class="btn btn-primary iconpicker-component"><i
                                                         class="{{ $section->icon }}"></i></button>
@@ -114,7 +112,7 @@
                                     </div>
                                     <div class="col-lg-12">
                                         <div class="form-group">
-                                            <label for="">{{ $keywords['Section_Name'] ?? __('Section Name') }}
+                                            <label for="">{{ __('Section Name') }}
                                                 **</label>
                                             <input type="text"
                                                 class="form-control {{ $section->user_cv->direction == 2 ? 'rtl' : '' }}"
@@ -127,17 +125,17 @@
                                     <div class="row">
                                         <div class="col-12">
                                             <div class="form-group">
-                                                <label for="">{{ $keywords['Which_Column'] ?? __('Which Column') }}
+                                                <label for="">{{ __('Which Column') }}
                                                     **</label>
                                                 <select name="column" id="" class="form-control">
                                                     <option value="" selected disabled>
-                                                        {{ $keywords['Select_a_Column'] ?? __('Select a Column') }}
+                                                        {{ __('Select a Column') }}
                                                     </option>
                                                     <option value="1" {{ $section->column == 1 ? 'selected' : '' }}>
-                                                        {{ $keywords['Left_Column_in_CV'] ?? __('Left Column in CV') }}
+                                                        {{  __('Left Column in CV') }}
                                                     </option>
                                                     <option value="2" {{ $section->column == 2 ? 'selected' : '' }}>
-                                                        {{ $keywords['Right_Column_in_CV'] ?? __('Right Column in CV') }}
+                                                        {{ __('Right Column in CV') }}
                                                     </option>
                                                 </select>
                                                 <p id="errcolumn" class="em text-danger mb-0"></p>
@@ -152,7 +150,7 @@
 
                 <div class="card-footer text-center">
                     <button id="" data-form="ajaxForm"
-                        class="submitBtn btn btn-success">{{ $keywords['Update'] ?? __('Update') }}</button>
+                        class="submitBtn btn btn-success">{{ __('Update') }}</button>
                 </div>
 
             </div>

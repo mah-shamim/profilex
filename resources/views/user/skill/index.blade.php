@@ -1,14 +1,14 @@
 @extends('user.layout')
 @php
-$userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Support\Facades\Auth::id()], ['is_default', 1]])->first();
-$userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support\Facades\Auth::id())->get();
+    $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Support\Facades\Auth::id()], ['is_default', 1]])->first();
+    $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support\Facades\Auth::id())->get();
 @endphp
 
-@includeIf('user.partials.rtl-style')
+{{-- @includeIf('user.partials.rtl-style') --}}
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Skills'] ?? __('Skills') }}</h4>
+        <h4 class="page-title">{{ __('Skills') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -19,13 +19,13 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Skill_Page'] ?? __('Skill Page') }}</a>
+                <a href="#">{{ __('Skill Page') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Skills'] ?? __('Skills') }}</a>
+                <a href="#">{{ __('Skills') }}</a>
             </li>
         </ul>
     </div>
@@ -35,16 +35,19 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                 <div class="card-header">
                     <div class="row">
                         <div class="col-lg-4">
-                            <div class="card-title d-inline-block">{{ $keywords['Skills'] ?? __('Skills') }}</div>
+                            <div class="card-title d-inline-block">{{ __('Skills') }}</div>
                         </div>
-                        <div class="col-lg-4 offset-lg-4 mt-2 mt-lg-0">
+                        <div class="col-lg-3">
+                            @includeIf('user.partials.language')
+                        </div>
+                        <div class="col-lg-5  mt-2 mt-lg-0">
                             @if (!is_null($userDefaultLang))
                                 <a href="#" class="btn btn-primary float-right btn-sm" data-toggle="modal"
                                     data-target="#createModal"><i class="fas fa-plus"></i>
-                                    {{ $keywords['Add_Skill'] ?? __(' Add Skill') }}</a>
+                                    {{ __('Add Skill') }}</a>
                                 <button class="btn btn-danger float-right btn-sm mr-2 d-none bulk-delete"
                                     data-href="{{ route('user.skill.bulk.delete') }}"><i
-                                        class="flaticon-interface-5"></i>{{ $keywords['Delete'] ?? __('Delete') }}
+                                        class="flaticon-interface-5"></i>{{  __('Delete') }}
                                 </button>
                             @endif
                         </div>
@@ -54,11 +57,11 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                     <div class="row">
                         <div class="col-lg-12">
                             @if (is_null($userDefaultLang))
-                                <h3 class="text-center">{{ $keywords['NO_LANGUAGE_FOUND'] ?? __('NO LANGUAGE FOUND') }}
+                                <h3 class="text-center">{{ __('NO LANGUAGE FOUND') }}
                                 </h3>
                             @else
                                 @if (count($skills) == 0)
-                                    <h3 class="text-center">{{ $keywords['NO_SKILL_FOUND'] ?? __('NO SKILL FOUND') }}</h3>
+                                    <h3 class="text-center">{{ __('NO SKILL FOUND') }}</h3>
                                 @else
                                     <div class="table-responsive">
                                         <table class="table table-striped mt-3" id="basic-datatables">
@@ -67,12 +70,12 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                                                     <th scope="col">
                                                         <input type="checkbox" class="bulk-check" data-val="all">
                                                     </th>
-                                                    <th scope="col">{{ $keywords['Title'] ?? __(' Title') }}</th>
-                                                    <th scope="col">{{ $keywords['Language'] ?? __(' Language') }}
+                                                    <th scope="col">{{ __('Title') }}</th>
+                                                    <th scope="col">{{ __('Language') }}
                                                     </th>
-                                                    <th scope="col">{{ $keywords['Percentage'] ?? __(' Percentage') }}
+                                                    <th scope="col">{{ __('Percentage') }}
                                                     </th>
-                                                    <th scope="col">{{ $keywords['Actions'] ?? __(' Actions') }}</th>
+                                                    <th scope="col">{{ __('Actions') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -92,7 +95,7 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-edit"></i>
                                                                 </span>
-                                                                {{ $keywords['Edit'] ?? __('Edit') }}
+                                                                {{ __('Edit') }}
                                                             </a>
                                                             <form class="deleteform d-inline-block"
                                                                 action="{{ route('user.skill.delete') }}" method="post">
@@ -104,7 +107,7 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                                                                     <span class="btn-label">
                                                                         <i class="fas fa-trash"></i>
                                                                     </span>
-                                                                    {{ $keywords['Delete'] ?? __('Delete') }}
+                                                                    {{ __('Delete') }}
                                                                 </button>
                                                             </form>
                                                         </td>
@@ -128,7 +131,8 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLongTitle">{{ $keywords['Add_Skill'] ?? __(' Add Skill') }}</h5>
+                    <h5 class="modal-title" id="exampleModalLongTitle">{{ __('Add Skill') }}
+                    </h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -138,9 +142,10 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                         action="{{ route('user.skill.store') }}" method="POST">
                         @csrf
                         <div class="form-group">
-                            <label for="">{{ $keywords['Language'] ?? __('Language') }} **</label>
+                            <label for="">{{ __('Language') }} **</label>
                             <select id="language" name="user_language_id" class="form-control">
-                                <option value="" selected disabled>{{ $keywords['Select_a_language'] ?? __('Select a language') }}</option>
+                                <option value="" selected disabled>
+                                    {{  __('Select a language') }}</option>
                                 @foreach ($userLanguages as $lang)
                                     <option value="{{ $lang->id }}">{{ $lang->name }}</option>
                                 @endforeach
@@ -150,48 +155,56 @@ $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support
                         <div class="row">
                             <div class="col-lg-6">
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Title'] ?? __('Title') }} **</label>
-                                    <input type="text" class="form-control" name="title" placeholder="{{ $keywords['Enter_title'] ?? __('Enter title') }}"
-                                        value="">
+                                    <label for="">{{ __('Title') }} **</label>
+                                    <input type="text" class="form-control" name="title"
+                                        placeholder="{{  __('Enter title') }}" value="">
                                     <p id="errtitle" class="mb-0 text-danger em"></p>
                                 </div>
                             </div>
                             <div class="col-lg-6">
                                 <div class="form-group">
-                                    <label for="percentage">{{ $keywords['Percentage'] ?? __('Percentage') }}**</label>
+                                    <label for="percentage">{{ __('Percentage') }}**</label>
                                     <input id="percentage" type="number" class="form-control ltr" name="percentage"
-                                        value="" placeholder="{{ $keywords['Enter_skill_percentage'] ?? __('Enter skill percentage') }}" min="1"
-                                        max="100"
+                                        value=""
+                                        placeholder="{{ __('Enter skill percentage') }}"
+                                        min="1" max="100"
                                         onkeyup="if(parseInt(this.value)>100 || parseInt(this.value)<=0 ){this.value =100; return false;}">
                                     <p id="errpercentage" class="mb-0 text-danger em"></p>
-                                    <p class="text-warning mb-0"><small>{{ $keywords['skills_percentage_msg'] ?? __('The percentage should between 1 to 100') }}.</small></p>
+                                    <p class="text-warning mb-0">
+                                        <small>{{ __('The percentage should between 1 to 100') }}.</small>
+                                    </p>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-lg-6">
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Color'] ?? __('Color') }} **</label>
+                                    <label for="">{{ __('Color') }} **</label>
                                     <input type="text" name="color" value="#F78058"
-                                        class="form-control jscolor ltr" placeholder="{{$keywords['Enter_Color'] ?? __('Enter Color')}}">
+                                        class="form-control jscolor ltr"
+                                        placeholder="{{ __('Enter Color') }}">
                                 </div>
                             </div>
                             <div class="col-lg-6">
                                 <div class="form-group">
-                                    <label for="">{{ $keywords['Serial_Number'] ?? __('Serial Number') }} **</label>
+                                    <label for="">{{ __('Serial Number') }}
+                                        **</label>
                                     <input type="number" class="form-control ltr" name="serial_number" value=""
-                                        placeholder="{{ $keywords['Enter_Serial_Number'] ?? __('Enter Serial Number') }}">
+                                        placeholder="{{ __('Enter Serial Number') }}">
                                     <p id="errserial_number" class="mb-0 text-danger em"></p>
-                                    <p class="text-warning mb-0"><small>{{ $keywords['skill_serial_number_msg'] ?? __('The higher the serial number is, the later the
-                                        Skill will be shown') }} .</small></p>
+                                    <p class="text-warning mb-0">
+                                        <small>{{__('The higher the serial number is, the later the Skill will be shown') . '.' }}</small>
+                                    </p>
                                 </div>
                             </div>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{$keywords["Close"] ??  __("Close") }}</button>
-                    <button id="" data-form="ajaxForm" type="button" class="submitBtn btn btn-primary">{{$keywords["Submit"] ??  __("Submit") }}</button>
+                    <button type="button" class="btn btn-secondary"
+                        data-dismiss="modal">{{ __('Close') }}</button>
+                    <button id="" data-form="ajaxForm" type="button"
+                        class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
                 </div>
             </div>
         </div>

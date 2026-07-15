@@ -35,13 +35,13 @@
                         <div class="col-lg-3">
                             <div class="search-box">
                                 <input type="text" class="form_control"
-                                    placeholder="{{ __('Search by city / country') }}" name="location"
+                                    placeholder="{{ __('Search by city') .' / '.  __('Country') }}" name="location"
                                     value="{{ request()->input('location') }}">
                             </div>
                         </div>
                         <div class="col-lg-1">
                             <div class="search-box">
-                                <button type="submit" class="main-btn "> {{ $keywords['submit'] ?? __('Submit') }}</button>
+                                <button type="submit" class="main-btn "> {{ __('Submit') }}</button>
                             </div>
                         </div>
                     </div>
@@ -50,7 +50,7 @@
             <div class="row">
                 @if (count($users) == 0)
                     <div class="bg-light text-center py-5 d-block w-100">
-                        <h3>NO PROFILE FOUND</h3>
+                        <h3>{{ __('NO PROFILE FOUND') }}</h3>
                     </div>
                 @else
                     @foreach ($users as $user)

@@ -14,21 +14,35 @@ use App\Http\Controllers\Controller;
 use App\Models\User\CategoryContent;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
+use App\Models\User\Language as UserLanguage;
 
 class CategoryController extends Controller
 {
     public function __construct()
     {
         $this->middleware('auth');
-        $this->middleware('setlang');
     }
     // Start category CRUD 
     public function category()
     {
-        $language = Language::where('code', request('language'))->where('user_id', Auth::guard('web')->user()->id)->first();
-        $data['language'] = $language;
+        $userId = Auth::guard('web')->user()->id;
+        if (session()->has('userDashboardLang')) {
+            $lang = UserLanguage::where([
+                ['code', session()->get('userDashboardLang')],
+                ['user_id', $userId]
+            ])->first();
+            session()->put('currentLangCode', session()->get('userDashboardLang'));
+        } else {
+            $lang = UserLanguage::where([
+                ['is_default', 1],
+                ['user_id', $userId]
+            ])->first();
+            session()->put('currentLangCode', $lang->code);
+        }
+        $data['language'] = $lang;
         $data['languages'] = Language::where('user_id', Auth::guard('web')->user()->id)->get();
-        $data['categories'] = Category::where('user_id', Auth::guard('web')->user()->id)->where('language_id', $language->id)->get();
+        $data['categories'] = Category::where('user_id', Auth::guard('web')->user()->id)->where('language_id', $lang->id)->get();
+       
         return view('user.appointment.category', $data);
     }
     public function categoryStore(Request $request)
@@ -39,30 +53,23 @@ class CategoryController extends Controller
             ];
         } else {
             $rules = [
-                'image' => 'mimes:jpeg,jpg,png,svg,gif',
+                'image' => 'mimes:jpeg,jpg,png,svg',
                 'name' => 'required',
                 'price' => 'required',
                 'user_language_id' => 'required'
             ];
         }
-        $messages = [
-            'image.mimes' => 'Only JPG, PNG, JPEG, SVG, GIF Images are allowed',
-            'name.required' => 'The Name field is required',
-            'price.required' => 'The Fee field is required',
-            'user_language_id.required' => 'The Language field is required',
-        ];
 
-        $request->validate($rules, $messages);
+
+        $request->validate($rules);
         if ($request->table_id) {
             $category = Category::find($request->table_id);
             if ($request->hasFile('image')) {
                 $rules = [
-                    'image' => 'mimes:jpeg,jpg,png,svg,gif'
+                    'image' => 'mimes:jpeg,jpg,png,svg'
                 ];
-                $messages = [
-                    'image.mimes' => 'Only JPG, PNG, JPEG, SVG, GIF Images are allowed',
-                ];
-                $request->validate($rules, $messages);
+
+                $request->validate($rules);
                 // first, delete the previous image from local storage
                 @unlink(public_path('assets/user/img/category/' . $category->image));
                 // get image extension
@@ -103,7 +110,7 @@ class CategoryController extends Controller
             ]);
             $action = 'created';
         }
-        $request->session()->flash('success',  toastrMsg('Store_successfully!'));
+        $request->session()->flash('success',  __('Store successfully') . '!');
         return back();
     }
     public function categoryDelete(Category $category)

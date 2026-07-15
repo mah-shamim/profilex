@@ -13,7 +13,7 @@
 @php
 $selLang = \App\Models\Language::where('code', request()->input('language'))->first();
 @endphp
-@if (!empty($selLang) && $selLang->rtl == 1)
+@if (!empty($default) && $default->rtl == 1)
     @section('styles')
         <style>
             form:not(.modal-form) input,

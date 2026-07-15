@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['Saved_QR_Codes'] ?? __('Saved QR Codes') }}</h4>
+        <h4 class="page-title">{{  __('Saved QR Codes') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('admin.dashboard') }}">
@@ -13,13 +13,13 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['QR_Codes'] ?? __('QR Codes') }}</a>
+                <a href="#">{{ __('QR Codes') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Saved_QR_Codes'] ?? __('Saved QR Codes') }}</a>
+                <a href="#">{{ __('Saved QR Codes') }}</a>
             </li>
         </ul>
     </div>
@@ -27,16 +27,16 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title d-inline-block">{{ $keywords['QR_Codes'] ?? __('QR Codes') }}</div>
+                    <div class="card-title d-inline-block">{{  __('QR Codes') }}</div>
                     <button class="btn btn-danger float-right btn-sm mr-2 d-none bulk-delete"
                         data-href="{{ route('user.qrcode.bulk.delete') }}"><i class="flaticon-interface-5"></i>
-                        {{ $keywords['Delete'] ?? __('Delete') }}</button>
+                        {{ __('Delete') }}</button>
                 </div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col-lg-12">
                             @if (count($qrcodes) == 0)
-                                <h3 class="text-center">{{ $keywords['NO_QR_CODE_FOUND'] ?? __('NO QR CODE FOUND') }}</h3>
+                                <h3 class="text-center">{{  __('NO QR CODE FOUND') }}</h3>
                             @else
                                 <div class="table-responsive">
                                     <table class="table table-striped mt-3" id="basic-datatables">
@@ -45,10 +45,10 @@
                                                 <th scope="col">
                                                     <input type="checkbox" class="bulk-check" data-val="all">
                                                 </th>
-                                                <th scope="col">{{ $keywords['Name'] ?? __('Name') }}</th>
-                                                <th scope="col">{{ $keywords['URL'] ?? __('URL') }}</th>
-                                                <th scope="col">{{ $keywords['Qr_Code'] ?? __('Qr_Code') }} </th>
-                                                <th scope="col">{{ $keywords['Actions'] ?? __('Actions') }}</th>
+                                                <th scope="col">{{ __('Name') }}</th>
+                                                <th scope="col">{{ __('URL') }}</th>
+                                                <th scope="col">{{ __('QR Code') }} </th>
+                                                <th scope="col">{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -68,7 +68,7 @@
                                                         <button class="btn btn-primary" data-toggle="modal"
                                                             data-target="#qrModal{{ $qrcode->id }}">
                                                             <i class="far fa-eye"></i>
-                                                            {{ $keywords['Show'] ?? __('Show') }}
+                                                            {{  __('Show') }}
                                                         </button>
                                                     </td>
                                                     <td>
@@ -76,7 +76,7 @@
                                                             download="{{ $qrcode->name }}.png"
                                                             class="btn btn-secondary btn-sm">
                                                             <i
-                                                                class="fas fa-download"></i>{{ $keywords['Download'] ?? __('Download') }}
+                                                                class="fas fa-download"></i>{{ __('Download') }}
                                                         </a>
                                                         <form class="deleteform d-inline-block"
                                                             action="{{ route('user.qrcode.delete') }}" method="post">
@@ -87,7 +87,7 @@
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-trash"></i>
                                                                 </span>
-                                                                {{ $keywords['Delete'] ?? __('Delete') }}
+                                                                {{  __('Delete') }}
                                                             </button>
                                                         </form>
                                                     </td>
@@ -100,7 +100,7 @@
                                                         <div class="modal-content">
                                                             <div class="modal-header">
                                                                 <h5 class="modal-title" id="urlsModalLabel">
-                                                                    {{ $keywords['QR_Code'] ?? __('QR Code') }}</h5>
+                                                                    {{ __('QR Code') }}</h5>
                                                                 <button type="button" class="close" data-dismiss="modal"
                                                                     aria-label="Close">
                                                                     <span aria-hidden="true">&times;</span>
@@ -117,7 +117,7 @@
                                                                     download="{{ $qrcode->name }}.png"
                                                                     class="btn btn-secondary">
                                                                     <i class="fas fa-download"></i>
-                                                                    {{ $keywords['Download'] ?? __('Download') }}
+                                                                    {{ __('Download') }}
                                                                 </a>
                                                             </div>
                                                         </div>

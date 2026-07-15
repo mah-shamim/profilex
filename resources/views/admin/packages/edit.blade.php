@@ -12,8 +12,8 @@
     @endphp
 @endif
 @php
-use App\Models\Language;
-$selLang = Language::where('code', request()->input('language'))->first();
+    use App\Models\Language;
+    $selLang = Language::where('code', request()->input('language'))->first();
 @endphp
 @if (!empty($selLang->language) && $selLang->language->rtl == 1)
     @section('styles')
@@ -60,7 +60,7 @@ $selLang = Language::where('code', request()->input('language'))->first();
             <div class="card">
                 <div class="card-header">
                     <div class="card-title d-inline-block">{{ __('Edit package') }}</div>
-                    <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('admin.package.index') }}">
+                    <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('admin.package.index') . '?language=' . $default->code }}">
                         <span class="btn-label">
                             <i class="fas fa-backward"></i>
                         </span>
@@ -77,14 +77,16 @@ $selLang = Language::where('code', request()->input('language'))->first();
                                 <div class="form-group">
                                     <label for="title">{{ __('Package title') }}*</label>
                                     <input id="title" type="text" class="form-control" name="title"
-                                        value="{{ $package->title }}" placeholder="{{ __('Enter Package title') }}">
+                                        value="{{ __($package->title) }}" placeholder="{{ __('Enter Package title') }}">
                                     <p id="eerrtitle" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
                                     <label for="price">{{ __('Price') }} ({{ $bex->base_currency_text }})*</label>
                                     <input id="price" type="number" class="form-control" name="price"
                                         placeholder="{{ __('Enter Package price') }}" value="{{ $package->price }}">
-                                    <p class="text-warning"><small>{{ __('If price is 0 , than it will appear as free') }}</small></p>
+                                    <p class="text-warning">
+                                        <small>{{ __('If price is 0 , than it will appear as free') }}</small>
+                                    </p>
                                     <p id="eerrprice" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
@@ -126,7 +128,7 @@ $selLang = Language::where('code', request()->input('language'))->first();
                                             <span class="selectgroup-button">{{ __('QR Builder') }}</span>
                                         </label>
                                         <label class="selectgroup-item">
-                                            <input type="checkbox" name="features[]" value="vCard"
+                                            <input type="checkbox" name="features[]" value="vCard" id="vcards"
                                                 class="selectgroup-input" @if (is_array($permissions) && in_array('vCard', $permissions)) checked @endif>
                                             <span class="selectgroup-button">{{ __('vCard') }}</span>
                                         </label>
@@ -141,35 +143,37 @@ $selLang = Language::where('code', request()->input('language'))->first();
                                             <span class="selectgroup-button">{{ __('Follow/Unfollow') }}</span>
                                         </label>
                                         <label class="selectgroup-item">
-                                            <input type="checkbox" name="features[]" value="Blog"
+                                            <input type="checkbox" name="features[]" value="Blog" id="blogs"
                                                 class="selectgroup-input" @if (is_array($permissions) && in_array('Blog', $permissions)) checked @endif>
                                             <span class="selectgroup-button">{{ __('Blog') }}</span>
                                         </label>
                                         <label class="selectgroup-item">
                                             <input type="checkbox" name="features[]" value="Portfolio"
-                                                class="selectgroup-input" @if (is_array($permissions) && in_array('Portfolio', $permissions)) checked @endif>
+                                                class="selectgroup-input" @if (is_array($permissions) && in_array('Portfolio', $permissions)) checked @endif
+                                                id="portfolios">
                                             <span class="selectgroup-button">{{ __('Portfolio') }}</span>
                                         </label>
                                         <label class="selectgroup-item">
                                             <input type="checkbox" name="features[]" value="Achievements"
-                                                class="selectgroup-input" @if (is_array($permissions) && in_array('Achievements', $permissions)) checked @endif>
+                                                class="selectgroup-input"
+                                                @if (is_array($permissions) && in_array('Achievements', $permissions)) checked @endif>
                                             <span class="selectgroup-button">{{ __('Achievements') }}</span>
                                         </label>
                                         <label class="selectgroup-item">
-                                            <input type="checkbox" name="features[]" value="Skill"
+                                            <input type="checkbox" name="features[]" value="Skill" id="skills"
                                                 class="selectgroup-input"
                                                 @if (is_array($permissions) && in_array('Skill', $permissions)) checked @endif>
                                             <span class="selectgroup-button">{{ __('Skill') }}</span>
                                         </label>
                                         <label class="selectgroup-item">
                                             <input type="checkbox" name="features[]" value="Service"
-                                                class="selectgroup-input"
+                                                class="selectgroup-input" id="services"
                                                 @if (is_array($permissions) && in_array('Service', $permissions)) checked @endif>
                                             <span class="selectgroup-button">{{ __('Service') }}</span>
                                         </label>
                                         <label class="selectgroup-item">
                                             <input type="checkbox" name="features[]" value="Experience"
-                                                class="selectgroup-input"
+                                                class="selectgroup-input" id="expriences"
                                                 @if (is_array($permissions) && in_array('Experience', $permissions)) checked @endif>
                                             <span class="selectgroup-button">{{ __('Experience') }}</span>
                                         </label>
@@ -224,14 +228,12 @@ $selLang = Language::where('code', request()->input('language'))->first();
                                     <div class="selectgroup w-100">
                                         <label class="selectgroup-item">
                                             <input type="radio" name="featured" value="1"
-                                                class="selectgroup-input"
-                                                {{ $package->featured == 1 ? 'checked' : '' }}>
+                                                class="selectgroup-input" {{ $package->featured == 1 ? 'checked' : '' }}>
                                             <span class="selectgroup-button">{{ __('Yes') }}</span>
                                         </label>
                                         <label class="selectgroup-item">
                                             <input type="radio" name="featured" value="0"
-                                                class="selectgroup-input"
-                                                {{ $package->featured == 0 ? 'checked' : '' }}>
+                                                class="selectgroup-input" {{ $package->featured == 0 ? 'checked' : '' }}>
                                             <span class="selectgroup-button">{{ __('No') }}</span>
                                         </label>
                                     </div>
@@ -242,14 +244,12 @@ $selLang = Language::where('code', request()->input('language'))->first();
                                     <div class="selectgroup w-100">
                                         <label class="selectgroup-item">
                                             <input type="radio" name="is_trial" value="1"
-                                                class="selectgroup-input"
-                                                {{ $package->is_trial == 1 ? 'checked' : '' }}>
+                                                class="selectgroup-input" {{ $package->is_trial == 1 ? 'checked' : '' }}>
                                             <span class="selectgroup-button">{{ __('Yes') }}</span>
                                         </label>
                                         <label class="selectgroup-item">
                                             <input type="radio" name="is_trial" value="0"
-                                                class="selectgroup-input"
-                                                {{ $package->is_trial == 0 ? 'checked' : '' }}>
+                                                class="selectgroup-input" {{ $package->is_trial == 0 ? 'checked' : '' }}>
                                             <span class="selectgroup-button">{{ __('No') }}</span>
                                         </label>
                                     </div>
@@ -259,13 +259,15 @@ $selLang = Language::where('code', request()->input('language'))->first();
                                     <div class="form-group" id="trial_day" style="display: block">
                                         <label for="trial_days_2">{{ __('Trial days') }}*</label>
                                         <input id="trial_days_2" type="number" class="form-control" name="trial_days"
-                                            placeholder="{{ __('Enter trial days') }}" value="{{ $package->trial_days }}">
+                                            placeholder="{{ __('Enter trial days') }}"
+                                            value="{{ $package->trial_days }}">
                                     </div>
                                 @else
                                     <div class="form-group" id="trial_day" style="display: none">
                                         <label for="trial_days_1">{{ __('Trial days') }}*</label>
                                         <input id="trial_days_1" type="number" class="form-control" name="trial_days"
-                                            placeholder="{{ __('Enter trial days') }}" value="{{ $package->trial_days }}">
+                                            placeholder="{{ __('Enter trial days') }}"
+                                            value="{{ $package->trial_days }}">
                                     </div>
                                 @endif
                                 <p id="eerrtrial_days" class="mb-0 text-danger em"></p>
@@ -274,19 +276,210 @@ $selLang = Language::where('code', request()->input('language'))->first();
                                         *</label>
                                     <select id="status" class="form-control ltr" name="status">
                                         <option value="" selected disabled>{{ __('Select a status') }}</option>
-                                        <option value="1" {{ $package->status == '1' ? 'selected' : '' }}>{{ __('Active') }}
+                                        <option value="1" {{ $package->status == '1' ? 'selected' : '' }}>
+                                            {{ __('Active') }}
                                         </option>
-                                        <option value="0" {{ $package->status == '0' ? 'selected' : '' }}>{{ __('Deactive') }}
+                                        <option value="0" {{ $package->status == '0' ? 'selected' : '' }}>
+                                            {{ __('Deactive') }}
                                         </option>
                                     </select>
                                     <p id="eerrstatus" class="mb-0 text-danger em"></p>
                                 </div>
-                                <div
-                                    class="form-group @if (is_array($permissions) && in_array('vCard', $permissions)) @else vcrd-none @endif  v-card-box ">
+
+                                <div class="form-group  blog-number ">
+                                    <label for="">{{ __('Number of blog') }} * </label>
+                                    <input type="number" class="form-control" name="number_of_blogs"
+                                        value="{{ $package->number_of_blogs }}">
+                                    <p id="eerrnumber_of_blogs" class="mb-0 text-danger em"></p>
+                                    <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                                    </p>
+                                </div>
+                                <div class="form-group blog-category-number">
+                                    <label for="">{{ __('Number of blog categories') }} * </label>
+                                    <input type="number" class="form-control" name="number_of_blog_categories"
+                                        value="{{ $package->number_of_blog_categories }}">
+                                    <p id="eerrnumber_of_blog_categories" class="mb-0 text-danger em"></p>
+                                    <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                                    </p>
+                                </div>
+
+                                <div class="form-group  portfolio-number ">
+                                    <label for="">{{ __('Number of portfolios') }} * </label>
+                                    <input type="number" class="form-control" name="number_of_portfolios"
+                                        value="{{ $package->number_of_portfolios }}">
+                                    <p id="eerrnumber_of_portfolios" class="mb-0 text-danger em"></p>
+                                    <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                                    </p>
+                                </div>
+                                <div class="form-group  portfolio-category-number ">
+                                    <label for="">{{ __('Number of portfolio categories') }} * </label>
+                                    <input type="number" class="form-control" name="number_of_portfolio_categories"
+                                        value="{{ $package->number_of_portfolio_categories }}">
+                                    <p id="eerrnumber_of_portfolio_categories" class="mb-0 text-danger em"></p>
+                                    <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                                    </p>
+                                </div>
+
+                                <div class="form-group  skill-number ">
+                                    <label for="">{{ __('Number of skills') }} * </label>
+                                    <input type="number" class="form-control" name="number_of_skills"
+                                        value="{{ $package->number_of_skills }}">
+                                    <p id="eerrnumber_of_skills" class="mb-0 text-danger em"></p>
+                                    <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                                    </p>
+                                </div>
+                                <div class="form-group  service-number ">
+                                    <label for="">{{ __('Number of services') }} * </label>
+                                    <input type="number" class="form-control" name="number_of_services"
+                                        value="{{ $package->number_of_services }}">
+                                    <p id="eerrnumber_of_services" class="mb-0 text-danger em"></p>
+                                    <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                                    </p>
+                                </div>
+                                <div class="form-group  exprience-number ">
+                                    <label for="">{{ __('Number of job experiences') }} * </label>
+                                    <input type="number" class="form-control" name="number_of_job_expriences"
+                                        value="{{ $package->number_of_job_expriences }}">
+                                    <p id="eerrnumber_of_job_expriences" class="mb-0 text-danger em"></p>
+                                    <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                                    </p>
+                                </div>
+
+                                <div class="form-group  education-number ">
+                                    <label for="">{{ __('Number of educations') }} * </label>
+                                    <input type="number" class="form-control" name="number_of_education"
+                                        value="{{ $package->number_of_education }}">
+                                    <p id="eerrnumber_of_education" class="mb-0 text-danger em"></p>
+                                    <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                                    </p>
+                                </div>
+
+                                <div class="form-group v-card-box vcrd-none">
                                     <label for="">{{ __('Number of vcards') }} * </label>
                                     <input type="number" class="form-control" name="number_of_vcards"
                                         value="{{ $package->number_of_vcards }}">
-                                    <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}</p>
+                                        <p id="eerrnumber_of_vcards" class="mb-0 text-danger em"></p>
+                                    <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                                    </p>
+                                </div>
+
+                                <div class="form-group  language-number ">
+                                    <label for="">{{ __('Number of languages') }} * </label>
+                                    <input type="number" class="form-control" name="number_of_languages"
+                                        value="{{ $package->number_of_languages }}">
+                                    <p id="eerrnumber_of_languages" class="mb-0 text-danger em"></p>
+                                    <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
+                                    </p>
+                                </div>
+                                @php
+                                    $themes = $package->themes;
+                                    if (!empty($package->themes)) {
+                                        $themes = json_decode($themes, true);
+                                    }
+                                @endphp
+                                <div class="form-group">
+                                    <label class="form-label">{{ __('Themes') }} *</label>
+                                    <div class="row">
+                                        <div class="col-3 col-sm-2 mb-2">
+                                            <label class="imagecheck mb-2">
+                                                <input name="themes[]" type="checkbox" value="1"
+                                                    class="imagecheck-input"
+                                                    @if (is_array($themes) && in_array(1, $themes)) checked @endif>
+                                                <figure class="imagecheck-figure">
+                                                    <img src="{{ asset('assets/front/img/user/themes/theme1.jpg') }}"
+                                                        alt="title" class="imagecheck-image">
+                                                </figure>
+                                            </label>
+                                            <h5 class="text-center">{{ __('Theme 1') }}</h5>
+                                        </div>
+                                        <div class="col-3 col-sm-2 mb-2">
+                                            <label class="imagecheck mb-2">
+                                                <input name="themes[]" type="checkbox" value="2"
+                                                    class="imagecheck-input"
+                                                    @if (is_array($themes) && in_array(2, $themes)) checked @endif>
+                                                <figure class="imagecheck-figure">
+                                                    <img src="{{ asset('assets/front/img/user/themes/theme2.jpg') }}"
+                                                        alt="title" class="imagecheck-image">
+                                                </figure>
+                                            </label>
+                                            <h5 class="text-center">{{ __('Theme 2') }}</h5>
+                                        </div>
+                                        <div class="col-3 col-sm-2 mb-2">
+                                            <label class="imagecheck mb-2">
+                                                <input name="themes[]" type="checkbox" value="3"
+                                                    class="imagecheck-input"
+                                                    @if (is_array($themes) && in_array(3, $themes)) checked @endif>
+                                                <figure class="imagecheck-figure">
+                                                    <img src="{{ asset('assets/front/img/user/themes/theme3.jpg') }}"
+                                                        alt="title" class="imagecheck-image">
+                                                </figure>
+                                            </label>
+                                            <h5 class="text-center">{{ __('Theme 3') }}</h5>
+                                        </div>
+                                        <div class="col-3 col-sm-2 mb-2">
+                                            <label class="imagecheck mb-2">
+                                                <input name="themes[]" type="checkbox" value="4"
+                                                    class="imagecheck-input"
+                                                    @if (is_array($themes) && in_array(4, $themes)) checked @endif>
+                                                <figure class="imagecheck-figure">
+                                                    <img src="{{ asset('assets/front/img/user/themes/theme4.jpg') }}"
+                                                        alt="title" class="imagecheck-image">
+                                                </figure>
+                                            </label>
+                                            <h5 class="text-center">{{ __('Theme 4') }}</h5>
+                                        </div>
+                                        <div class="col-3 col-sm-2 mb-2">
+                                            <label class="imagecheck mb-2">
+                                                <input name="themes[]" type="checkbox" value="5"
+                                                    class="imagecheck-input"
+                                                    @if (is_array($themes) && in_array(5, $themes)) checked @endif>
+                                                <figure class="imagecheck-figure">
+                                                    <img src="{{ asset('assets/front/img/user/themes/theme5.jpg') }}"
+                                                        alt="title" class="imagecheck-image">
+                                                </figure>
+                                            </label>
+                                            <h5 class="text-center">{{ __('Theme 5') }}</h5>
+                                        </div>
+                                        <div class="col-3 col-sm-2 mb-2">
+                                            <label class="imagecheck mb-2">
+                                                <input name="themes[]" type="checkbox" value="6"
+                                                    class="imagecheck-input"
+                                                    @if (is_array($themes) && in_array(6, $themes)) checked @endif>
+                                                <figure class="imagecheck-figure">
+                                                    <img src="{{ asset('assets/front/img/user/themes/theme6.png') }}"
+                                                        alt="title" class="imagecheck-image">
+                                                </figure>
+                                            </label>
+                                            <h5 class="text-center">{{ __('Theme 6') }}</h5>
+                                        </div>
+                                        <div class="col-3 col-sm-2 mb-2">
+                                            <label class="imagecheck mb-2">
+                                                <input name="themes[]" type="checkbox" value="7"
+                                                    class="imagecheck-input"
+                                                    @if (is_array($themes) && in_array(7, $themes)) checked @endif>
+                                                <figure class="imagecheck-figure">
+                                                    <img src="{{ asset('assets/front/img/user/themes/theme7.png') }}"
+                                                        alt="title" class="imagecheck-image">
+                                                </figure>
+                                            </label>
+                                            <h5 class="text-center">{{ __('Theme 7') }}</h5>
+                                        </div>
+                                        <div class="col-3 col-sm-2 mb-2">
+                                            <label class="imagecheck mb-2">
+                                                <input name="themes[]" type="checkbox" value="8"
+                                                    class="imagecheck-input"
+                                                    @if (is_array($themes) && in_array(8, $themes)) checked @endif>
+                                                <figure class="imagecheck-figure">
+                                                    <img src="{{ asset('assets/front/img/user/themes/theme8.png') }}"
+                                                        alt="title" class="imagecheck-image">
+                                                </figure>
+                                            </label>
+                                            <h5 class="text-center">{{ __('Theme 8') }}</h5>
+                                        </div>
+                                        <div class="col-12">
+                                            <p id="eerrthemes" class="mb-0 text-danger em"></p>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="form-group">
                                     <label for="meta_keywords">{{ __('Meta Keywords') }}</label>

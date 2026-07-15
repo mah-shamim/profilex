@@ -85,7 +85,7 @@
                                         <p class="mb-0 text-danger">{{ $errors->first('icon') }}</p>
                                     @endif
                                     <div class="mt-2">
-                                        <small>{{ __('NB: click on the dropdown sign to select a icon') }}.</small>
+                                        <small>{{ __('Click on the dropdown sign to select a icon') }}.</small>
                                     </div>
                                 </div>
                                 <div class="form-group">

@@ -28,13 +28,9 @@ class ProcessController extends Controller
 
     public function store(Request $request)
     {
-
         $img = $request->file('image');
         $allowedExts = array('jpg', 'png', 'jpeg');
 
-        $messages = [
-            'language_id.required' => 'The language field is required'
-        ];
 
         $rules = [
             'language_id' => 'required',
@@ -54,9 +50,10 @@ class ProcessController extends Controller
             ],
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
+            
             return response()->json($validator->errors());
         }
 

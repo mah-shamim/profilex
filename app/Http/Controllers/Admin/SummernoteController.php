@@ -10,9 +10,10 @@ class SummernoteController extends Controller
     public function upload(Request $request)
     {
         $img = $request->file('image');
+      
         $filename = uniqid() . '.' . $img->getClientOriginalExtension();
-        $img->move(public_path('assets/front/img/summernote/', $filename));
+        $img->move(public_path('assets/front/img/summernote/'), $filename);
 
-        return public_path("assets/front/img/summernote/" . $filename);
+        return asset("assets/front/img/summernote/" . $filename);
     }
 }

@@ -24,7 +24,7 @@
 @endif
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['appointment_details'] ?? __('Appointment Details') }}</h4>
+        <h4 class="page-title">{{ __('Appointment Details') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -36,13 +36,13 @@
             </li>
             <li class="nav-item">
                 <a
-                    href="{{ route('user.bookedAppointment', ['language' => request('language')]) }}">{{ $keywords['Appointments'] ?? __('Appointments') }}</a>
+                    href="{{ route('user.bookedAppointment', ['language' => request('language')]) }}">{{ __('Appointments') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['appointment_details'] ?? __('Appointment Details') }}</a>
+                <a href="#">{{ __('Appointment Details') }}</a>
             </li>
         </ul>
     </div>
@@ -52,14 +52,14 @@
                 <div class="row">
                     <div class="col-lg-4">
                         <div class="card-title d-inline-block">
-                            {{ $keywords['appointment_details'] ?? __('Appointment Details') }}</div>
+                            {{ __('Appointment Details') }}</div>
                     </div>
                     <div class="col-lg-3">
                     </div>
                     <div class="col-lg-4 offset-lg-1 mt-2 mt-lg-0 text-right">
                         <a class="btn btn-sm btn-primary"
                             href="{{ route('user.bookedAppointment', ['language' => request('language')]) }}"> <i
-                                class="fa fa-backword"></i> {{ $keywords['Back'] ?? __('Back') }}</a>
+                                class="fa fa-backword"></i> {{  __('Back') }}</a>
                     </div>
                 </div>
             </div>
@@ -70,7 +70,7 @@
                             <div class="card-header">
                                 <div class="col-lg-12 text-center">
                                     <div class="card-title d-inline-block">
-                                        {{ $keywords['Appointment'] ?? __('Appointment') }}</div>
+                                        {{  __('Appointment') }}</div>
                                 </div>
                             </div>
                             <div class="card-body">
@@ -79,15 +79,15 @@
                                         <table class="table table-striped table-condensed mt-3">
                                             <thead>
                                                 <tr>
-                                                    <th scope="col">{{ $keywords['SL_No'] ?? __('SL.No') }} </th>
+                                                    <th scope="col">{{ __('SL.No') }} </th>
                                                     <th scope="col">
-                                                        {{ $keywords['Booking_Date'] ?? __('Booking Date') }}
+                                                        {{ __('Booking Date') }}
                                                     </th>
                                                     <th scope="col">
-                                                        {{ $keywords['Booking_Day'] ?? __('Booking Day') }}
+                                                        {{ __('Booking Day') }}
                                                     </th>
                                                     <th scope="col">
-                                                        {{ $keywords['Booking_Time'] ?? __('Booking Time') }}
+                                                        {{ __('Booking Time') }}
                                                     </th>
                                                 </tr>
                                             </thead>
@@ -99,7 +99,7 @@
                                                         @php
                                                             $date = Carbon\Carbon::parse($appointment->date);
                                                         @endphp
-                                                        {{ $date->format('l') }}
+                                                        {{ __($date->format('l')) }}
                                                     </td>
                                                     <td>{{ $appointment->time }}</td>
                                                 </tr>
@@ -113,7 +113,7 @@
                             <div class="card-header">
                                 <div class="col-lg-12 text-center">
                                     <div class="card-title d-inline-block">
-                                        {{ $keywords['Customer_Details'] ?? __('Customer Details') }}</div>
+                                        {{ __('Customer Details') }}</div>
                                 </div>
                             </div>
 
@@ -123,27 +123,27 @@
                                         <table class="table table-striped table-condensed mt-3">
                                             <thead>
                                                 <tr>
-                                                    <th scope="col">{{ $keywords['Name'] ?? __('Name') }} </th>
+                                                    <th scope="col">{{ __('Name') }} </th>
                                                     <td>{{ $appointment->name }}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th scope="col">{{ $keywords['Email'] ?? __('Email') }} </th>
+                                                    <th scope="col">{{ __('Email') }} </th>
                                                     <td>{{ $appointment->email }}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th scope="col">{{ $keywords['Phone'] ?? __('Phone') }} </th>
+                                                    <th scope="col">{{__('Phone') }} </th>
                                                     <td>{{ $appointment->customer->contact_number ?? '-' }}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th scope="col">{{ $keywords['City'] ?? __('City') }} </th>
+                                                    <th scope="col">{{ __('City') }} </th>
                                                     <td>{{ $appointment->customer->city ?? '-' }}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th scope="col">{{ $keywords['State'] ?? __('State') }} </th>
+                                                    <th scope="col">{{ __('State') }} </th>
                                                     <td>{{ $appointment->customer->state ?? '-' }}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th scope="col">{{ $keywords['Address'] ?? __('Address') }} </th>
+                                                    <th scope="col">{{ __('Address') }} </th>
                                                     <td>{{ $appointment->customer->address ?? '-' }}</td>
                                                 </tr>
                                             </thead>
@@ -158,7 +158,7 @@
                             <div class="card-header">
                                 <div class="col-lg-12 text-center">
                                     <div class="card-title d-inline-block">
-                                        {{ $keywords['appointment_details'] ?? __('Appointment Details') }}</div>
+                                        {{ __('Appointment Details') }}</div>
                                 </div>
                             </div>
                             <div class="card-body">
@@ -170,11 +170,11 @@
                                         <table class="table table-striped table-condensed mt-3">
                                             <thead>
                                                 <tr>
-                                                    <th>{{ $keywords['Category'] ?? __('Category') }}</th>
-                                                    <td>{{ $appointment->category->name ?? '-' }}</td>
+                                                    <th>{{ __('Category') }}</th>
+                                                    <td>{{ __(optional($appointment->category)->name) ?? '-' }}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th>{{ $keywords['Status'] ?? __('Status') }}</th>
+                                                    <th>{{ __('Status') }}</th>
                                                     <td>
                                                         <form id="appointmentStatus{{ $appointment->id }}"
                                                             class="d-inline-block"
@@ -187,18 +187,18 @@
                                                                 onchange="document.getElementById('appointmentStatus{{ $appointment->id }}').submit();">
                                                                 <option value="1"
                                                                     {{ $appointment->status == 1 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Pending'] ?? __('Pending') }}</option>
+                                                                    {{  __('Pending') }}</option>
                                                                 <option value="2"
                                                                     {{ $appointment->status == 2 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Approved'] ?? __('Approved') }}
+                                                                    {{ __('Approved') }}
                                                                 </option>
                                                                 <option value="3"
                                                                     {{ $appointment->status == 3 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Completed'] ?? __('Completed') }}
+                                                                    {{  __('Completed') }}
                                                                 </option>
                                                                 <option value="4"
                                                                     {{ $appointment->status == 4 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Rejected'] ?? __('Rejected') }}
+                                                                    {{  __('Rejected') }}
                                                                 </option>
                                                             </select>
                                                             <input type="hidden" name="appointment_id"
@@ -207,7 +207,7 @@
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <th>{{ $keywords['Payment_status'] ?? __('Payment status') }}</th>
+                                                    <th>{{ __('Payment Status') }}</th>
                                                     <td>
                                                         <form id="appointmentPaymentStatus{{ $appointment->id }}"
                                                             class="d-inline-block"
@@ -220,20 +220,20 @@
                                                                 onchange="document.getElementById('appointmentPaymentStatus{{ $appointment->id }}').submit();">
                                                                 <option value="1"
                                                                     {{ $appointment->payment_status == 1 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Pending'] ?? __('Pending') }}
+                                                                    {{ __('Pending') }}
                                                                 </option>
                                                                 <option value="2"
                                                                     {{ $appointment->payment_status == 2 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Paid'] ?? __('Paid') }}
+                                                                    {{  __('Paid') }}
                                                                 </option>
                                                                 <option value="3"
                                                                     {{ $appointment->payment_status == 3 ? 'selected' : '' }}>
-                                                                    {{ $keywords['Advanced'] ?? __('Advanced') }}
+                                                                    {{  __('Advanced') }}
                                                                 </option>
                                                                 @if ($appointment->transaction_details == 'offline')
                                                                     <option value="4"
                                                                         {{ $appointment->payment_status == 4 ? 'selected' : '' }}>
-                                                                        {{ $keywords['Rejected'] ?? __('Rejected') }}
+                                                                        {{__('Rejected') }}
                                                                     </option>
                                                                 @endif
                                                             </select>
@@ -243,7 +243,7 @@
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <th>{{ $keywords['Total_Fee'] ?? __('Total Fee') }}</th>
+                                                    <th>{{  __('Total Fee') }}</th>
                                                     <td>
                                                         {{ $userBs->base_currency_symbol_position == 'left' ? $userBs->base_currency_symbol : '' }}
                                                         {{ $appointment->total_amount }}
@@ -251,18 +251,18 @@
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <th>{{ $keywords['Paid_Fee'] ?? __('Paid Fee') }}</th>
+                                                    <th>{{  __('Paid Fee') }}</th>
                                                     <td>
                                                         {{ $userBs->base_currency_symbol_position == 'left' ? $userBs->base_currency_symbol : '' }}
                                                         {{ $appointment->amount }}
                                                         {{ $userBs->base_currency_symbol_position == 'right' ? $userBs->base_currency_symbol : '' }}
-                                                        ({{ $keywords['Payment_method'] ?? __('Payment method') }} :
-                                                        {{ $appointment->payment_method }})
+                                                        ({{  __('Payment Method') }} :
+                                                        {{ __($appointment->payment_method) }})
                                                     </td>
                                                 </tr>
                                                 @if (!empty($appointment->due_amount))
                                                     <tr>
-                                                        <th>{{ $keywords['Due_amount'] ?? __('Due amount') }}</th>
+                                                        <th>{{ __('Due amount') }}</th>
                                                         <td>
                                                             {{ $userBs->base_currency_symbol_position == 'left' ? $userBs->base_currency_symbol : '' }}
                                                             {{ $appointment->due_amount }}
@@ -281,12 +281,12 @@
                                                                     <a class="badge badge-primary"
                                                                         href="{{ asset('assets/front/files/appointment/' . $details->value) }}"
                                                                         download=""><i class="fa fa-download"></i>
-                                                                        {{ $keywords['Download'] ?? __('Download') }}
+                                                                        {{ __('Download') }}
                                                                         {{ str_replace('_', ' ', $key) }}</a>
                                                                 @elseif($details->type == 4)
                                                                     {{ Str::limit($details->value, 80, $end = '.....') }}
                                                                     @if (strlen($details->value) > 80)
-                                                                        <i class="fa fa-eye text-info" title="see more"
+                                                                        <i class="fa fa-eye text-info" title="{{ __('see more') }}"
                                                                             data-toggle="modal"
                                                                             data-target="#exampleModal"></i>
                                                                         <!-- Modal -->
@@ -315,7 +315,7 @@
                                                                                     <div class="modal-footer">
                                                                                         <button type="button"
                                                                                             class="btn btn-sm btn-secondary"
-                                                                                            data-dismiss="modal">{{ $keywords['Close'] ?? __('Close') }}</button>
+                                                                                            data-dismiss="modal">{{ __('Close') }}</button>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>

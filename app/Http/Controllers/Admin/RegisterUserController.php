@@ -20,14 +20,65 @@ use App\Models\User\HomePageText;
 use App\Models\User\UserDay as Day;
 use App\Models\User\UserPermission;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\User\VcardController;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User\UserEmailTemplate;
 use App\Models\User\UserPaymentGateway;
 use App\Http\Helpers\UserPermissionHelper;
+use App\Models\Language as ModelsLanguage;
 use App\Models\User\BasicSetting as UserBasicSetting;
+use Illuminate\Validation\Rule;
 
 class RegisterUserController extends Controller
 {
+
+    public function settings(Request $request)
+    {
+        $languages = ModelsLanguage::get();
+        $language = ModelsLanguage::where('code', $request->language)->first();
+        $data = BasicSetting::where('language_id', $language->id)->select('id', 'user_login_attempts', 'user_registraion_status', 'user_registration_deactive_img', 'user_registration_deactive_text', 'user_registraion_countries')
+            ->first();
+        return view('admin.register_user.settings', compact('data', 'languages', 'language'));
+    }
+    public function settingsUpdate(Request $request, $id)
+    {
+
+        $bs = BasicSetting::find($id);
+        // dd($bs);
+        $request->validate([
+            'user_registraion_status' => 'required|integer',
+            'user_login_attempts' => 'required|integer',
+            'image' => [Rule::requiredIf(function () use ($bs) {
+
+                return $bs->user_registration_deactive_img == null;
+            }), 'file', 'mimes:jpg,png,jpeg,svg,gif'],
+
+            'user_registration_deactive_text' => 'required'
+        ], [
+            'language_id.required' => "The language field is required."
+        ]);
+
+        $filename = $bs->user_registration_deactive_img;
+        if ($request->hasFile('image')) {
+            @unlink(public_path('assets/front/img/' . $bs->user_registration_deactive_img));
+            $filename = uniqid() . '.' . $request->image->getClientOriginalExtension();
+            $dir = public_path('assets/front/img/');
+            @mkdir($dir, 0775, true);
+            $request->file('image')->move($dir, $filename);
+        }
+
+        $bs->update([
+            'user_registraion_status' => $request->user_registraion_status,
+            'user_registration_deactive_img' => $filename,
+            'user_login_attempts' => $request->user_login_attempts,
+            'user_registration_deactive_text' => $request->user_registration_deactive_text,
+            'user_registraion_countries' => $request->user_registraion_countries
+        ]);
+
+        Session::flash('success', __('User Management') . ' ' . __('Settings updated successfully!'));
+
+        return redirect()->back();
+    }
     public function index(Request $request)
     {
         $term = $request->term;
@@ -62,6 +113,7 @@ class RegisterUserController extends Controller
             'username' => 'required|alpha_num|unique:users',
             'email' => 'required|email|unique:users',
             'password' => 'required|confirmed',
+            'password_confirmation' => 'required',
             'package_id' => 'required',
             'payment_gateway' => 'required',
             'online_status' => 'required'
@@ -93,21 +145,25 @@ class RegisterUserController extends Controller
             ]);
         }
         if ($user) {
-            $deLang = Language::firstOrFail();
+            // $deLang = Language::firstOrFail();
             $langCount = Language::where('user_id', $user->id)->where('is_default', 1)->count();
+            $adminLangs = ModelsLanguage::get();
             if ($langCount == 0) {
-                $language = Language::create([
-                    'name' => $deLang->name,
-                    'code' => $deLang->code,
-                    'is_default' => 1,
-                    'rtl' => $deLang->rtl,
-                    'user_id' => $user->id,
-                    'keywords' => $deLang->keywords
-                ]);
-                HomePageText::create([
-                    'user_id' => $user->id,
-                    'language_id' => $language->id
-                ]);
+                foreach ($adminLangs as $lang) {
+                    $language =  User\Language::create([
+                        'name' => $lang->name,
+                        'code' => $lang->code,
+                        'is_default' => $lang->is_default,
+                        'rtl' => $lang->rtl,
+                        'user_id' => $user->id,
+                        'type' => 'admin',
+                        'keywords' => $lang->customer_keywords
+                    ]);
+                    HomePageText::create([
+                        'user_id' => $user->id,
+                        'language_id' => $language->id
+                    ]);
+                }
             }
             // create Day table 
             $days = [
@@ -237,6 +293,9 @@ class RegisterUserController extends Controller
     {
         $user = User::where('id', $request->user_id)->first();
         $user->status = $request->status;
+        if ($request->status == 1) {
+            $user->login_attempts = 0;
+        }
         $user->save();
         Session::flash('success', __('Updated successfully!'));
         return back();
@@ -250,7 +309,7 @@ class RegisterUserController extends Controller
             'email_verified' => $request->email_verified,
         ]);
 
-        Session::flash('success', __('Email status updated for ') . $user->username);
+        Session::flash('success', __('Email status updated for') . ' ' . $user->username);
         return back();
     }
 
@@ -266,6 +325,7 @@ class RegisterUserController extends Controller
 
     public function userTemplate(Request $request)
     {
+
         // return $request;
         if ($request->template == 1) {
             $prevImg = $request->file('preview_image');
@@ -279,7 +339,7 @@ class RegisterUserController extends Controller
                         if (!empty($prevImg)) {
                             $ext = $prevImg->getClientOriginalExtension();
                             if (!in_array($ext, $allowedExts)) {
-                                return $fail("Only png, jpg, jpeg image is allowed");
+                                return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                             }
                         }
                     },
@@ -325,7 +385,7 @@ class RegisterUserController extends Controller
                     if (!empty($prevImg)) {
                         $ext = $prevImg->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
@@ -370,8 +430,8 @@ class RegisterUserController extends Controller
     {
 
         $messages = [
-            'npass.required' => 'New password is required',
-            'cfpass.required' => 'Confirm password is required',
+            'npass.required' => __('New password is required'),
+            'cfpass.required' => __('Confirm password is required'),
         ];
 
         $request->validate([
@@ -384,12 +444,12 @@ class RegisterUserController extends Controller
         if ($request->npass == $request->cfpass) {
             $input['password'] = Hash::make($request->npass);
         } else {
-            return back()->with('warning', __('Confirm password does not match.'));
+            return back()->with('warning', __('Confirm password does not match') . '.');
         }
 
         $user->update($input);
 
-        Session::flash('success', __('Password update for ') . $user->username);
+        Session::flash('success', __('Password update for') . ' ' . $user->username);
         return back();
     }
 
@@ -531,7 +591,9 @@ class RegisterUserController extends Controller
 
         if ($user->vcards()->count() > 0) {
             $vcards = $user->vcards;
+            $deleteVcard = new VcardController();
             foreach ($vcards as $key => $vcard) {
+                $deleteVcard->deleteVcard($vcard->id);
                 @unlink(public_path('assets/front/img/user/vcard/' . $vcard->profile_image));
                 @unlink(public_path('assets/front/img/user/vcard/' . $vcard->cover_image));
                 $vcard->delete();
@@ -870,7 +932,7 @@ class RegisterUserController extends Controller
 
         // if the user has a next package to activate & selected package is 'lifetime' package
         if (!empty($nextMembership) && $selectedPackage->term == 'lifetime') {
-            Session::flash('membership_warning', 'To add a Lifetime package as Current Package, You have to remove the next package');
+            Session::flash('membership_warning', __('To add a Lifetime package as Current Package') . ', ' . __('You have to remove the next package'));
             return back();
         }
 
@@ -1053,8 +1115,9 @@ class RegisterUserController extends Controller
 
         $userId = $request->user_id;
         $hasPendingMemb = UserPermissionHelper::hasPendingMembership($userId);
+        $allowedExts = array('change', 'remove', 'approve', 'reject');
         if ($hasPendingMemb) {
-            Session::flash('membership_warning', 'This user already has a Pending Package. Please take an action (change / remove / approve / reject) for that package first.');
+            Session::flash('membership_warning', __('This user already has a Pending Package') . '. ' . __('Please take an action') . ' ' . implode('/ ', __($allowedExts)) . ' ' . __('for that package first'));
             return back();
         }
 
@@ -1064,8 +1127,10 @@ class RegisterUserController extends Controller
         $user = User::findOrFail($userId);
         $bs = BasicSetting::select('website_title')->first();
         $selectedPackage = Package::find($request->package_id);
+        $allowedChangeData = array('change', 'remove');
+
         if ($currMembership->is_trial == 1) {
-            Session::flash('membership_warning', 'If your current package is trial package, then you have to change / remove the current package first.');
+            Session::flash('membership_warning', __('If your current package is trial package') . ', ' . __('then you have to') . ' ' . implode('/ ', $allowedChangeData) . ' ' . __('the current package first'));
             return back();
         }
 
@@ -1110,7 +1175,7 @@ class RegisterUserController extends Controller
         return back();
     }
 
-    public function changeOnlineStatus(Request $request,$id)
+    public function changeOnlineStatus(Request $request, $id)
     {
         User::find($id)->update([
             'online_status' => $request->online_status

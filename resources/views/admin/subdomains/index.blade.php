@@ -12,7 +12,7 @@
 @endif
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ empty(request()->input('type')) ? 'All' : ucfirst(request()->input('type')) }}
+        <h4 class="page-title">{{ empty(request()->input('type')) ? __('All') : __(ucfirst(request()->input('type'))) }}
             {{ __('Subdomains') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
@@ -30,7 +30,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ empty(request()->input('type')) ? 'All' : ucfirst(request()->input('type')) }}</a>
+                <a href="#">{{ empty(request()->input('type')) ?  __('All') : __(ucfirst(request()->input('type'))) }}</a>
             </li>
         </ul>
     </div>
@@ -47,6 +47,7 @@
                                 @if (!empty(request()->input('type')))
                                     <input type="hidden" name="type" value="{{ request()->input('type') }}">
                                 @endif
+                                <input type="hidden" name="language" value="{{ @$default->code }}">
                                 <input name="username" style="min-width: 250px;" class="form-control mr-2" type="text"
                                     placeholder="{{ __('Search by Username') }}"
                                     value="{{ request()->input('username') }}">
@@ -117,7 +118,15 @@
                 </div>
 
                 <div class="card-footer">
-                    {{ $subdomains->appends(['type' => request()->input('type'), 'username' => request()->input('username')])->links() }}
+                    <div class="row">
+                        <div class="d-inline-block mx-auto">
+                            {{ $subdomains->appends([
+                                    'type' => request()->input('type'),
+                                    'language' => $default->code,
+                                    'username' => request()->input('username'),
+                                ])->links() }}
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Send Mail Modal -->

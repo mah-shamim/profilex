@@ -1,7 +1,7 @@
 @extends('user.layout')
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['vCard_Information'] ?? __('vCard Information') }}</h4>
+        <h4 class="page-title">{{ __('vCard Information') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="#">
@@ -12,7 +12,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['vCards'] ?? __('vCards') }}</a>
+                <a href="#">{{ __('vCards') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
@@ -24,7 +24,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Infromation'] ?? __('Infromation') }}</a>
+                <a href="#">{{ __('Information') }}</a>
             </li>
         </ul>
     </div>
@@ -32,13 +32,13 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title d-inline-block">{{ $keywords['vCard_Information'] ?? __('vCard Information') }}
+                    <div class="card-title d-inline-block">{{ __('vCard Information') }}
                     </div>
                     <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('user.vcard') }}">
                         <span class="btn-label">
                             <i class="fas fa-backward"></i>
                         </span>
-                        {{ $keywords['Back'] ?? __('Back') }}
+                        {{__('Back') }}
                     </a>
 
                     <a class="btn btn-primary btn-sm float-right mr-2"
@@ -46,7 +46,7 @@
                         <span class="btn-label">
                             <i class="fas fa-eye"></i>
                         </span>
-                        {{ $keywords['Preview'] ?? __('Preview') }}
+                        {{ __('Preview') }}
                     </a>
                 </div>
                 <div class="card-body pt-5 pb-5">
@@ -62,7 +62,7 @@
                                     <div class="col-12">
                                         <div class="form-group">
                                             <label
-                                                class="form-label">{{ $keywords['Choose_a_Template'] ?? __('Choose a Template') }}</label>
+                                                class="form-label">{{ __('Choose a Template') }}</label>
                                             <div class="row">
                                                 <div class="col-2">
                                                     <label class="imagecheck mb-4">
@@ -185,7 +185,7 @@
                                         <div class="form-group">
                                             <div class="col-12 mb-2">
                                                 <label
-                                                    for="image"><strong>{{ $keywords['Profile_Image'] ?? __('Profile Image') }}</strong></label>
+                                                    for="image"><strong>{{ __('Profile Image') }}</strong></label>
                                             </div>
                                             <div class="col-md-12 showImage mb-3">
                                                 <img src="{{ !empty($vcard->profile_image) ? asset('assets/front/img/user/vcard/' . $vcard->profile_image) : asset('assets/admin/img/noimage.jpg') }}"
@@ -200,7 +200,7 @@
                                         <div class="form-group">
                                             <div class="col-12 mb-2">
                                                 <label
-                                                    for="image"><strong>{{ $keywords['Cover_Image'] ?? __('Cover Image') }}</strong></label>
+                                                    for="image"><strong>{{  __('Cover Image') }}</strong></label>
                                             </div>
                                             <div class="col-md-12 showImage mb-3">
                                                 <img src="{{ !empty($vcard->cover_image) ? asset('assets/front/img/user/vcard/' . $vcard->cover_image) : asset('assets/admin/img/noimage.jpg') }}"
@@ -216,32 +216,32 @@
                                 <div class="row">
                                     <div class="col-lg-6">
                                         <div class="form-group">
-                                            <label for="">{{ $keywords['vCard_Name'] ?? __('vCard Name') }}
+                                            <label for="">{{ __('vCard Name') }}
                                                 **</label>
                                             <input type="text"
                                                 class="form-control {{ $vcard->direction == 2 ? 'rtl' : '' }}"
                                                 name="vcard_name" value="{{ $vcard->vcard_name }}"
-                                                placeholder="Enter vcard name">
+                                                placeholder="{{ __('Enter vcard name') }}">
                                             <p class="text-warning mb-0">
-                                                {{ $keywords['vCard_Name_text'] ?? __('Use this name to identify sepcific vcard from your vcards list') }}.
+                                                {{ __('Use this name to identify sepcific vcard from your vcards list') }}.
                                             </p>
                                             <p id="errvcard_name" class="mb-0 text-danger em"></p>
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
                                         <div class="form-group">
-                                            <label for="">{{ $keywords['Direction'] ?? __('Direction') }}
+                                            <label for="">{{  __('Direction') }}
                                                 **</label>
                                             <select name="direction" class="form-control" id="direction">
                                                 <option value="" selected disabled>
-                                                    {{ $keywords['Select_a_Direction'] ?? __('Select a Direction') }}
+                                                    {{ __('Select a Direction') }}
                                                 </option>
                                                 <option value="1" {{ $vcard->direction == 1 ? 'selected' : '' }}>
-                                                    {{ $keywords['LTR'] ?? __('LTR') }}
-                                                    ({{ $keywords['Left_to_Right'] ?? __('Left to Right') }})</option>
+                                                    {{ __('LTR') }}
+                                                    ({{ __('Left to Right') }})</option>
                                                 <option value="2" {{ $vcard->direction == 2 ? 'selected' : '' }}>
-                                                    {{ $keywords['RTL'] ?? __('RTL') }}
-                                                    ({{ $keywords['Right_to_Left'] ?? __('Right to Left') }})</option>
+                                                    {{ __('RTL') }}
+                                                    ({{ __('Right to Left') }})</option>
                                             </select>
                                             <p id="errdirection" class="mb-0 text-danger em"></p>
                                         </div>
@@ -251,33 +251,33 @@
                                 <div class="row">
                                     <div class="col-lg-4">
                                         <div class="form-group">
-                                            <label for="">{{ $keywords['Name'] ?? __('Name') }}</label>
+                                            <label for="">{{ __('Name') }}</label>
                                             <input type="text"
                                                 class="form-control {{ $vcard->direction == 2 ? 'rtl' : '' }}"
                                                 name="name" value="{{ $vcard->name }}"
-                                                placeholder="{{ $keywords['Enter_Name'] ?? __('Enter name') }}">
+                                                placeholder="{{ __('Enter name') }}">
                                             <p id="errname" class="mb-0 text-danger em"></p>
                                         </div>
                                     </div>
                                     <div class="col-lg-4">
                                         <div class="form-group">
                                             <label
-                                                for="">{{ $keywords['Company_Name'] ?? __('Company Name') }}</label>
+                                                for="">{{ __('Company Name') }}</label>
                                             <input type="text"
                                                 class="form-control {{ $vcard->direction == 2 ? 'rtl' : '' }}"
                                                 name="company" value="{{ $vcard->company }}"
-                                                placeholder="{{ $keywords['Enter_company'] ?? __('Enter company') }}">
+                                                placeholder="{{ __('Enter company') }}">
                                             <p id="errcompany" class="mb-0 text-danger em"></p>
                                         </div>
                                     </div>
                                     <div class="col-lg-4">
                                         <div class="form-group">
                                             <label
-                                                for="">{{ $keywords['Occupation'] ?? __('Occupation') }}</label>
+                                                for="">{{ __('Occupation') }}</label>
                                             <input type="text"
                                                 class="form-control {{ $vcard->direction == 2 ? 'rtl' : '' }}"
                                                 name="occupation" value="{{ $vcard->occupation }}"
-                                                placeholder="{{ $keywords['Enter_Occupation'] ?? __('Enter Occupation') }}">
+                                                placeholder="{{ __('Enter Occupation') }}">
                                             <p id="erroccupation" class="mb-0 text-danger em"></p>
                                         </div>
                                     </div>
@@ -286,44 +286,44 @@
                                 <div class="row">
                                     <div class="col-lg-6">
                                         <div class="form-group">
-                                            <label for="">{{ $keywords['Email'] ?? __('Email') }}</label>
+                                            <label for="">{{ __('Email') }}</label>
                                             <input type="text" class="form-control ltr" name="email"
                                                 value="{{ $vcard->email }}"
-                                                placeholder="{{ $keywords['Enter_Email'] ?? __('Enter Email') }}">
+                                                placeholder="{{ __('Enter Email') }}">
                                             <p id="erremail" class="mb-0 text-danger em"></p>
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
                                         <div class="form-group">
-                                            <label for="">{{ $keywords['Phone'] ?? __('Phone') }}</label>
+                                            <label for="">{{ __('Phone') }}</label>
                                             <input type="text" class="form-control ltr" name="phone"
                                                 value="{{ $vcard->phone }}"
-                                                placeholder="{{ $keywords['Enter_phone'] ?? __('Enter phone') }}">
+                                                placeholder="{{ __('Enter phone') }}">
                                             <p class="text-warning mb-0">
-                                                {{ $keywords['Enter_Phone_Number_with'] ?? __('Enter Phone Number with') }}
+                                                {{ __('Enter Phone Number with') }}
                                                 <strong
-                                                    class="text-danger">{{ $keywords['Country_Code'] ?? __('Country Code') }}</strong>
+                                                    class="text-danger">{{ __('Country Code') }}</strong>
                                             </p>
                                             <p id="errphone" class="mb-0 text-danger em"></p>
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
                                         <div class="form-group">
-                                            <label for="">{{ $keywords['Address'] ?? __('Address') }}</label>
+                                            <label for="">{{ __('Address') }}</label>
                                             <input type="text"
                                                 class="form-control {{ $vcard->direction == 2 ? 'rtl' : '' }}"
                                                 name="address" value="{{ $vcard->address }}"
-                                                placeholder="{{ $keywords['Enter_Address'] ?? __('Enter Address') }}">
+                                                placeholder="{{ __('Enter Address') }}">
                                             <p id="erraddress" class="mb-0 text-danger em"></p>
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
                                         <div class="form-group">
                                             <label
-                                                for="">{{ $keywords['Website_URL'] ?? __('Website URL') }}</label>
+                                                for="">{{ __('Website URL') }}</label>
                                             <input type="text" class="form-control ltr" name="website_url"
                                                 value="{{ $vcard->website_url }}"
-                                                placeholder="{{ $keywords['Enter_website_url'] ?? __('Enter website url') }}">
+                                                placeholder="{{ __('Enter website url') }}">
                                             <p id="errwebsite_url" class="mb-0 text-danger em"></p>
                                         </div>
                                     </div>
@@ -335,9 +335,9 @@
                                     <div class="col-lg-12">
                                         <div class="form-group">
                                             <label
-                                                for="summary">{{ $keywords['Introduction'] ?? __('Introduction') }}</label>
+                                                for="summary">{{ __('Introduction') }}</label>
                                             <textarea name="introduction" id="introduction" class="form-control {{ $vcard->direction == 2 ? 'rtl' : '' }}"
-                                                rows="4" placeholder="{{ $keywords['Enter_Introduction'] ?? __('Enter Introduction') }}">{{ $vcard->introduction }}</textarea>
+                                                rows="4" placeholder="{{ __('Enter Introduction') }}">{{ $vcard->introduction }}</textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -349,9 +349,9 @@
                                         <div class="col-lg-12">
                                             <div class="form-group">
                                                 <label for=""
-                                                    class="d-block mb-2">{{ $keywords['Other_Infromation'] ?? __('Other Infromation') }}</label>
+                                                    class="d-block mb-2">{{ __('Other Infromation') }}</label>
                                                 <button class="btn btn-primary"
-                                                    @click="addInformation">{{ $keywords['Add_Information'] ?? __('Add Information') }}</button>
+                                                    @click="addInformation">{{ __('Add Information') }}</button>
                                             </div>
                                         </div>
                                     </div>
@@ -361,7 +361,7 @@
                                         :key="information.uniqid">
                                         <div class="col-lg-2">
                                             <div class="form-group">
-                                                <label for="">{{ $keywords['Icon'] ?? __('Icon') }} **</label>
+                                                <label for="">{{ __('Icon') }} **</label>
                                                 <div class="btn-group d-block">
                                                     <button type="button" class="btn btn-primary iconpicker-component"><i
                                                             :id="'vcard-icp-icon' + index"
@@ -379,7 +379,7 @@
                                         </div>
                                         <div class="col-lg-1">
                                             <div class="form-group">
-                                                <label for="">{{ $keywords['Link'] ?? __('Link') }}</label><br>
+                                                <label for="">{{ __('Link') }}</label><br>
                                                 <input name="links[]" :value="index" type="checkbox"
                                                     :checked="information.link == 1 ? true : false">
                                                 <p class="em text-danger mb-0" :id="'errlinks.' + index"></p>
@@ -388,7 +388,7 @@
                                         <div class="col-lg-2">
                                             <div class="form-group">
                                                 <label
-                                                    for="">{{ $keywords['Icon_Color'] ?? __('Icon Color') }}</label>
+                                                    for="">{{ __('Icon Color') }}</label>
                                                 <input name="colors[]"
                                                     :class="'jscolor jscolor' + information.uniqid + ' ltr form-control'"
                                                     :value="information.color" type="text"
@@ -398,7 +398,7 @@
                                         </div>
                                         <div class="col-lg-3">
                                             <div class="form-group">
-                                                <label for="">{{ $keywords['Label'] ?? __('Label') }}</label>
+                                                <label for="">{{ __('Label') }}</label>
                                                 <input name="labels[]" class="form-control"
                                                     :class="{ rtl: information.dir == 2 }" v-model="information.label"
                                                     type="text">
@@ -407,7 +407,7 @@
                                         </div>
                                         <div class="col-lg-3">
                                             <div class="form-group">
-                                                <label for="">{{ $keywords['Value'] ?? __('Value') }}</label>
+                                                <label for="">{{ __('Value') }}</label>
                                                 <input name="values[]" class="form-control"
                                                     :class="{ rtl: information.dir == 2 }" v-model="information.value"
                                                     type="text">
@@ -432,7 +432,7 @@
                         <div class="form-group from-show-notify row">
                             <div class="col-12 text-center">
                                 <button type="submit" data-form="ajaxForm" id=""
-                                    class="submitBtn btn btn-success">{{ $keywords['Submit'] ?? __('Submit') }}</button>
+                                    class="submitBtn btn btn-success">{{ __('Submit') }}</button>
                             </div>
                         </div>
                     </div>

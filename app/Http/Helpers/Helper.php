@@ -3,6 +3,7 @@
 use App\Http\Helpers\UserPermissionHelper;
 use App\Models\Language;
 use App\Models\User\Language as UserLang;
+use App\Models\User\Language as UserLanguage;
 use App\Models\Page;
 use App\Models\User;
 use App\Models\User\UserCustomDomain;
@@ -167,6 +168,7 @@ if (!function_exists('getHref')) {
         } else {
             $pageid = (int) $link["type"];
             $page = Page::find($pageid);
+
             if (!empty($page)) {
                 $href = route('front.dynamicPage', [$page->slug]);
             } else {
@@ -288,15 +290,20 @@ if (!function_exists('getCdomain')) {
 }
 
 if (!function_exists('toastrMsg')) {
+
     function toastrMsg($msg)
     {
-        if (Auth::guard('web')->check()) {
-            if (session()->has('currentLangCode')) {
-                $lang = UserLang::where('user_id', Auth::guard('web')->user()->id)->where('code', session()->get('currentLangCode'))->first();
+        if (Auth::check()) {
+
+            if (session()->has('userDashboardLang')) {
+                $lang = Language::where('code', session()->get('userDashboardLang'))->first();
             } else {
-                $lang = UserLang::where('user_id', Auth::guard('web')->user()->id)->where('is_default', 1)->first();
+
+                $lang = Language::where('is_default', 1)->first();
             }
-            $keywords = json_decode($lang->keywords, true);
+
+            $keywords = json_decode($lang->user_keywords, true);
+
             return $keywords[$msg] ?? '';
         }
     }
@@ -333,8 +340,7 @@ if (!function_exists('getUser')) {
                         $q->where('status', '=', 1)
                             ->where('start_date', '<=', Carbon::now()->format('Y-m-d'))
                             ->where('expire_date', '>=', Carbon::now()->format('Y-m-d'));
-                    })
-                    ->firstOrFail();
+                    })->firstOrFail();
 
                 // if the current url is a subdomain
                 if ($host != env('WEBSITE_HOST')) {
@@ -385,4 +391,42 @@ if (!function_exists('detailsUrl')) {
     {
         return '//' . env('WEBSITE_HOST') . '/' . $user->username;
     }
+}
+
+if (!function_exists('getUserLanguageKeywords')) {
+    function getUserLanguageKeywords($user)
+    {
+        $tenantWebsiteLangCode = app()->getLocale();
+
+        $query = UserLanguage::where('user_id', $user->id);
+
+        if ($tenantWebsiteLangCode) {
+            $query->where('code', $tenantWebsiteLangCode);
+        } else {
+            $query->where('is_default', 1);
+        }
+
+        $userCurrentLang = $query->select('keywords')->first();
+
+        return $userCurrentLang ? json_decode($userCurrentLang->keywords, true) : [];
+    }
+}
+
+if (!function_exists('mb_strrev')) {
+    function mb_strrev($string)
+    {
+        // Check if the string is RTL (contains Arabic or Hebrew characters)
+        if (preg_match('/\p{Arabic}|\p{Hebrew}/u', $string)) {
+            preg_match_all('/./us', $string, $array);
+            return implode('', array_reverse($array[0]));
+        }
+
+        // Return original string if not RTL
+        return $string;
+    }
+}
+
+function rtlAwareText($text, $isRtl)
+{
+    return ($isRtl === 'rtl') ? mb_strrev($text) : $text;
 }

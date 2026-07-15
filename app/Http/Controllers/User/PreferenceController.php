@@ -95,7 +95,7 @@ class PreferenceController extends Controller
             $permission->user_id = Auth::guard('web')->user()->id;
             $permission->save();
         }
-        Session::flash('success', toastrMsg("Updated_successfully!"));
+        Session::flash('success', __("Updated successfully") . '!');
         return back();
     }
 

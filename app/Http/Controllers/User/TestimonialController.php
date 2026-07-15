@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Models\User\Language;
 use App\Models\User\UserTestimonial;
+use App\Models\User\Language as UserLanguage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -20,19 +21,19 @@ class TestimonialController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->has('language')) {
-            $lang = Language::where([
-                ['code', $request->language],
-                ['user_id', Auth::id()]
+        $userId = Auth::guard('web')->user()->id;
+        if (session()->has('userDashboardLang')) {
+            $lang = UserLanguage::where([
+                ['code', session()->get('userDashboardLang')],
+                ['user_id', $userId]
             ])->first();
-            Session::put('currentLangCode', $request->language);
+            session()->put('currentLangCode', session()->get('userDashboardLang'));
         } else {
-            $lang = Language::where([
+            $lang = UserLanguage::where([
                 ['is_default', 1],
-                ['user_id', Auth::id()]
-            ])
-                ->first();
-            Session::put('currentLangCode', $lang->codel);
+                ['user_id', $userId]
+            ])->first();
+            session()->put('currentLangCode', $lang->code);
         }
         $data['testimonials'] = UserTestimonial::where([
             ['lang_id', '=', $lang->id],
@@ -53,13 +54,6 @@ class TestimonialController extends Controller
     {
         $img = $request->file('image');
         $allowedExts = array('jpg', 'png', 'jpeg');
-        $messages = [
-            'name.required' => 'The title field is required',
-            'user_language_id.required' => 'The Language field is required',
-            'content.required' => 'The content field is required',
-            'serial_number.required' => 'The serial number field is required',
-            'image.required' => 'The image field is required',
-        ];
 
         $rules = [
             'name' => 'required|max:255',
@@ -72,14 +66,14 @@ class TestimonialController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
                         }
                     }
                 },
             ],
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -99,7 +93,7 @@ class TestimonialController extends Controller
         $blog = new UserTestimonial();
         $blog->create($input);
 
-        Session::flash('success', toastrMsg('Store_successfully!'));
+        Session::flash('success', __('Store successfully') . '!');
         return "success";
     }
 
@@ -124,7 +118,7 @@ class TestimonialController extends Controller
     {
 
         if ($testimonial->user_id != Auth::guard('web')->user()->id) {
-            Session::flash('warning', 'Authorization Failed');
+            Session::flash('warning', __('Authorization Failed'));
             return back();
         }
 
@@ -143,14 +137,6 @@ class TestimonialController extends Controller
     {
         $img = $request->file('image');
         $allowedExts = array('jpg', 'png', 'jpeg');
-
-        $messages = [
-            'name.required' => 'The title field is required',
-            'content.required' => 'The content field is required',
-            'serial_number.required' => 'The serial number field is required',
-            'image.required' => 'The image field is required',
-        ];
-
         $rules = [
             'name' => 'required|max:255',
             'content' => 'required',
@@ -160,13 +146,12 @@ class TestimonialController extends Controller
                     if (!empty($img)) {
                         $ext = $img->getClientOriginalExtension();
                         if (!in_array($ext, $allowedExts)) {
-                            return $fail("Only png, jpg, jpeg image is allowed");
-                        }
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));                        }
                     }
                 },
             ],
         ];
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
@@ -189,7 +174,7 @@ class TestimonialController extends Controller
         }
         $input['content'] = Purifier::clean($request->content);
         $service->update($input);
-        Session::flash('success', toastrMsg('Updated_successfully!'));
+        Session::flash('success', __('Updated successfully') . '!');
         return "success";
     }
 
@@ -206,7 +191,7 @@ class TestimonialController extends Controller
             @unlink(public_path('assets/front/img/user/testimonials/' . $tstm->image));
         }
         $tstm->delete();
-        Session::flash('success', toastrMsg('Deleted_successfully!'));
+        Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
 
@@ -220,7 +205,7 @@ class TestimonialController extends Controller
             }
             $tstm->delete();
         }
-        Session::flash('success', toastrMsg('Bulk_Deleted_successfully!'));
+        Session::flash('success', __('Bulk Deleted successfully') . '!');
         return "success";
     }
 }

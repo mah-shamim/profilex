@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ $keywords['vCard_Services'] ?? __('vCard Services') }}</h4>
+        <h4 class="page-title">{{ __('vCard Services') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user.vcard') }}">
@@ -13,7 +13,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['vCards'] ?? __('vCards') }}</a>
+                <a href="#">{{ __('vCards') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
@@ -25,7 +25,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ $keywords['Services'] ?? __('Services') }}</a>
+                <a href="#">{{ __('Services') }}</a>
             </li>
         </ul>
     </div>
@@ -36,17 +36,17 @@
                     <div class="row">
                         <div class="col-lg-4">
                             <div class="card-title d-inline-block">
-                                {{ $keywords['vCard_Services'] ?? __('vCard Services') }}</div>
+                                {{  __('vCard Services') }}</div>
                         </div>
                         <div class="col-lg-4 offset-lg-4 mt-2 mt-lg-0">
                             <a href="{{ route('user.vcard') }}" class="btn btn-secondary float-right btn-sm ml-2"><i
-                                    class="fas fa-chevron-left"></i> {{ $keywords['Back'] ?? __('Back') }}</a>
+                                    class="fas fa-chevron-left"></i> {{ __('Back') }}</a>
                             <a href="#" class="btn btn-primary float-right btn-sm" data-toggle="modal"
                                 data-target="#createModal"><i class="fas fa-plus"></i>
-                                {{ $keywords['Add_Service'] ?? __('Add Service') }}</a>
+                                {{ __('Add Service') }}</a>
                             <button class="btn btn-danger float-right btn-sm mr-2 d-none bulk-delete"
                                 data-href="{{ route('user.vcard.bulkServiceDelete') }}"><i class="flaticon-interface-5"></i>
-                                {{ $keywords['Delete'] ?? __('Delete') }}</button>
+                                {{ __('Delete') }}</button>
                         </div>
                     </div>
                 </div>
@@ -54,7 +54,7 @@
                     <div class="row">
                         <div class="col-lg-12">
                             @if (count($services) == 0)
-                                <h3 class="text-center">{{ $keywords['NO_SERVICE_FOUND'] ?? __('NO SERVICE FOUND') }}
+                                <h3 class="text-center">{{ __('NO SERVICE FOUND') }}
                                 </h3>
                             @else
                                 <div class="table-responsive">
@@ -64,11 +64,11 @@
                                                 <th scope="col">
                                                     <input type="checkbox" class="bulk-check" data-val="all">
                                                 </th>
-                                                <th scope="col">{{ $keywords['Image'] ?? __('Image') }}</th>
-                                                <th scope="col">{{ $keywords['Title'] ?? __('Title') }}</th>
+                                                <th scope="col">{{ __('Image') }}</th>
+                                                <th scope="col">{{ __('Title') }}</th>
                                                 <th scope="col">
-                                                    {{ $keywords['Serial_Number'] ?? __('Serial Number') }} </th>
-                                                <th scope="col">{{ $keywords['Actions'] ?? __('Actions') }}</th>
+                                                    {{ __('Serial Number') }} </th>
+                                                <th scope="col">{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -98,7 +98,7 @@
                                                             <span class="btn-label">
                                                                 <i class="fas fa-edit"></i>
                                                             </span>
-                                                            {{ $keywords['Edit'] ?? __('Edit') }}
+                                                            {{ __('Edit') }}
                                                         </a>
                                                         <form class="deleteform d-inline-block"
                                                             action="{{ route('user.vcard.serviceDelete') }}"
@@ -110,7 +110,7 @@
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-trash"></i>
                                                                 </span>
-                                                                {{ $keywords['Delete'] ?? __('Delete') }}
+                                                                {{ __('Delete') }}
                                                             </button>
                                                         </form>
                                                     </td>

@@ -22,7 +22,7 @@ class AdminLocale
         } else {
             $defaultLang = Language::where('is_default', 1)->first();
             if (!empty($defaultLang)) {
-                app()->setLocale($defaultLang->code);
+                app()->setLocale('admin_' . $defaultLang->code);
             }
         }
 

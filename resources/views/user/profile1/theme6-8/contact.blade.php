@@ -1,5 +1,9 @@
 @extends('user.profile1.' . $layout . '.layout')
-
+@section('styles')
+    @if (isset($css_file) && ($userBs->theme == 9 || $userBs->theme == 10 || $userBs->theme == 11 || $userBs->theme == 12))
+        <link rel="stylesheet" href="{{ $css_file }}">
+    @endif
+@endsection
 @section('tab-title')
     {{ $keywords['Contact'] ?? 'Contact' }}
 @endsection

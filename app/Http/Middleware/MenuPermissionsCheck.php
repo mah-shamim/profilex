@@ -2,12 +2,12 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\Language;
+use Route;
+use Closure;
 use App\Models\Menu;
 use App\Models\Page;
-use Closure;
+use App\Models\Language;
 use Illuminate\Http\Request;
-use Route;
 
 class MenuPermissionsCheck
 {
@@ -45,6 +45,22 @@ class MenuPermissionsCheck
                 if (!is_null($href) && (url()->current() == $href)) {
                     return $next($request);
                 }
+            } elseif ($link["type"] == 'website_templates') {
+                $href = route('front.templates');
+
+                if (!is_null($href) && (url()->current() == $href)) {
+                    return $next($request);
+                }
+            } elseif ($link["type"] == 'cv_templates') {
+                $href = route('front.cv.templates');
+                if (!is_null($href) && (url()->current() == $href)) {
+                    return $next($request);
+                }
+            } elseif ($link["type"] == 'vcards') {
+                $href = route('front.vcards');
+                if (!is_null($href) && (url()->current() == $href)) {
+                    return $next($request);
+                }
             } elseif ($link["type"] == 'pricing') {
                 $href = route('front.pricing');
                 if (!is_null($href) && (url()->current() == $href)) {
@@ -69,16 +85,27 @@ class MenuPermissionsCheck
                     return $next($request);
                 }
             } elseif ($link["type"] == 'custom' && array_key_exists("children", $link)) {
-
                 $submens = $link["children"];
+
                 foreach ($submens as $menu) {
                     $pageid = (int) $menu["type"];
                     $page = Page::find($pageid);
+
                     if (!empty($page)) {
                         $href = route('front.dynamicPage', [$page->slug]);
                     } else {
                         $href = null;
                     }
+                    if ($menu["type"] == 'website_templates') {
+                        $href = route('front.templates');
+                    }
+                    if ($menu["type"] == 'vcards') {
+                        $href = route('front.vcards');
+                    }
+                    if ($menu["type"] == 'cv_templates') {
+                        $href = route('front.cv.templates');
+                    }
+
                     if (!is_null($href) && (url()->current() == $href)) {
                         return $next($request);
                     }

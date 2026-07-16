@@ -2,14 +2,9 @@
 
 namespace App\Http\Controllers\User\Payment;
 
-use Carbon\Carbon;
 use Omnipay\Omnipay;
-use App\Models\Package;
-use App\Models\BasicSetting;
 use Illuminate\Http\Request;
-use App\Http\Helpers\MegaMailer;
-use App\Models\User\UserPackage;
-use App\Models\User\UserMembership;
+use App\Models\User\BasicSetting;
 use App\Http\Controllers\Controller;
 use App\Models\User\UserPaymentGateway;
 use Illuminate\Support\Facades\Session;
@@ -30,18 +25,18 @@ class AuthorizenetController extends Controller
         }
     }
 
-    public function paymentProcess(Request $request, $_amount, $_cancel_url, $_title, $be)
+    public function paymentProcess($request, $_amount, $_cancel_url, $_title, $be)
     {
-        if ($request->opaqueDataDescriptor && $request->opaqueDataValue) {
-            Session::put('user_request', $request->all());
+        if ($request['opaqueDataDescriptor'] && $request['opaqueDataValue']) {
+            Session::put('user_request', $request);
             // Generate a unique merchant site transaction ID.
             $transactionId = rand(100000000, 999999999);
             $response = $this->gateway->authorize([
                 'amount' => $_amount,
                 'currency' => $be->base_currency_text,
                 'transactionId' => $transactionId,
-                'opaqueDataDescriptor' => $request->opaqueDataDescriptor,
-                'opaqueDataValue' => $request->opaqueDataValue,
+                'opaqueDataDescriptor' => $request['opaqueDataDescriptor'],
+                'opaqueDataValue' => $request['opaqueDataValue'],
             ])->send();
 
             $transactionReference = $response->getTransactionReference();
@@ -52,12 +47,13 @@ class AuthorizenetController extends Controller
             ])->send();
             $transaction_id = $response->getTransactionReference();
             $requestData = Session::get('user_request');
+
             $user = getUser();
             $bs = BasicSetting::where('user_id', $user->id)->firstorFail();
             // Insert transaction data into the database
             $transaction_id = $transaction_id;
             $transaction_details = NULL;
-            $amount = $request['price'];
+            $amount = $_amount;
             $checkout = new UserCheckoutController();
             $request['templateType'] = 'appointment_booking_notification';
             $appointment = $checkout->store($requestData, $transaction_id, $transaction_details, $amount, $bs);

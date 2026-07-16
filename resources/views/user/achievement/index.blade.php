@@ -1,6 +1,9 @@
 @extends('user.layout')
 @php
-    $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Support\Facades\Auth::id()], ['is_default', 1]])->first();
+    $userDefaultLang = \App\Models\User\Language::where([
+        ['user_id', \Illuminate\Support\Facades\Auth::id()],
+        ['is_default', 1],
+    ])->first();
     $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support\Facades\Auth::id())->get();
 @endphp
 
@@ -56,7 +59,7 @@
                     <div class="row">
                         <div class="col-lg-12">
                             @if (is_null($userDefaultLang))
-                                <h3 class="text-center">{{  __('NO LANGUAGE FOUND') }}
+                                <h3 class="text-center">{{ __('NO LANGUAGE FOUND') }}
                                 </h3>
                             @else
                                 @if (count($achievements) == 0)
@@ -70,9 +73,17 @@
                                                     <th scope="col">
                                                         <input type="checkbox" class="bulk-check" data-val="all">
                                                     </th>
-                                                    <th scope="col">{{ __('Title') }}</th>
+                                                    @if ($userBs->theme == 9 || $userBs->theme == 12 || $userBs->theme == 11)
+                                                        <th scope="col">{{ __('Image') }}</th>
+                                                    @endif
+                                                    @if ($userBs->theme != 12)
+                                                        <th scope="col">{{ __('Title') }}</th>
+                                                    @endif
+                                                    @if ($userBs->theme == 9 || $userBs->theme == 12)
+                                                    <th scope="col">{{ __('Symbol') }}</th>
+                                                    @endif
                                                     <th scope="col">{{ __('Count') }}</th>
-                                                    <th scope="col">{{  __('Actions') }}</th>
+                                                    <th scope="col">{{ __('Actions') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -82,8 +93,17 @@
                                                             <input type="checkbox" class="bulk-check"
                                                                 data-val="{{ $achievement->id }}">
                                                         </td>
-                                                        <td>{{ strlen($achievement->title) > 30 ? mb_substr($achievement->title, 0, 30, 'UTF-8') . '...' : $achievement->title }}
-                                                        </td>
+                                                        @if ($userBs->theme == 9 || $userBs->theme == 11 || $userBs->theme == 12)
+                                                            <td><img src="{{ asset('assets/user/images/achievement/' . $achievement->image) }}"
+                                                                    alt="" width="50"></td>
+                                                        @endif
+                                                        @if ($userBs->theme != 12)
+                                                            <td>{{ strlen($achievement->title) > 30 ? mb_substr($achievement->title, 0, 30, 'UTF-8') . '...' : $achievement->title }}
+                                                            </td>
+                                                        @endif
+                                                        @if ($userBs->theme == 9 || $userBs->theme == 12)
+                                                        <td>{{ $achievement->symbol }}</td>
+                                                        @endif
                                                         <td>{{ $achievement->count }}</td>
                                                         <td>
                                                             <a class="btn btn-secondary btn-sm"
@@ -125,7 +145,7 @@
     <!-- Create Skill Modal -->
     <div class="modal fade" id="createModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
         aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLongTitle">
@@ -149,45 +169,65 @@
                             </select>
                             <p id="erruser_language_id" class="mb-0 text-danger em"></p>
                         </div>
-                        <div class="row">
-                            <div class="col-lg-6">
-                                <div class="form-group">
-                                    <label for="">{{ __('Title') }} **</label>
-                                    <input type="text" class="form-control" name="title"
-                                        placeholder="{{ __('Enter title') }}" value="">
-                                    <p id="errtitle" class="mb-0 text-danger em"></p>
+                        @if ($userBs->theme == 9 || $userBs->theme == 11 || $userBs->theme == 12)
+                            <div class="form-group">
+                                <label for="image"><strong>{{ __('Image') }}**</strong></label>
+                                <div class="showImage mb-3">
+                                    <img src="{{ asset('assets/admin/img/noimage.jpg') }}" alt="..."
+                                        class="img-thumbnail" width="170">
                                 </div>
+                                <input type="file" name="image" id="image" class="form-control">
+                                <p id="errimage" class="mb-0 text-danger em"></p>
                             </div>
-                            <div class="col-lg-6">
-                                <div class="form-group">
-                                    <label for="count">{{ __('Count') }}**</label>
-                                    <input id="count" type="number" class="form-control ltr" name="count"
-                                        value=""
-                                        placeholder="{{ __('Enter achievement count') }}"
-                                        min="1">
-                                    <p id="errcount" class="mb-0 text-danger em"></p>
-                                </div>
+                        @endif
+
+                        @if ($userBs->theme != 12)
+                            <div class="form-group">
+                                <label for="">{{ __('Title') }} **</label>
+                                <input type="text" class="form-control" name="title"
+                                    placeholder="{{ __('Enter title') }}" value="">
+                                <p id="errtitle" class="mb-0 text-danger em"></p>
                             </div>
+                        @endif
+                        @if ($userBs->theme == 11)
+                            <div class="form-group">
+                                <label for="">{{ __('Subtitle') }} **</label>
+                                <input type="text" class="form-control" name="subtitle"
+                                    placeholder="{{ __('Enter subtitle') }}" value="">
+                                <p id="errsubtitle" class="mb-0 text-danger em"></p>
+                            </div>
+                        @endif
+                        <div class="form-group">
+                            <label for="count">{{ __('Count') }}**</label>
+                            <input id="count" type="number" class="form-control ltr" name="count" value=""
+                                placeholder="{{ __('Enter achievement count') }}" min="1">
+                            <p id="errcount" class="mb-0 text-danger em"></p>
                         </div>
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="form-group">
-                                    <label for="">{{ __('Serial Number') }}
-                                        **</label>
-                                    <input type="number" class="form-control ltr" name="serial_number" value=""
-                                        placeholder="{{ __('Enter Serial Number') }}">
-                                    <p id="errserial_number" class="mb-0 text-danger em"></p>
-                                    <p class="text-warning mb-0">
-                                        <small>{{ __('The higher the serial number is, the later the Skill will be shown') . '.' }}</small>
-                                    </p>
-                                </div>
+
+                        @if ($userBs->theme == 9 || $userBs->theme == 12)
+                            <div class="form-group">
+                                <label for="">{{ __('Symbol') }} **</label>
+                                <input type="text" class="form-control" name="symbol"
+                                    placeholder="{{ __('Enter symbol') }}" value="">
+                                <p id="errsymbol" class="mb-0 text-danger em"></p>
                             </div>
+                        @endif
+
+                        <div class="form-group">
+                            <label for="">{{ __('Serial Number') }}
+                                **</label>
+                            <input type="number" class="form-control ltr" name="serial_number" value=""
+                                placeholder="{{ __('Enter Serial Number') }}">
+                            <p id="errserial_number" class="mb-0 text-danger em"></p>
+                            <p class="text-warning mb-0">
+                                <small>{{ __('The higher the serial number is, the later the Skill will be shown') . '.' }}</small>
+                            </p>
+
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary"
-                        data-dismiss="modal">{{ __('Close') }}</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
                     <button id="" data-form="ajaxForm" type="button"
                         class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
                 </div>

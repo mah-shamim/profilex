@@ -59,7 +59,7 @@
         // } else {
         //     $baseColor = '';
         // }
-        
+
         $holidays = App\Models\User\UserHoliday::where('user_id', $user->id)
             ->pluck('date')
             ->toArray();
@@ -68,12 +68,12 @@
             $dats[] = Carbon\Carbon::parse($value)->format('Y-m-d');
         }
         $holidays = $dats;
-        
+
         $weekends = App\Models\User\UserDay::where('user_id', $user->id)
             ->where('weekend', 1)
             ->pluck('index')
             ->toArray();
-        
+
     @endphp
     {{-- <link rel="stylesheet" href="{{ asset('assets/front/css/profile/common-base-color.php?color=' . $baseColor) }}"> --}}
 
@@ -172,7 +172,7 @@
                                 in_array('Blog', $packagePermissions))
                             <li class="nav-item @if (request()->routeIs('front.user.blogs') || request()->routeIs('front.user.blog.detail')) active @endif">
                                 <a href="{{ route('front.user.blogs', getParam()) }}" class="nav-link">
-                                    {{ $keywords['Blogs'] ?? 'Blogs' }}
+                                    {{ $keywords['Blog'] ?? 'Blog' }}
                                 </a>
                             </li>
                         @endif
@@ -199,7 +199,7 @@
         </div>
     </header>
     <!--====== End Template Header ======-->
-      
+
     @yield('content')
     <!--====== Template Footer Start ======-->
     <footer class="template-footer bg-primary-color">

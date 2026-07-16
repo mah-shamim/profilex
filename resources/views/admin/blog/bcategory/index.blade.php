@@ -33,7 +33,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ __('Blog Categories') }}</h4>
+        <h4 class="page-title">{{ __('Categories') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('admin.dashboard') . '?language=' . $default->code }}">
@@ -44,7 +44,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ __('Blogs') }}</a>
+                <a href="#">{{ __('Blog') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
@@ -68,7 +68,7 @@
                         </div>
                         <div class="col-lg-4 offset-lg-1 mt-2 mt-lg-0">
                             <a href="#" class="btn btn-primary float-right btn-sm" data-toggle="modal"
-                                data-target="#createModal"><i class="fas fa-plus"></i> {{ __('Add Blog Category') }}</a>
+                                data-target="#createModal"><i class="fas fa-plus"></i> {{ __('Add Category') }}</a>
                             <button class="btn btn-danger float-right btn-sm mr-2 d-none bulk-delete"
                                 data-href="{{ route('admin.bcategory.bulk.delete') }}"><i class="flaticon-interface-5"></i>
                                 {{ __('Delete') }}</button>
@@ -79,7 +79,7 @@
                     <div class="row">
                         <div class="col-lg-12">
                             @if (count($bcategorys) == 0)
-                                <h3 class="text-center">{{ __('NO BLOG CATEGORY FOUND') }}</h3>
+                                <h3 class="text-center">{{ __('NO CATEGORY FOUND') }}</h3>
                             @else
                                 <div class="table-responsive">
                                     <table class="table table-striped mt-3" id="basic-datatables">
@@ -105,10 +105,12 @@
                                                     <td>
                                                         @if ($bcategory->status == 1)
                                                             <h2 class="d-inline-block"><span
-                                                                    class="badge badge-success">{{ __('Active') }}</span></h2>
+                                                                    class="badge badge-success">{{ __('Active') }}</span>
+                                                            </h2>
                                                         @else
                                                             <h2 class="d-inline-block"><span
-                                                                    class="badge badge-danger">{{ __('Deactive') }}</span></h2>
+                                                                    class="badge badge-danger">{{ __('Deactive') }}</span>
+                                                            </h2>
                                                         @endif
                                                     </td>
                                                     <td>{{ $bcategory->serial_number }}</td>
@@ -156,7 +158,7 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLongTitle">{{ __('Add Blog Category') }}</h5>
+                    <h5 class="modal-title" id="exampleModalLongTitle">{{ __('Add Category') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -216,7 +218,7 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLongTitle">{{ __('Edit Blog Category') }}</h5>
+                    <h5 class="modal-title" id="exampleModalLongTitle">{{ __('Edit Category') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>

@@ -262,6 +262,16 @@
                                     <span class="selectgroup-button">{{ __('Testimonial') }}</span>
                                 </label>
                                 <label class="selectgroup-item">
+                                    <input type="checkbox" name="features[]" value="Gallery"
+                                        class="selectgroup-input">
+                                    <span class="selectgroup-button">{{ __('Gallery') }}</span>
+                                </label>
+                                <label class="selectgroup-item">
+                                    <input type="checkbox" name="features[]" value="Work Process"
+                                        class="selectgroup-input">
+                                    <span class="selectgroup-button">{{ __('Work Process') }}</span>
+                                </label>
+                                <label class="selectgroup-item">
                                     <input type="checkbox" name="features[]" value="Appointment"
                                         class="selectgroup-input">
                                     <span class="selectgroup-button">{{ __('Appointment') }}</span>
@@ -415,7 +425,7 @@
                             </p>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">{{  __('Themes') }} *</label>
+                            <label class="form-label">{{ __('Themes') }} *</label>
                             <div class="row">
                                 <div class="col-3 col-sm-2 mb-2">
                                     <label class="imagecheck mb-2">
@@ -425,7 +435,7 @@
                                                 alt="title" class="imagecheck-image">
                                         </figure>
                                     </label>
-                                    <h5 class="text-center">{{   __('Theme 1') }}</h5>
+                                    <h5 class="text-center">{{ __('Theme 1') }}</h5>
                                 </div>
                                 <div class="col-3 col-sm-2 mb-2">
                                     <label class="imagecheck mb-2">
@@ -436,7 +446,7 @@
                                                 alt="title" class="imagecheck-image">
                                         </figure>
                                     </label>
-                                    <h5 class="text-center">{{  __('Theme 2') }}</h5>
+                                    <h5 class="text-center">{{ __('Theme 2') }}</h5>
                                 </div>
                                 <div class="col-3 col-sm-2 mb-2">
                                     <label class="imagecheck mb-2">
@@ -447,7 +457,7 @@
                                                 alt="title" class="imagecheck-image">
                                         </figure>
                                     </label>
-                                    <h5 class="text-center">{{   __('Theme 3') }}</h5>
+                                    <h5 class="text-center">{{ __('Theme 3') }}</h5>
                                 </div>
                                 <div class="col-3 col-sm-2 mb-2">
                                     <label class="imagecheck mb-2">
@@ -458,7 +468,7 @@
                                                 alt="title" class="imagecheck-image">
                                         </figure>
                                     </label>
-                                    <h5 class="text-center">{{   __('Theme 4') }}</h5>
+                                    <h5 class="text-center">{{ __('Theme 4') }}</h5>
                                 </div>
                                 <div class="col-3 col-sm-2 mb-2">
                                     <label class="imagecheck mb-2">
@@ -469,7 +479,7 @@
                                                 alt="title" class="imagecheck-image">
                                         </figure>
                                     </label>
-                                    <h5 class="text-center">{{   __('Theme 5') }}</h5>
+                                    <h5 class="text-center">{{ __('Theme 5') }}</h5>
                                 </div>
                                 <div class="col-3 col-sm-2 mb-2">
                                     <label class="imagecheck mb-2">
@@ -480,7 +490,7 @@
                                                 alt="title" class="imagecheck-image">
                                         </figure>
                                     </label>
-                                    <h5 class="text-center">{{  __('Theme 6') }}</h5>
+                                    <h5 class="text-center">{{ __('Theme 6') }}</h5>
                                 </div>
                                 <div class="col-3 col-sm-2 mb-2">
                                     <label class="imagecheck mb-2">
@@ -502,7 +512,53 @@
                                                 alt="title" class="imagecheck-image">
                                         </figure>
                                     </label>
-                                    <h5 class="text-center">{{   __('Theme 8') }}</h5>
+                                    <h5 class="text-center">{{ __('Theme 8') }}</h5>
+                                </div>
+
+
+                                <div class="col-3 col-sm-2 mb-2">
+                                    <label class="imagecheck mb-2">
+                                        <input name="themes[]" type="checkbox" value="9" class="imagecheck-input"
+                                            {{ !empty($data->theme) && $data->theme == 9 ? 'checked' : '' }}>
+                                        <figure class="imagecheck-figure">
+                                            <img src="{{ asset('assets/front/img/user/themes/theme9.png') }}"
+                                                alt="title" class="imagecheck-image">
+                                        </figure>
+                                    </label>
+                                    <h5 class="text-center">{{ __('Theme 9') }}</h5>
+                                </div>
+                                <div class="col-3 col-sm-2 mb-2">
+                                    <label class="imagecheck mb-2">
+                                        <input name="themes[]" type="checkbox" value="10" class="imagecheck-input"
+                                            {{ !empty($data->theme) && $data->theme == 10 ? 'checked' : '' }}>
+                                        <figure class="imagecheck-figure">
+                                            <img src="{{ asset('assets/front/img/user/themes/theme10.png') }}"
+                                                alt="title" class="imagecheck-image">
+                                        </figure>
+                                    </label>
+                                    <h5 class="text-center">{{ __('Theme 10') }}</h5>
+                                </div>
+                                <div class="col-3 col-sm-2 mb-2">
+                                    <label class="imagecheck mb-2">
+                                        <input name="themes[]" type="checkbox" value="11" class="imagecheck-input"
+                                            {{ !empty($data->theme) && $data->theme == 11 ? 'checked' : '' }}>
+                                        <figure class="imagecheck-figure">
+                                            <img src="{{ asset('assets/front/img/user/themes/theme11.png') }}"
+                                                alt="title" class="imagecheck-image">
+                                        </figure>
+                                    </label>
+                                    <h5 class="text-center">{{ __('Theme 11') }}</h5>
+                                </div>
+                                <div class="col-3 col-sm-2 mb-2">
+                                    <label class="imagecheck mb-2">
+                                        <input name="themes[]" type="checkbox" value="12" class="imagecheck-input"
+                                            {{ !empty($data->theme) && $data->theme == 12 ? 'checked' : '' }}>
+                                        <figure class="imagecheck-figure">
+                                            <img src="{{ asset('assets/front/img/user/themes/theme12.png') }}"
+                                                alt="title" class="imagecheck-image">
+                                        </figure>
+                                    </label>
+                                    <h5 class="text-center">{{ __('Theme 12') }}</h5>
                                 </div>
                                 <div class="col-12">
                                     <p id="errthemes" class="mb-0 text-danger em"></p>

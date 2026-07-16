@@ -1,8 +1,14 @@
 @extends('user.layout')
 
 @php
-    $selLang = \App\Models\User\Language::where([['code', \Illuminate\Support\Facades\Session::get('currentLangCode')], ['user_id', \Illuminate\Support\Facades\Auth::id()]])->first();
-    $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Support\Facades\Auth::id()], ['is_default', 1]])->first();
+    $selLang = \App\Models\User\Language::where([
+        ['code', \Illuminate\Support\Facades\Session::get('currentLangCode')],
+        ['user_id', \Illuminate\Support\Facades\Auth::id()],
+    ])->first();
+    $userDefaultLang = \App\Models\User\Language::where([
+        ['user_id', \Illuminate\Support\Facades\Auth::id()],
+        ['is_default', 1],
+    ])->first();
     $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support\Facades\Auth::id())->get();
 @endphp
 @if (!empty($selLang) && $selLang->rtl == 1)
@@ -25,7 +31,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ __('Blogs') }}</h4>
+        <h4 class="page-title">{{ __('Posts') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -36,13 +42,13 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ __('Blog Page') }}</a>
+                <a href="#">{{ __('Blog') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ __('Blogs') }}</a>
+                <a href="#">{{ __('Posts') }}</a>
             </li>
         </ul>
     </div>
@@ -52,7 +58,7 @@
                 <div class="card-header">
                     <div class="row">
                         <div class="col-lg-4">
-                            <div class="card-title d-inline-block">{{ __('Blogs') }}</div>
+                            <div class="card-title d-inline-block">{{ __('Posts') }}</div>
                         </div>
                         <div class="col-lg-3">
                             @includeIf('user.partials.language')
@@ -60,8 +66,7 @@
                         <div class="col-lg-4 offset-lg-1 mt-2 mt-lg-0">
                             @if (!is_null($userDefaultLang))
                                 <a href="#" class="btn btn-primary float-right btn-sm" data-toggle="modal"
-                                    data-target="#createModal"><i
-                                        class="fas fa-plus"></i>{{ __('Add Blog') }}</a>
+                                    data-target="#createModal"><i class="fas fa-plus"></i>{{ __('Add Post') }}</a>
                                 <button class="btn btn-danger float-right btn-sm mr-2 d-none bulk-delete"
                                     data-href="{{ route('user.blog.bulk.delete') }}"><i
                                         class="flaticon-interface-5"></i>{{ __('Delete') }} </button>
@@ -88,7 +93,7 @@
                                                     <th scope="col">{{ __('Image') }}</th>
                                                     <th scope="col">{{ __('Category') }}</th>
                                                     <th scope="col">{{ __('Title') }}</th>
-                                                     
+
                                                     <th scope="col">
                                                         {{ __('Serial Number') }} </th>
                                                     <th scope="col">{{ __('Actions') }}</th>
@@ -106,7 +111,7 @@
                                                         <td>{{ $blog->bcategory->name }}</td>
                                                         <td>{{ strlen($blog->title) > 30 ? mb_substr($blog->title, 0, 30, 'UTF-8') . '...' : $blog->title }}
                                                         </td>
-                                                        
+
                                                         <td>{{ $blog->serial_number }}</td>
                                                         <td>
                                                             <a class="btn btn-secondary btn-sm"
@@ -114,7 +119,7 @@
                                                                 <span class="btn-label">
                                                                     <i class="fas fa-edit"></i>
                                                                 </span>
-                                                                {{  __('Edit') }}
+                                                                {{ __('Edit') }}
                                                             </a>
                                                             <form class="deleteform d-inline-block"
                                                                 action="{{ route('user.blog.delete') }}" method="post">
@@ -149,7 +154,7 @@
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLongTitle">{{ __('Add Blog') }}</h5>
+                    <h5 class="modal-title" id="exampleModalLongTitle">{{ __('Add Post') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -162,8 +167,7 @@
                             <div class="col-lg-12">
                                 <div class="form-group">
                                     <div class="col-12 mb-2">
-                                        <label
-                                            for="image"><strong>{{ __('Image') }}</strong></label>
+                                        <label for="image"><strong>{{ __('Image') }}</strong></label>
                                     </div>
                                     <div class="col-md-12 showImage mb-3">
                                         <img src="{{ asset('assets/admin/img/noimage.jpg') }}" alt="..."
@@ -228,8 +232,7 @@
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary"
-                        data-dismiss="modal">{{ __('Close') }}</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
                     <button id="" data-form="ajaxForm" type="button"
                         class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
                 </div>

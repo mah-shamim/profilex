@@ -37,6 +37,7 @@ class User extends Authenticatable
         'state',
         'address',
         'country',
+        'zip_code',
         'status',
         'featured',
         'verification_link',

@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers\User;
 
-use App\Models\User\Language;
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
-use App\Models\User\HomePageText;
-use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Auth;
-use Validator;
 use Session;
+use Validator;
+use Illuminate\Http\Request;
+use App\Models\User\Language;
+use Illuminate\Validation\Rule;
+use App\Models\User\HomePageText;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 
 
 class LanguageController extends Controller

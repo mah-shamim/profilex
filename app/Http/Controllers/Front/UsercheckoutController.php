@@ -5,28 +5,37 @@ namespace App\Http\Controllers\Front;
 use Illuminate\Http\Request;
 use App\Models\User\Category;
 use App\Models\User\Language;
-use App\Models\User\UserTimeSlot;
 use App\Http\Helpers\MegaMailer;
 use App\Models\User\BasicSetting;
+use App\Models\User\UserTimeSlot;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User\AppointmentBooking;
 use App\Models\User\UserPaymentGateway;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
 use App\Http\Helpers\UserPermissionHelper;
 use App\Models\User\UserOfflinePaymentGateway;
+use App\Http\Controllers\User\Payment\YocoController;
 use App\Http\Controllers\User\Payment\PaytmController;
+use App\Http\Controllers\User\Payment\IyzicoController;
 use App\Http\Controllers\User\Payment\MollieController;
 use App\Http\Controllers\User\Payment\PaypalController;
 use App\Http\Controllers\User\Payment\StripeController;
+use App\Http\Controllers\User\Payment\XenditController;
+use App\Http\Controllers\User\Payment\PaytabsController;
+use App\Http\Controllers\User\Payment\PhonePeController;
+use App\Http\Controllers\User\Payment\MidtransController;
 use App\Http\Controllers\User\Payment\PaystackController;
 use App\Http\Controllers\User\Payment\RazorpayController;
 use App\Http\Controllers\User\Payment\InstamojoController;
+use App\Http\Controllers\User\Payment\ToyyibpayController;
+use App\Http\Controllers\User\Payment\MyFatoorahController;
 use App\Http\Controllers\User\Payment\FlutterWaveController;
 use App\Http\Controllers\User\Payment\MercadopagoController;
 use App\Http\Controllers\User\Payment\AuthorizenetController;
-use Illuminate\Support\Facades\Validator;
+use App\Http\Controllers\User\Payment\PerfectMoneyController;
 
 class UsercheckoutController extends Controller
 {
@@ -62,9 +71,12 @@ class UsercheckoutController extends Controller
         $user_request = Session::put('user_request', $user_request);
         return redirect()->route('customer.payment', getParam());
     }
+
+    /**
+     * appointment checkout page
+     */
     public function checkoutFinal(Request $request, $domain)
     {
-       
         $user_request = Session::get('user_request');
         $user = getUser();
         $ubs = BasicSetting::where('user_id', $user->id)->firstOrFail();
@@ -101,13 +113,24 @@ class UsercheckoutController extends Controller
             $data['folder'] = "profile1.theme5";
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['folder'] = 'profile1.theme' . $ubs->theme;
+        } elseif ($ubs->theme == 9) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme9';
+        } elseif ($ubs->theme == 10) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme10';
+        } elseif ($ubs->theme == 11) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme11';
+        } elseif ($ubs->theme == 12) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme12';
         } else {
             $data['folder'] = "profile";
         }
-        $data['payment_methods'] = UserPaymentGateway::query()->where('status', 1)->where('user_id', $user->id)->get(); 
+        $data['payment_methods'] = UserPaymentGateway::query()->where('status', 1)->where('user_id', $user->id)->get();
 
-        $data['offline']  = UserOfflinePaymentGateway::
-        where([
+        $data['offline']  = UserOfflinePaymentGateway::where([
             ['status', 1],
             ['user_id', $user->id],
         ])->get();
@@ -163,7 +186,7 @@ class UsercheckoutController extends Controller
         $user  = getUser();
         $offline_payment_gateways = UserOfflinePaymentGateway::where('user_id', $user->id)->pluck('name')->toArray();
         $bs = BasicSetting::where('user_id', $user->id)->firstorFail();
-        
+
         $user_request['stripeToken'] = $request->stripeToken;
         $user_request['mode'] = 'online';
         $user_request['receipt_name'] = null;
@@ -183,11 +206,10 @@ class UsercheckoutController extends Controller
         } elseif ($request->payment_method == "Stripe") {
             $amount = round(($request->price / $bs->base_currency_rate), 2);
             $stripe = new StripeController();
-           
+
             $cancel_url = route('customer.appointment.stripe.cancel', getParam());
-            
+
             return $stripe->paymentProcess($user_request, $amount, $title, NULL, $cancel_url);
-            
         } elseif ($request->payment_method == "Paytm") {
             if ($bs->base_currency_text != "INR") {
                 return redirect()->back()->with('error', __('only_paytm_INR'))->withInput($request->all());
@@ -280,7 +302,12 @@ class UsercheckoutController extends Controller
             if (!in_array($bs->base_currency_text, $available_currency)) {
                 return redirect()->back()->with('error', __('invalid_currency'))->withInput($request->all());
             }
+
             $amount = $request->price;
+            $user_request['opaqueDataValue'] = $request->opaqueDataValue;
+            $user_request['opaqueDataDescriptor'] = $request->opaqueDataDescriptor;
+            $user_request['templateType'] = 'appointment_booking_notification';
+
             $cancel_url = route('customer.appointment.anet.cancel', getParam());
             $anetPayment = new AuthorizenetController();
             return $anetPayment->paymentProcess($user_request, $amount, $cancel_url, $title, $bs);
@@ -294,6 +321,144 @@ class UsercheckoutController extends Controller
             $cancel_url = route('customer.appointment.mollie.cancel', getParam());
             $molliePayment = new MollieController();
             return $molliePayment->paymentProcess($user_request, $amount, $success_url, $cancel_url, $title, $bs);
+        } elseif ($request->payment_method == "Midtrans") {
+
+            $available_currency = array('IDR');
+            if (!in_array($bs->base_currency_text, $available_currency)) {
+                return redirect()->back()->with('error', __('invalid_currency'))->withInput($request->all());
+            }
+            $amount = $request->price;
+            $midtransPayment = new MidtransController();
+            return $midtransPayment->paymentProcess($user_request, $amount, $title, $bs);
+        } elseif ($request->payment_method == "Iyzico") {
+
+            $available_currency = array('TRY');
+            if (!in_array($bs->base_currency_text, $available_currency)) {
+                return redirect()->back()->with('error', __('invalid_currency'))
+                    ->withInput($request->all());
+            }
+            $request->validate([
+                'identity_number' => 'required',
+                'iname'           => 'required',
+                'iemail'          => 'required|email',
+                'iphone'          => 'required',
+                'iaddress'         => 'required|max:255',
+                'zip_code'        => 'required|numeric',
+                'icountry'        => 'required',
+                'icity'        => 'required',
+            ], [
+                'identity_number.required' => 'The identity number field is required.',
+                'iname.required'           => 'The name field is required.',
+                'iemail.required'          => 'The email field is required.',
+                'iemail.email'             => 'The email field must be a valid email address.',
+                'iphone.required'          => 'The phone number field is required.',
+                'iaddress.required'         => 'The address field is required.',
+                'iaddress.max'              => 'The address field must not exceed 255 characters.',
+                'zip_code.required'        => 'The zip code field is required.',
+                'zip_code.numeric'         => 'The zip code field must be numeric.',
+                'icountry.required'        => 'The country field is required.',
+                'icity.required'        => 'The city field is required.',
+            ]);
+
+            $user_request += [
+                'identity_number' => $request->identity_number,
+                'iname'           => $request->iname,
+                'iemail'          => $request->iemail,
+                'iphone'          => $request->iphone,
+                'iaddress'         => $request->iaddress,
+                'zip_code'        => $request->zip_code,
+                'icountry'        => $request->icountry,
+                'icity'        => $request->icity,
+            ];
+
+            $amount = $request->price;
+            $iyzicoPayment = new IyzicoController();
+            return $iyzicoPayment->paymentProcess($user_request, $amount, $title, $bs);
+        } elseif ($request->payment_method == "Paytabs") {
+
+            $paytabInfo = paytabInfo($user->id);
+            if ($bs->base_currency_text != $paytabInfo['currency']) {
+                return redirect()->back()->with('error', __('invalid_currency'))->withInput($request->all());
+            }
+            $amount = $request->price;
+            $paytabsPayment = new PaytabsController();
+            return $paytabsPayment->paymentProcess($user_request, $amount, $title, $bs);
+        } elseif ($request->payment_method == "Toyyibpay") {
+
+            $available_currency = array('RM');
+            if (!in_array($bs->base_currency_text, $available_currency)) {
+                return redirect()->back()->with('error', __('invalid_currency'))->withInput($request->all());
+            }
+            $formatted_phone = preg_replace('/[^0-9]/', '', $request->phone_number);
+            if (!preg_match('/^(\d{10,15})$/', $formatted_phone)) {
+                return back()->with(['error' => __('Invalid phone number format Please enter a valid phone number')]);
+            }
+            $user_request += [
+                'phone_number' => $request->phone_number,
+            ];
+            $amount = $request->price;
+            $toyyibpayPayment = new ToyyibpayController();
+            return $toyyibpayPayment->paymentProcess($user_request, $amount, $title, $bs);
+        } elseif ($request->payment_method == "Phonepe") {
+
+            $available_currency = array('INR');
+            if (!in_array($bs->base_currency_text, $available_currency)) {
+                return redirect()->back()->with('error', __('invalid_currency'))->withInput($request->all());
+            }
+
+            $amount = $request->price;
+            $toyyibpayPayment = new PhonePeController();
+            return $toyyibpayPayment->paymentProcess($user_request, $amount, $title, $bs);
+        } elseif ($request->payment_method == "Yoco") {
+
+            $available_currency = array('ZAR');
+            if (!in_array($bs->base_currency_text, $available_currency)) {
+                return redirect()->back()->with('error', __('invalid_currency'))->withInput($request->all());
+            }
+
+            $amount = $request->price;
+            $yocoPayment = new YocoController();
+            return $yocoPayment->paymentProcess($user_request, $amount, $title, $bs);
+        } elseif ($request->payment_method == "My Fatoorah") {
+            $available_currency = array('KWD', 'SAR', 'BHD', 'AED', 'QAR', 'OMR', 'JOD');
+            if (!in_array($bs->base_currency_text, $available_currency)) {
+                return redirect()->back()->with('error', __('invalid_currency'))->withInput($request->all());
+            }
+
+            $user_request += [
+                'phone_number' => $request->phone_number,
+            ];
+            $amount = $request->price;
+            $myfatoorayhPayment = new MyFatoorahController();
+            return $myfatoorayhPayment->paymentProcess($user_request, $amount, $title, $bs);
+        } elseif ($request->payment_method == "Xendit") {
+
+            $available_currency = array('IDR', 'PHP', 'USD', 'SGD', 'MYR');
+            if (!in_array($bs->base_currency_text, $available_currency)) {
+                return redirect()->back()->with('error', __('invalid_currency'))->withInput($request->all());
+            }
+
+            $amount = $request->price;
+            $xenditPayment = new XenditController();
+            return $xenditPayment->paymentProcess($user_request, $amount, $title, $bs);
+        } elseif ($request->payment_method == "Perfect Money") {
+            $perfect_money = UserPaymentGateway::where('user_id', $user->id)->where('keyword', 'perfect_money')->first();
+            $info = json_decode($perfect_money->information, true);
+
+            $wallateValidationKey = substr($info['perfect_money_wallet_id'], 0, 1);
+            $validCurrencies = [
+                'U' => 'USD',
+                'E' => 'EUR',
+                'G' => 'TROY'
+            ];
+
+            if (!isset($validCurrencies[$wallateValidationKey]) || $bs->base_currency_text != $validCurrencies[$wallateValidationKey]) {
+                return redirect()->back()->with('error', __('invalid_currency'))->withInput($request->all());
+            }
+
+            $amount = $request->price;
+            $perfectMoneyPayment = new PerfectMoneyController();
+            return $perfectMoneyPayment->paymentProcess($user_request, $amount, $title, $bs);
         } elseif (in_array($request->payment_method, $offline_payment_gateways)) {
 
             $user_request['mode'] = 'offline';
@@ -352,7 +517,7 @@ class UsercheckoutController extends Controller
         } else {
             $sl_no = '00001';
         }
-        // Serial code 
+        // Serial code
 
         if (empty($request['category_id'])) {
             $total_fee = $ubs->appointment_price;

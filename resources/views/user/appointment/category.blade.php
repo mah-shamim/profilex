@@ -1,9 +1,18 @@
 @extends('user.layout')
 @php
-    $selLang = \App\Models\User\Language::where([['code', request()->input('language')], ['user_id', \Illuminate\Support\Facades\Auth::guard('web')->user()->id]])->first();
-    $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Support\Facades\Auth::guard('web')->user()->id], ['is_default', 1]])->first();
-    
-    $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support\Facades\Auth::guard('web')->user()->id)->get();
+    $selLang = \App\Models\User\Language::where([
+        ['code', request()->input('language')],
+        ['user_id', \Illuminate\Support\Facades\Auth::guard('web')->user()->id],
+    ])->first();
+    $userDefaultLang = \App\Models\User\Language::where([
+        ['user_id', \Illuminate\Support\Facades\Auth::guard('web')->user()->id],
+        ['is_default', 1],
+    ])->first();
+
+    $userLanguages = \App\Models\User\Language::where(
+        'user_id',
+        \Illuminate\Support\Facades\Auth::guard('web')->user()->id,
+    )->get();
 @endphp
 @if (!empty($selLang) && $selLang->rtl == 1)
     @section('styles')
@@ -24,7 +33,7 @@
 @endif
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{  __('Categories') }}</h4>
+        <h4 class="page-title">{{ __('Categories') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('user-dashboard') }}">
@@ -91,12 +100,13 @@
                                                 <th scope="col">
                                                     <input type="checkbox" class="bulk-check" data-val="all">
                                                 </th>
-                                                <th scope="col">{{  __('Category Icon') }}
+                                                <th scope="col">{{ __('Category Icon') }}
                                                 </th>
                                                 <th scope="col">{{ __('Category Name') }}
                                                 </th>
                                                 <th scope="col">{{ __('Fee') }}
                                                     ({{ $userBs->base_currency_symbol }})</th>
+                                                <th scope="col">{{ __('Featured') }}</th>
                                                 <th scope="col">{{ __('Actions') }}</th>
                                             </tr>
                                         </thead>
@@ -114,6 +124,25 @@
                                                     </td>
                                                     <td>{{ $category->name }}</td>
                                                     <td>{{ $category->appointment_price }}</td>
+                                                    <td>
+                                                        <form id="featuredForm{{ $category->id }}" class="d-inline-block"
+                                                            action="{{ route('user.category.featured') }}" method="post">
+                                                            @csrf
+                                                            <select
+                                                                class="form-control form-control-sm {{ $category->is_featured == 1 ? 'bg-success' : 'bg-danger' }}"
+                                                                name="is_featured"
+                                                                onchange="document.getElementById('featuredForm{{ $category->id }}').submit();">
+                                                                <option value="1" @selected($category->is_featured == 1)>
+                                                                    {{ __('Yes') }}
+                                                                </option>
+                                                                <option value="0" @selected($category->is_featured == 0)>
+                                                                    {{ __('No') }}
+                                                                </option>
+                                                            </select>
+                                                            <input type="hidden" name="category_id"
+                                                                value="{{ $category->id }}">
+                                                        </form>
+                                                    </td>
                                                     <td>
                                                         <a class="btn btn-info btn-sm mr-1 "
                                                             href="{{ route('user.forminput', ['id' => $category->id]) . '?language=' . $userDefaultLang->code }}">

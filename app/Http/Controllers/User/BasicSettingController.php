@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\User\BasicSetting;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 
 class BasicSettingController extends Controller
@@ -47,5 +48,55 @@ class BasicSettingController extends Controller
         $request->session()->flash('success', __('Updated successfully') . '!');
 
         return 'success';
+    }
+
+
+
+    public function footerSection(Request $request)
+    {
+        return view('user.settings.footer');
+    }
+    public function updateFooterSection(Request $request)
+    {
+
+        $img = $request->file('image');
+        $allowedExts = array('jpg', 'png', 'jpeg');
+
+        $rules = [
+            'image' => [
+                function ($attribute, $value, $fail) use ($img, $allowedExts) {
+                    if (!empty($img)) {
+                        $ext = $img->getClientOriginalExtension();
+                        if (!in_array($ext, $allowedExts)) {
+                            return $fail(__('Only') . ' ' . implode(', ', $allowedExts) . ' ' . __('images are allowed'));
+                        }
+                    }
+                },
+            ],
+        ];
+
+        $request->validate($rules);
+
+        if ($request->hasFile('image')) {
+            $bss = BasicSetting::where('user_id', Auth::id())->first();
+            $filename = uniqid() . '.' . $img->getClientOriginalExtension();
+            $img->move(public_path('assets/front/img/user/footer/'), $filename);
+            $bss = BasicSetting::where('user_id', Auth::id())->first();
+            if (!is_null($bss)) {
+                if ($bss->footer_section_image) {
+                    @unlink(public_path('assets/front/img/user/footer/' . $bss->footer_section_image));
+                }
+                $bss->footer_section_image = $filename;
+                $bss->user_id = Auth::id();
+                $bss->save();
+            } else {
+                $bs = new BasicSetting();
+                $bs->footer_section_image = $filename;
+                $bs->user_id = Auth::id();
+                $bs->save();
+            }
+        }
+        Session::flash('success', __('Updated successfully') . '!');
+        return back();
     }
 }

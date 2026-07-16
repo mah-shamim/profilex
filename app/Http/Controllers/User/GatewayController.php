@@ -15,18 +15,341 @@ class GatewayController extends Controller
 {
     public function index()
     {
-        $data['paypal'] = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'paypal']])->first();
-        $data['stripe'] = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'stripe']])->first();
-        $data['paystack'] = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'paystack']])->first();
-        $data['paytm'] = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'paytm']])->first();
-        $data['flutterwave'] = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'flutterwave']])->first();
-        $data['instamojo'] = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'instamojo']])->first();
-        $data['mollie'] = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'mollie']])->first();
-        $data['razorpay'] = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'razorpay']])->first();
-        $data['mercadopago'] = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'mercadopago']])->first();
-        $data['anet'] = UserPaymentGateway::where([['user_id', Auth::guard('web')->user()->id], ['keyword', 'authorize.net']])->first();
-        // dd($data);
+        $userId = Auth::guard('web')->user()->id;
+        $data['paypal'] = UserPaymentGateway::where([['user_id', $userId], ['keyword', 'paypal']])->first();
+        $data['stripe'] = UserPaymentGateway::where([['user_id', $userId], ['keyword', 'stripe']])->first();
+        $data['paystack'] = UserPaymentGateway::where([['user_id', $userId], ['keyword', 'paystack']])->first();
+        $data['paytm'] = UserPaymentGateway::where([['user_id', $userId], ['keyword', 'paytm']])->first();
+        $data['flutterwave'] = UserPaymentGateway::where([['user_id', $userId], ['keyword', 'flutterwave']])->first();
+        $data['instamojo'] = UserPaymentGateway::where([['user_id', $userId], ['keyword', 'instamojo']])->first();
+        $data['mollie'] = UserPaymentGateway::where([['user_id', $userId], ['keyword', 'mollie']])->first();
+        $data['razorpay'] = UserPaymentGateway::where([['user_id', $userId], ['keyword', 'razorpay']])->first();
+        $data['mercadopago'] = UserPaymentGateway::where([['user_id', $userId], ['keyword', 'mercadopago']])->first();
+        $data['anet'] = UserPaymentGateway::where([['user_id', $userId], ['keyword', 'authorize.net']])->first();
+
+        $data['midtrans'] = UserPaymentGateway::where('user_id', $userId)->where('keyword', 'midtrans')->first();
+        $data['iyzico'] = UserPaymentGateway::where('user_id', $userId)->where('keyword', 'iyzico')->first();
+        $data['perfect_money'] = UserPaymentGateway::where('user_id', $userId)->where('keyword', 'perfect_money')->first();
+
+        $data['paytabs'] = UserPaymentGateway::where('user_id', $userId)->where('keyword', 'paytabs')->first();
+        $data['toyyibpay'] = UserPaymentGateway::where('user_id', $userId)->where('keyword', 'toyyibpay')->first();
+        $data['phonepe'] = UserPaymentGateway::where('user_id', $userId)->where('keyword', 'phonepe')->first();
+        $data['yoco'] = UserPaymentGateway::where('user_id', $userId)->where('keyword', 'yoco')->first();
+        $data['myfatoorah'] = UserPaymentGateway::where('user_id', $userId)->where('keyword', 'myfatoorah')->first();
+        $data['xendit'] = UserPaymentGateway::where('user_id', $userId)->where('keyword', 'xendit')->first();
+
         return view('user.gateways.index', $data);
+    }
+
+    public function updateIyzicoInfo(Request $request)
+    {
+        UserPaymentGateway::query()->updateOrCreate(
+            [
+                'user_id' => Auth::guard('web')->user()->id,
+                'keyword' => 'iyzico'
+            ],
+            $request->except(['_token', 'information', 'keyword']) + [
+                'user_id' => Auth::guard('web')->user()->id,
+                'status' => (int)$request->status,
+                'keyword' => 'iyzico',
+                'name' => 'Iyzico',
+                'type' => 'automatic',
+                'information' => json_encode([
+                    'api_key' => $request->api_key,
+                    'secrect_key' => $request->secrect_key,
+                    'iyzico_mode' => $request->iyzico_mode,
+                    'text' => "Pay via your Iyzico account."
+                ])
+            ]
+        );
+
+        session()->flash('success', __('Updated successfully'));
+
+        return back();
+    }
+
+    public function updateXenditInfo(Request $request)
+    {
+        $rules = [
+            'status' => 'required',
+            'secret_key' => 'required',
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator->errors());
+        }
+
+        UserPaymentGateway::query()->updateOrCreate(
+            [
+                'user_id' => Auth::guard('web')->user()->id,
+                'keyword' => 'xendit'
+            ],
+            $request->except(['_token', 'information', 'keyword']) + [
+                'user_id' => Auth::guard('web')->user()->id,
+                'status' => (int)$request->status,
+                'keyword' => 'xendit',
+                'name' => 'Xendit',
+                'type' => 'automatic',
+                'information' => json_encode([
+                    'secret_key' => $request->secret_key,
+                    'text' => "Pay via your Xendit account."
+                ])
+            ]
+        );
+
+        session()->flash('success', __('Updated successfully'));
+
+        return back();
+    }
+
+        public function updateYocoInfo(Request $request)
+    {
+        $rules = [
+            'status' => 'required',
+            'secret_key' => 'required',
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator->errors());
+        }
+
+        UserPaymentGateway::query()->updateOrCreate(
+            [
+                'user_id' => Auth::guard('web')->user()->id,
+                'keyword' => 'yoco'
+            ],
+            $request->except(['_token', 'information', 'keyword']) + [
+                'user_id' => Auth::guard('web')->user()->id,
+                'status' => (int)$request->status,
+                'keyword' => 'yoco',
+                'name' => 'Yoco',
+                'type' => 'automatic',
+                'information' => json_encode([
+                    'secret_key' => $request->secret_key,
+                    'text' => "Pay via your Yoco account."
+                ])
+            ]
+        );
+
+        session()->flash('success', __('Updated successfully'));
+
+        return back();
+    }
+
+    public function updateMidtransInfo(Request $request)
+    {
+        UserPaymentGateway::query()->updateOrCreate(
+            [
+                'user_id' => Auth::guard('web')->user()->id,
+                'keyword' => 'midtrans'
+            ],
+            $request->except(['_token', 'information', 'keyword']) + [
+                'user_id' => Auth::guard('web')->user()->id,
+                'status' => (int)$request->status,
+                'keyword' => 'midtrans',
+                'name' => 'Midtrans',
+                'type' => 'automatic',
+                'information' => json_encode([
+                    'server_key' => $request->server_key,
+                    'midtrans_mode' => $request->midtrans_mode,
+                    'text' => "Pay via your Midtrans account."
+                ])
+            ]
+        );
+
+        session()->flash('success', __('Updated successfully'));
+        return back();
+    }
+    public function updateMyFatoorahInfo(Request $request)
+    {
+        $rules = [
+            'status' => 'required',
+            'sandbox_status' => 'required',
+            'token' => 'required',
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator->errors());
+        }
+
+        UserPaymentGateway::query()->updateOrCreate(
+            [
+                'user_id' => Auth::guard('web')->user()->id,
+                'keyword' => 'myfatoorah'
+            ],
+            $request->except(['_token', 'information', 'keyword']) + [
+                'user_id' => Auth::guard('web')->user()->id,
+                'status' => (int)$request->status,
+                'keyword' => 'myfatoorah',
+                'name' => 'My Fatoorah',
+                'type' => 'automatic',
+                'information' => json_encode([
+                    'sandbox_status' => $request->sandbox_status,
+                    'token' => $request->token,
+                    'text' => "Pay via your My Fatoorah account."
+                ])
+            ]
+        );
+
+        session()->flash('success', __('Updated successfully'));
+        return back();
+    }
+    public function updatePerfectMoneyInfo(Request $request)
+    {
+        $rules = [
+            'status' => 'required',
+            'perfect_money_wallet_id' => 'required'
+        ];
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator->errors());
+        }
+
+        UserPaymentGateway::query()->updateOrCreate(
+            [
+                'user_id' => Auth::guard('web')->user()->id,
+                'keyword' => 'perfect_money'
+            ],
+            $request->except(['_token', 'information', 'keyword']) + [
+                'user_id' => Auth::guard('web')->user()->id,
+                'status' => (int)$request->status,
+                'keyword' => 'perfect_money',
+                'name' => 'Perfect Money',
+                'type' => 'automatic',
+                'information' => json_encode([
+                    'perfect_money_wallet_id' => $request->perfect_money_wallet_id,
+                    'text' => "Pay via your Perfect Money account."
+                ])
+            ]
+        );
+
+        session()->flash('success', __('Updated successfully'));
+        return back();
+    }
+
+    public function updateToyyibpayInfo(Request $request)
+    {
+        $rules = [
+            'status' => 'required',
+            'sandbox_status' => 'required',
+            'secret_key' => 'required',
+            'category_code' => 'required'
+        ];
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator->errors());
+        }
+
+        UserPaymentGateway::query()->updateOrCreate(
+            [
+                'user_id' => Auth::guard('web')->user()->id,
+                'keyword' => 'toyyibpay'
+            ],
+            $request->except(['_token', 'information', 'keyword']) + [
+                'user_id' => Auth::guard('web')->user()->id,
+                'status' => (int)$request->status,
+                'keyword' => 'toyyibpay',
+                'name' => 'Toyyibpay',
+                'type' => 'automatic',
+                'information' => json_encode([
+                    'sandbox_status' => $request->sandbox_status,
+                    'secret_key' => $request->secret_key,
+                    'category_code' => $request->category_code,
+                    'text' => "Pay via your Toyyibpay account."
+                ])
+            ]
+        );
+
+        session()->flash('success', __('Updated successfully'));
+        return back();
+    }
+    public function updatePhonepeInfo(Request $request)
+    {
+        $rules = [
+            'status' => 'required',
+            'sandbox_status' => 'required',
+            'merchant_id' => 'required',
+            'salt_key' => 'required',
+            'salt_index' => 'required'
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator->errors());
+        }
+
+        UserPaymentGateway::query()->updateOrCreate(
+            [
+                'user_id' => Auth::guard('web')->user()->id,
+                'keyword' => 'phonepe'
+            ],
+            $request->except(['_token', 'information', 'keyword']) + [
+                'user_id' => Auth::guard('web')->user()->id,
+                'status' => (int)$request->status,
+                'keyword' => 'phonepe',
+                'name' => 'Phonepe',
+                'type' => 'automatic',
+                'information' => json_encode([
+                    'merchant_id' => $request->merchant_id,
+                    'sandbox_status' => $request->sandbox_status,
+                    'salt_key' => $request->salt_key,
+                    'salt_index' => $request->salt_index,
+                    'text' => "Pay via your Phonepe account."
+                ])
+            ]
+        );
+
+        session()->flash('success', __('Updated successfully'));
+        return back();
+    }
+    public function updatePaytabsInfo(Request $request)
+    {
+        $rules = [
+            'status' => 'required',
+            'country' => 'required',
+            'server_key' => 'required',
+            'profile_id' => 'required',
+            'api_endpoint' => 'required'
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator->errors());
+        }
+
+        UserPaymentGateway::query()->updateOrCreate(
+            [
+                'user_id' => Auth::guard('web')->user()->id,
+                'keyword' => 'paytabs'
+            ],
+            $request->except(['_token', 'information', 'keyword']) + [
+                'user_id' => Auth::guard('web')->user()->id,
+                'status' => (int)$request->status,
+                'keyword' => 'paytabs',
+                'name' => 'Paytabs',
+                'type' => 'automatic',
+                'information' => json_encode([
+                    'server_key' => $request->server_key,
+                    'profile_id' => $request->profile_id,
+                    'api_endpoint' => $request->api_endpoint,
+                    'country' => $request->country,
+                    'text' => "Pay via your Paytabs account."
+                ])
+            ]
+        );
+
+        session()->flash('success', __('Updated successfully'));
+        return back();
     }
 
     public function paypalUpdate(Request $request)
@@ -40,7 +363,7 @@ class GatewayController extends Controller
                 'keyword' => 'paypal'
             ],
             [
-                'information' => json_encode([]) 
+                'information' => json_encode([])
             ]
         );
 
@@ -72,7 +395,7 @@ class GatewayController extends Controller
                 'keyword' => 'stripe'
             ],
             [
-                'information' => json_encode([]) 
+                'information' => json_encode([])
             ]
         );
 
@@ -103,7 +426,7 @@ class GatewayController extends Controller
                 'keyword' => 'paystack'
             ],
             [
-                'information' => json_encode([]) 
+                'information' => json_encode([])
             ]
         );
         $paystack->status = $request->status;
@@ -133,7 +456,7 @@ class GatewayController extends Controller
                 'keyword' => 'paytm'
             ],
             [
-                'information' => json_encode([]) 
+                'information' => json_encode([])
             ]
         );
         $paytm->status = $request->status;
@@ -167,7 +490,7 @@ class GatewayController extends Controller
                 'keyword' => 'flutterwave'
             ],
             [
-                'information' => json_encode([]) 
+                'information' => json_encode([])
             ]
         );
         $flutterwave->status = $request->status;
@@ -197,7 +520,7 @@ class GatewayController extends Controller
                 'keyword' => 'instamojo'
             ],
             [
-                'information' => json_encode([]) 
+                'information' => json_encode([])
             ]
         );
         $instamojo->status = $request->status;
@@ -229,7 +552,7 @@ class GatewayController extends Controller
                 'keyword' => 'mollie'
             ],
             [
-                'information' => json_encode([]) 
+                'information' => json_encode([])
             ]
         );
         $mollie->status = $request->status;
@@ -263,7 +586,7 @@ class GatewayController extends Controller
                 'keyword' => 'razorpay'
             ],
             [
-                'information' => json_encode([]) 
+                'information' => json_encode([])
             ]
         );
         $razorpay->status = $request->status;
@@ -293,7 +616,7 @@ class GatewayController extends Controller
                 'keyword' => 'authorize.net'
             ],
             [
-                'information' => json_encode([]) 
+                'information' => json_encode([])
             ]
         );
         $anet->status = $request->status;
@@ -325,7 +648,7 @@ class GatewayController extends Controller
                 'keyword' => 'mercadopago'
             ],
             [
-                'information' => json_encode([]) 
+                'information' => json_encode([])
             ]
         );
         $mercadopago->status = $request->status;

@@ -1,24 +1,29 @@
 .rtl {
     direction: rtl !important;
 }
-.wrapper .pignose-calendar .icon-arrow-left, .wrapper .pignose-calendar .icon-arrow-right{
+
+.wrapper .pignose-calendar .icon-arrow-left,
+.wrapper .pignose-calendar .icon-arrow-right {
     font-family: 'Font Awesome 5 Solid' !important;
 }
 
-.wrapper .pignose-calendar .icon-arrow-right:before{
+.wrapper .pignose-calendar .icon-arrow-right:before {
     content: '\f054' !important;
 }
-.wrapper .pignose-calendar .icon-arrow-left:before{
+
+.wrapper .pignose-calendar .icon-arrow-left:before {
     content: '\f053' !important;
 }
-.logo-header .nav-toggle .btn-toggle{
+
+.logo-header .nav-toggle .btn-toggle {
     color: #575962 !important;
 }
-body[data-background-color=dark] .logo-header .nav-toggle .btn-toggle{
+
+body[data-background-color=dark] .logo-header .nav-toggle .btn-toggle {
     color: #fff !important;
 }
 
-.menu-builder-list .list-group-item{
+.menu-builder-list .list-group-item {
     align-items: center;
     gap: 10px;
 }
@@ -138,40 +143,70 @@ ul.ui-timepicker-viewport {
     color: #fff !important;
 }
 
-  .pignose-calendar .pignose-calendar-header div.pignose-calendar-week {
-      color: #000000 !important;
-      /* Set the color of the text in the weekend cells */
-  }
+.pignose-calendar .pignose-calendar-header div.pignose-calendar-week {
+    color: #000000 !important;
+    /* Set the color of the text in the weekend cells */
+}
 
- .pignose-calendar .pignose-calendar-body .pignose-calendar-row .pignose-calendar-unit-date a {
-     color: #49c4d0;
-     /* Set the color of the text in the weekend cells */
- }
+.pignose-calendar .pignose-calendar-body .pignose-calendar-row .pignose-calendar-unit-date a {
+    color: #49c4d0;
+    /* Set the color of the text in the weekend cells */
+}
 
-  .pignose-calendar .pignose-calendar-body .pignose-calendar-row .pignose-calendar-unit-date.pignose-calendar-unit-first-active a {
-      color: #ffffff;
-      /* Set the color of the text in the weekend cells */
-  }
+.pignose-calendar .pignose-calendar-body .pignose-calendar-row .pignose-calendar-unit-date.pignose-calendar-unit-first-active a {
+    color: #ffffff;
+    /* Set the color of the text in the weekend cells */
+}
 
-  .pignose-calendar.pignose-calendar-dark .pignose-calendar-body .pignose-calendar-row .pignose-calendar-unit.pignose-calendar-unit-sun a {
-      color: #51cfd2 !important;
-  }
-  
-  .pignose-calendar.pignose-calendar-dark .pignose-calendar-body .pignose-calendar-row .pignose-calendar-unit.pignose-calendar-unit-disabled a {
+.pignose-calendar.pignose-calendar-dark .pignose-calendar-body .pignose-calendar-row .pignose-calendar-unit.pignose-calendar-unit-sun a {
+    color: #51cfd2 !important;
+}
+
+.pignose-calendar.pignose-calendar-dark .pignose-calendar-body .pignose-calendar-row .pignose-calendar-unit.pignose-calendar-unit-disabled a {
     color: #868e8f !important;
 }
 
-  .pignose-calendar .pignose-calendar-body .pignose-calendar-row .pignose-calendar-unit-date.pignose-calendar-unit-disabled:not(.pignose-calendar-unit-disabled-range) a {
-      color: #ff6060 !important;
-      /* Set the color of the text in the weekend cells */
-  }
+.pignose-calendar .pignose-calendar-body .pignose-calendar-row .pignose-calendar-unit-date.pignose-calendar-unit-disabled:not(.pignose-calendar-unit-disabled-range) a {
+    color: #ff6060 !important;
+    /* Set the color of the text in the weekend cells */
+}
 
 
 .select2-container {
     width: 100% !important;
 }
+
 .select2-container--default .select2-selection--multiple,
 .select2-container--default.select2-container--focus .select2-selection--multiple {
     border-color: #ced4da !important;
 }
 
+.show-image-div {
+    max-width: 200px;
+    position: relative;
+}
+
+.show-image-div img {
+    width: 100%;
+}
+
+.show-image-div button.image-cross-btn {
+    position: absolute;
+    right: -8px;
+    top: -9px;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #ff4d4d;
+    color: #fff;
+    cursor: pointer;
+}
+#myEditor .list-group-item div{
+    overflow: inherit !important;
+}
+.list-group .list-group-item{
+    display: block;
+}

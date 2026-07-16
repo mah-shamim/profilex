@@ -1,4 +1,9 @@
 @extends("user.$folder.layout")
+@section('styles')
+    @if (isset($css_file) && ($userBs->theme == 9 || $userBs->theme == 10 || $userBs->theme == 11 || $userBs->theme == 12))
+        <link rel="stylesheet" href="{{ $css_file }}">
+    @endif
+@endsection
 @section('tab-title')
 {{ $keywords['Change_Password'] ?? __('Change Password') }}
 @endsection
@@ -10,18 +15,18 @@
 @endsection
 
 @section('content')
-@if ($userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8)
+@if ($userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8 || $userBs->theme == 9 || $userBs->theme == 10 || $userBs->theme == 11 || $userBs->theme == 12)
 <!--====== Breadcrumbs Start ======-->
 <section class="breadcrumbs-section">
     <div class="container">
         <div class="row align-items-center justify-content-center">
             <div class="col-lg-10">
                 <div class="page-title">
-                    <h1>{{ $keywords['Appointment'] ?? 'Appointment' }}</h1>
+                    <h1>{{ $keywords['Change_Password'] ?? __('Change Password') }}</h1>
                     <ul class="breadcrumbs-link">
                         <li><a href="{{ route('front.user.detail.view', getParam()) }}">{{ $keywords['Home'] ?? 'Home' }}</a>
                         </li>
-                        <li class="">{{ $keywords['Appointment'] ?? 'Appointment' }}</li>
+                        <li class="">{{ $keywords['Change_Password'] ?? __('Change Password') }}</li>
                     </ul>
                 </div>
             </div>

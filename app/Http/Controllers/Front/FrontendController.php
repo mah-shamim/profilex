@@ -22,29 +22,32 @@ use App\Models\Bcategory;
 use App\Models\Subscriber;
 use App\Models\Testimonial;
 use App\Models\User\UserCv;
+use App\Models\User\Gallery;
+use App\Models\User\UserDay;
 use Illuminate\Http\Request;
 use App\Models\BasicExtended;
 use App\Models\User\Category;
+use App\Models\BasicSetting as BS;
 use App\Models\OfflineGateway;
 use App\Models\PaymentGateway;
 use App\Models\User\FormInput;
 use App\Models\User\UserVcard;
+use App\Models\BasicExtended as BE;
 use App\Http\Helpers\MegaMailer;
 use App\Models\User\UserHoliday;
+use App\Models\User\WorkProcess;
 use App\Models\User\HomePageText;
 use App\Models\User\UserTimeSlot;
 use JeroenDesloovere\VCard\VCard;
-use App\Models\BasicSetting as BS;
 use PHPMailer\PHPMailer\PHPMailer;
-use App\Models\BasicExtended as BE;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User\UserCustomDomain;
 use App\Models\User\AppointmentBooking;
+use App\Models\User\Feature as UserFeature;
 use Illuminate\Support\Facades\Session;
-use App\Http\Helpers\UserPermissionHelper;
 use App\Models\User\Language as UserLanguage;
-use App\Models\User\UserDay;
+use App\Http\Helpers\UserPermissionHelper;
 use App\Models\User\UserOfflinePaymentGateway;
 
 class FrontendController extends Controller
@@ -129,6 +132,125 @@ class FrontendController extends Controller
         $allPfeatures = $be->package_features ? $be->package_features : "[]";
         $data['allPfeatures'] = json_decode($allPfeatures, true);
         return view('front.index', $data);
+    }
+
+    public function userGallery($domain)
+    {
+        $user = getUser();
+        if (session()->has('user_lang')) {
+            $userCurrentLang = UserLanguage::where('code', session()->get('user_lang'))->where('user_id', $user->id)->first();
+
+            if (empty($userCurrentLang)) {
+                $userCurrentLang = UserLanguage::where('is_default', 1)->where('user_id', $user->id)->first();
+                session()->put('user_lang', $userCurrentLang->code);
+            }
+        } else {
+
+            $userCurrentLang = UserLanguage::where('is_default', 1)->where('user_id', $user->id)->first();
+        }
+
+        $data['galleries'] = Gallery::where([['language_id', $userCurrentLang->id], ['user_id', $user->id]])
+            ->orderBy('serial_number', 'ASC')
+            ->get();
+
+        $user = getUser();
+        $ubs = User\BasicSetting::where('user_id', $user->id)->firstOrFail();
+
+        if ($ubs->theme == 9) {
+            $data['folder'] = "profile1.theme9";
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 10) {
+            $data['folder'] = "profile1.theme10";
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 11) {
+             $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = "profile1.theme11";
+        } elseif ($ubs->theme == 12) {
+            $data['folder'] = "profile1.theme12";
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } else {
+            $data['folder'] = "profile1.theme9";
+        }
+        return view('user.profile.gallery', $data);
+    }
+
+    public function templates()
+    {
+        $currentLang = null;
+
+        if (session()->has('lang')) {
+            $currentLang = Language::where('code', session()->get('lang'))->first();
+        }
+
+        // If $lang is still null, fallback to the default language
+        if (is_null($currentLang)) {
+            $currentLang = Language::where('is_default', 1)->first();
+        }
+        $lang_id = $currentLang->id;
+
+        $data['seo'] = Seo::where('language_id', $lang_id)->first();
+
+
+        $data['templates'] = User::where([
+            ['preview_template', 1],
+            ['status', 1],
+            ['online_status', 1]
+        ])
+            ->whereHas('memberships', function ($q) {
+                $q->where('status', '=', 1)
+                    ->where('start_date', '<=', Carbon::now()->format('Y-m-d'))
+                    ->where('expire_date', '>=', Carbon::now()->format('Y-m-d'));
+            })->orderBy('template_serial_number', 'ASC')->get();
+
+
+        return view('front.templates', $data);
+    }
+
+    public function cvtemplates()
+    {
+        $currentLang = null;
+
+        if (session()->has('lang')) {
+            $currentLang = Language::where('code', session()->get('lang'))->first();
+        }
+
+        // If $lang is still null, fallback to the default language
+        if (is_null($currentLang)) {
+            $currentLang = Language::where('is_default', 1)->first();
+        }
+        $lang_id = $currentLang->id;
+
+        $data['seo'] = Seo::where('language_id', $lang_id)->first();
+
+        $data['cvs'] = UserCv::where('status', '1')
+            ->where('preview_template_status', '1')
+            ->orderBy('preview_template_serial_number', 'ASC')
+            ->get();
+
+        return view('front.cv', $data);
+    }
+
+    public function vcards()
+    {
+        $currentLang = null;
+
+        if (session()->has('lang')) {
+            $currentLang = Language::where('code', session()->get('lang'))->first();
+        }
+
+        // If $lang is still null, fallback to the default language
+        if (is_null($currentLang)) {
+            $currentLang = Language::where('is_default', 1)->first();
+        }
+        $lang_id = $currentLang->id;
+
+        $data['seo'] = Seo::where('language_id', $lang_id)->first();
+
+        $data['vcards'] = UserVcard::where('status', '1')->where('preview_template_status', '1')
+            ->orderBy('preview_template_serial_number', 'ASC')
+            ->get();
+
+        return view('front.vcards', $data);
     }
 
     public function subscribe(Request $request)
@@ -451,7 +573,12 @@ class FrontendController extends Controller
             ['user_id', $user->id],
             ['language_id', $userCurrentLang->id]
         ])->first();
-        $data['portfolios'] = $user->portfolios()->where('language_id', $userCurrentLang->id)->where('featured', 1)->orderBy('serial_number', 'ASC')->get() ?? collect([]);
+        $data['portfolios'] = $user->portfolios()
+            ->where('language_id', $userCurrentLang->id)
+            ->where('featured', 1)
+            ->orderBy('serial_number', 'ASC')
+            ->get() ?? collect([]);
+
         $data['portfolio_categories'] = $user->portfolioCategories()
             ->whereHas('portfolios', function ($q) {
                 $q->where('featured', 1);
@@ -465,11 +592,7 @@ class FrontendController extends Controller
             ->orderBy('serial_number', 'ASC')
             ->get() ?? collect([]);
         $data['testimonials'] = $user->testimonials()->where('lang_id', $userCurrentLang->id)->orderBy('serial_number', 'ASC')->get() ?? collect([]);
-        $data['blogs'] = $user->blogs()
-            ->where('language_id', $userCurrentLang->id)
-            ->latest()
-            ->take(3)
-            ->get() ?? collect([]);
+
 
         $data['job_experiences'] = $user->job_experiences()
             ->where('lang_id', $userCurrentLang->id)
@@ -485,25 +608,68 @@ class FrontendController extends Controller
 
         $ubs = User\BasicSetting::select('theme')->where('user_id', $user->id)->firstOrFail();
 
-        if ($ubs->theme == 1) {
-            return view('user.profile1.index', $data);
-        } elseif ($ubs->theme == 2) {
-            return view('user.profile1.index2', $data);
-        } elseif ($ubs->theme == 3) {
-            return view('user.profile1.theme3.index', $data);
-        } elseif ($ubs->theme == 4) {
-            return view('user.profile1.theme4.index', $data);
-        } elseif ($ubs->theme == 5) {
-            return view('user.profile1.theme5.index', $data);
-        } elseif ($ubs->theme == 6) {
-            return view('user.profile1.theme6.index', $data);
-        } elseif ($ubs->theme == 7) {
-            return view('user.profile1.theme7.index', $data);
-        } elseif ($ubs->theme == 8) {
-            return view('user.profile1.theme8.index', $data);
-        } else {
-            return view('user.profile.profile', $data);
+        $data['workprocess'] = WorkProcess::where('user_id', $user->id)
+            ->where('language_id', $userCurrentLang->id)
+            ->get();
+        $data['categories'] = Category::where([
+            ['user_id', $user->id],
+            ['language_id', $userCurrentLang->id]
+        ])
+            ->where('is_featured', 1)
+            ->latest()
+            ->get();
+
+        if ($ubs->theme == 10 || $ubs->theme == 11 || $ubs->theme == 12) {
+            $data['features'] = UserFeature::where([['language_id', $userCurrentLang->id], ['user_id', $user->id]])
+                ->orderBy('serial_number', 'ASC')
+                ->get();
+            $data['inputs'] = FormInput::where('user_id', $user->id)->where('category_id', null)->get();
         }
+
+        if ($ubs->theme != 12) {
+            $data['blogs'] = $user->blogs()
+                ->where('language_id', $userCurrentLang->id)
+                ->orderBy('serial_number', 'asc')
+                ->take(3)
+                ->get() ?? collect([]);
+        } else {
+            $data['blogs'] = $user->blogs()
+                ->where('language_id', $userCurrentLang->id)
+                ->orderBy('serial_number', 'asc')
+                ->take(4)
+                ->get() ?? collect([]);
+        }
+
+        if ($ubs->theme == 12) {
+            $data['time_slots'] = UserTimeSlot::where('user_id', $user->id)
+                ->get();
+            $data['user_days'] = UserDay::where('user_id', $user->id)
+                ->get();
+        }
+        if ($ubs->theme == 11) {
+            $data['galleries'] = Gallery::where([['language_id', $userCurrentLang->id], ['user_id', $user->id]])
+                ->orderBy('serial_number', 'ASC')
+                ->get();
+        }
+
+        $themes = [
+            1 => 'user.profile1.index',
+            2 => 'user.profile1.index2',
+            3 => 'user.profile1.theme3.index',
+            4 => 'user.profile1.theme4.index',
+            5 => 'user.profile1.theme5.index',
+            6 => 'user.profile1.theme6.index',
+            7 => 'user.profile1.theme7.index',
+            8 => 'user.profile1.theme8.index',
+            9 => 'user.profile1.theme9.index',
+            10 => 'user.profile1.theme10.index',
+            11 => 'user.profile1.theme11.index',
+            12 => 'user.profile1.theme12.index',
+        ];
+
+        $view = $themes[$ubs->theme] ?? 'user.profile.profile';
+
+        return view($view, $data);
     }
 
     public function userAbout($domain)
@@ -540,7 +706,7 @@ class FrontendController extends Controller
         $offline = OfflineGateway::where('name', $request->name)
             ->select('short_description', 'instructions', 'is_receipt')
             ->first();
-            // dd($offline);
+        // dd($offline);
         return response()->json([
             'description' => $offline->short_description,
             'instructions' => $offline->instructions,
@@ -684,22 +850,26 @@ class FrontendController extends Controller
             ->get();
 
         $ubs = User\BasicSetting::select('theme')->where('user_id', $user->id)->firstOrFail();
-        if ($ubs->theme == 1) {
-            return view('user.profile1.services', $data);
-        } elseif ($ubs->theme == 2) {
-            return view('user.profile1.services2', $data);
-        } elseif ($ubs->theme == 3) {
-            return view('user.profile1.theme3.services', $data);
-        } elseif ($ubs->theme == 4) {
-            return view('user.profile1.theme4.services', $data);
-        } elseif ($ubs->theme == 5) {
-            return view('user.profile1.theme5.services', $data);
-        } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
-            $data['layout'] = 'theme' . $ubs->theme;
-            return view('user.profile1.theme6-8.services', $data);
-        } else {
-            return view('user.profile.services', $data);
-        }
+        $data['layout'] = 'theme' . $ubs->theme;
+
+
+        $themes = [
+            1 => 'user.profile1.services',
+            2 => 'user.profile1.services2',
+            3 => 'user.profile1.theme3.services',
+            4 => 'user.profile1.theme4.services',
+            5 => 'user.profile1.theme5.services',
+            6 => 'user.profile1.theme6-8.services',
+            7 => 'user.profile1.theme6-8.services',
+            8 => 'user.profile1.theme6-8.services',
+            9 => 'user.profile1.theme9.services',
+            10 => 'user.profile1.theme10.services',
+            11 => 'user.profile1.theme11.services',
+            12 => 'user.profile1.theme12.services',
+        ];
+
+        $view = $themes[$ubs->theme] ?? 'user.profile.services';
+        return view($view, $data);
     }
 
     public function userServiceDetail($domain, $slug, $id)
@@ -717,8 +887,20 @@ class FrontendController extends Controller
         } elseif ($ubs->theme == 5) {
             $data['folder'] = "profile1.theme5";
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
-            $data['layout'] = 'theme' . $ubs->theme;
-            return view('user.profile1.theme6-8.service-details', $data);
+            $data['folder'] = "profile1.theme9";
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 9) {
+            $data['folder'] = "profile1.theme9";
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 10) {
+            $data['folder'] = "profile1.theme10";
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 11) {
+            $data['folder'] = "profile1.theme11";
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 12) {
+            $data['folder'] = "profile1.theme12";
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
         } else {
             $data['folder'] = "profile";
         }
@@ -763,6 +945,9 @@ class FrontendController extends Controller
 
         return view('user.profile1.theme3.experience', $data);
     }
+
+
+
 
     public function userTestimonial($domain)
     {
@@ -852,22 +1037,29 @@ class FrontendController extends Controller
             ->count();
 
         $ubs = User\BasicSetting::select('theme')->where('user_id', $user->id)->firstOrFail();
-        if ($ubs->theme == 1) {
-            return view('user.profile1.blogs', $data);
-        } elseif ($ubs->theme == 2) {
-            return view('user.profile1.blogs2', $data);
-        } elseif ($ubs->theme == 3) {
-            return view('user.profile1.theme3.blogs', $data);
-        } elseif ($ubs->theme == 4) {
-            return view('user.profile1.theme4.blogs', $data);
-        } elseif ($ubs->theme == 5) {
-            return view('user.profile1.theme5.blogs', $data);
-        } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
-            $data['layout'] = 'theme' . $ubs->theme;
-            return view('user.profile1.theme6-8.blogs', $data);
-        } else {
-            return view('user.profile.blogs', $data);
-        }
+
+
+        // Blogs views
+        $blogThemes = [
+            1 => 'user.profile1.blogs',
+            2 => 'user.profile1.blogs2',
+            3 => 'user.profile1.theme3.blogs',
+            4 => 'user.profile1.theme4.blogs',
+            5 => 'user.profile1.theme5.blogs',
+            6 => 'user.profile1.theme6-8.blogs',
+            7 => 'user.profile1.theme6-8.blogs',
+            8 => 'user.profile1.theme6-8.blogs',
+            9 => 'user.profile1.theme9.blogs',
+            10 => 'user.profile1.theme10.blogs',
+            11 => 'user.profile1.theme11.blogs',
+            12 => 'user.profile1.theme12.blogs',
+        ];
+
+        $data['layout'] = in_array($ubs->theme, [6, 7, 8]) ? 'theme' . $ubs->theme : null;
+        $blogView = $blogThemes[$ubs->theme] ?? 'user.profile.blogs';
+
+        // Return blogs view
+        return view($blogView, $data);
     }
 
 
@@ -916,6 +1108,25 @@ class FrontendController extends Controller
             $data['folder'] = "profile1.theme5";
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['folder'] = 'profile1.theme' . $ubs->theme;
+        } elseif ($ubs->theme == 9) {
+            $data['folder'] = 'profile1.theme9';
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 10) {
+            $data['folder'] = 'profile1.theme10';
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 11) {
+            $data['folder'] = 'profile1.theme11';
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            if ($ubs->appointment_category == 1) {
+                $data['categories'] = Category::where([
+                    ['user_id', $id],
+                    ['language_id', $userCurrentLang->id]
+                ])->get();
+                return view('user.profile1.theme11.appointment', $data);
+            }
+        } elseif ($ubs->theme == 12) {
+            $data['folder'] = 'profile1.theme12';
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
         } else {
             $data['folder'] = "profile";
         }
@@ -957,6 +1168,18 @@ class FrontendController extends Controller
             $data['folder'] = 'profile1.theme' . $ubs->theme;
         } elseif ($ubs->theme == 5) {
             $data['folder'] = "profile1.theme5";
+        } elseif ($ubs->theme == 9) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme9';
+        } elseif ($ubs->theme == 10) {
+            $data['folder'] = 'profile1.theme10';
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 11) {
+            $data['folder'] = 'profile1.theme11';
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 12) {
+            $data['folder'] = 'profile1.theme12';
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
         } else {
             $data['folder'] = "profile";
         }
@@ -1113,6 +1336,18 @@ class FrontendController extends Controller
             $data['folder'] = "profile1.theme5";
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['folder'] = 'profile1.theme' . $ubs->theme;
+        } elseif ($ubs->theme == 10) {
+            $data['folder'] = 'profile1.theme10';
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 9) {
+            $data['folder'] = 'profile1.theme9';
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 11) {
+            $data['folder'] = 'profile1.theme11';
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 12) {
+            $data['folder'] = 'profile1.theme12';
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
         } else {
             $data['folder'] = "profile";
         }
@@ -1201,6 +1436,18 @@ class FrontendController extends Controller
             $data['folder'] = "profile1.theme5";
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['folder'] = 'profile1.theme' . $ubs->theme;
+        } elseif ($ubs->theme == 9) {
+            $data['folder'] = "profile1.theme9";
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 10) {
+            $data['folder'] = "profile1.theme10";
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 11) {
+            $data['folder'] = "profile1.theme11";
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+        } elseif ($ubs->theme == 12) {
+            $data['folder'] = "profile1.theme12";
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
         } else {
             $data['folder'] = "profile";
         }
@@ -1256,6 +1503,14 @@ class FrontendController extends Controller
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['layout'] = 'theme' . $ubs->theme;
             return view('user.profile1.theme6-8.portfolios', $data);
+        } elseif ($ubs->theme == 9) {
+            return view('user.profile1.theme9.portfolios', $data);
+        } elseif ($ubs->theme == 10) {
+            return view('user.profile1.theme10.portfolios', $data);
+        } elseif ($ubs->theme == 11) {
+            return view('user.profile1.theme11.portfolios', $data);
+        } elseif ($ubs->theme == 12) {
+            return view('user.profile1.theme12.portfolios', $data);
         } else {
             return view('user.profile.portfolios', $data);
         }
@@ -1299,6 +1554,18 @@ class FrontendController extends Controller
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['layout'] = 'theme' . $ubs->theme;
             return view('user.profile1.theme6-8.portfolio-details', $data);
+        } elseif ($ubs->theme == 9) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme9';
+        } elseif ($ubs->theme == 10) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme10';
+        }elseif ($ubs->theme == 11) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = "profile1.theme11";
+        } elseif ($ubs->theme == 12) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = "profile1.theme12";
         } else {
             $data['folder'] = "profile";
         }
@@ -1332,8 +1599,9 @@ class FrontendController extends Controller
 
         if ($ubs->theme == 3) {
             return view('user.profile1.theme3.contact', $data);
-        } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
+        } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8 || $ubs->theme == 9 || $ubs->theme == 10 || $ubs->theme == 11 || $ubs->theme == 12) {
             $data['layout'] = 'theme' . $ubs->theme;
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
             return view('user.profile1.theme6-8.contact', $data);
         } else {
             return view('errors.404');
@@ -1350,7 +1618,7 @@ class FrontendController extends Controller
     {
         session()->put('user_lang', $request->code);
         app()->setlocale($request->code);
-        return redirect()->route('front.user.detail.view', $domain);
+        return redirect()->back();
     }
 
     public function vcard($domain, $id)

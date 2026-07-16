@@ -58,7 +58,7 @@
     // } else {
     //     $baseColor = '';
     // }
-    
+
     $holidays = App\Models\User\UserHoliday::where('user_id', $user->id)
         ->pluck('date')
         ->toArray();
@@ -182,7 +182,7 @@
                     in_array('Blog', $packagePermissions))
               <li class="nav-item @if (request()->routeIs('front.user.blogs') || request()->routeIs('front.user.blog.detail')) active @endif">
                 <a href="{{ route('front.user.blogs', getParam()) }}" class="nav-link">
-                  {{ $keywords['Blogs'] ?? 'Blogs' }}
+                  {{ $keywords['Blog'] ?? 'Blog' }}
                 </a>
               </li>
             @endif

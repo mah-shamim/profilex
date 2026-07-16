@@ -1160,5 +1160,18 @@
     "maintenance_msg": "maintenance message",
     "maintenance_img": "maintenance image",
     "cookie_alert_btn_text": "cookie alert button text",
-    "role_id": "role_id"
+    "role_id": "role_id",
+    "Preview": "Preview",
+    "vCard Name": "vCard Name",
+    "vCards": "vCards",
+    "Users vCards": "User vCards",
+    "vCard URLs": "vCard URLs",
+    "Subdomain Based URL": "Subdomain Based URL",
+    "Domain Based URL": "Domain Based URL",
+    "Edit Template": "Edit Template",
+    "Gallery": "Gallery",
+    "Theme 9": "Theme 9",
+    "Theme 10": "Theme 10",
+    "Theme 11": "Theme 11",
+    "Theme 12": "Theme 12"
 }

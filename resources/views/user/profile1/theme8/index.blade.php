@@ -172,9 +172,10 @@
             <div class="container">
                 <div class="section-heading text-center mb-50">
                     <div class="tagline">
-                        {{ !empty($home_text->experience_title) ? $home_text->experience_title : $keywords['My Resume'] }}</div>
+                        {{ !empty($home_text->experience_title) ? $home_text->experience_title : $keywords['My Resume'] }}
+                    </div>
                     <h2 class="title">
-                        {{ !empty($home_text->experience_subtitle) ? $home_text->experience_subtitle :  $keywords['Experience'] }}
+                        {{ !empty($home_text->experience_subtitle) ? $home_text->experience_subtitle : $keywords['Experience'] }}
                     </h2>
                 </div>
                 <div class="resume-wrapper">
@@ -352,7 +353,8 @@
                 <div class="section-heading text-center mb-20">
                     <span
                         class="tagline">{{ !empty($home_text->blog_title) ? $home_text->blog_title : $keywords['Blogs'] }}</span>
-                    <h2 class="title">{{ !empty($home_text->blog_subtitle) ? $home_text->blog_subtitle : $keywords['Blogs'] }}
+                    <h2 class="title">
+                        {{ !empty($home_text->blog_subtitle) ? $home_text->blog_subtitle : $keywords['Blogs'] }}
                     </h2>
                 </div>
                 <div class="row justify-content-center latest-blog-loop">
@@ -399,7 +401,8 @@
                 <span
                     class="tagline">{{ !empty($home_text->contact_title) ? $home_text->contact_title : $keywords['Get in touch'] }}</span>
                 <h2 class="title">
-                    {{ !empty($home_text->contact_subtitle) ? $home_text->contact_subtitle : $keywords['Get in touch'] }}</h2>
+                    {{ !empty($home_text->contact_subtitle) ? $home_text->contact_subtitle : $keywords['Get in touch'] }}
+                </h2>
             </div>
             <div class="contact-form">
                 <form action="{{ route('front.contact.message', [getParam()]) }}" enctype="multipart/form-data"

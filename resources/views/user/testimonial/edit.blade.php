@@ -65,8 +65,7 @@
                                     <div class="col-lg-12">
                                         <div class="form-group">
                                             <div class="col-12 mb-2">
-                                                <label
-                                                    for="image"><strong>{{ __('Image') }}*</strong></label>
+                                                <label for="image"><strong>{{ __('Image') }}*</strong></label>
                                             </div>
                                             <div class="col-md-12 showImage mb-3">
                                                 <img src="{{ $testimonial->image ? asset('assets/front/img/user/testimonials/' . $testimonial->image) : asset('assets/admin/img/noimage.jpg') }}"
@@ -80,31 +79,46 @@
                                 <div class="form-group">
                                     <label for="">{{ __('Name') }}*</label>
                                     <input type="text" class="form-control" name="name"
-                                        value="{{ $testimonial->name }}"
-                                        placeholder="{{ __('Enter name') }}">
+                                        value="{{ $testimonial->name }}" placeholder="{{ __('Enter name') }}">
                                     <p id="errname" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
                                     <label for="">{{ __('Occupation') }}</label>
                                     <input type="text" class="form-control" name="occupation"
-                                        value="{{ $testimonial->occupation }}"
-                                        placeholder="{{ __('Enter occupation') }}">
+                                        value="{{ $testimonial->occupation }}" placeholder="{{ __('Enter occupation') }}">
                                     <p id="erroccupation" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
                                     <label for="">{{ __('Feedback') }} **</label>
-                                    <textarea class="form-control" name="content" rows="5"
-                                        placeholder="{{  __('Enter Feedback') }}">{{ replaceBaseUrl($testimonial->content) }}</textarea>
+                                    <textarea class="form-control" name="content" rows="5" placeholder="{{ __('Enter Feedback') }}">{{ replaceBaseUrl($testimonial->content) }}</textarea>
                                     <p id="errcontent" class="mb-0 text-danger em"></p>
                                 </div>
+                                @if ($userBs->theme == 11)
+                                    <div class="form-group">
+                                        <label for="">{{ __('Video Url') }}</label>
+                                        <input type="url" class="form-control" name="video_url"
+                                            placeholder="{{ __('Enter video url') }}"
+                                            value="{{ $testimonial->video_url }}">
+                                        <p id="errvideo_url" class="mb-0 text-danger em"></p>
+                                    </div>
+                                @endif
+                                @if ($userBs->theme == 12)
+                                    <div class="form-group">
+                                        <label for="">{{ __('Rate') }}**</label>
+                                        <input type="url" class="form-control" name="rate"
+                                            placeholder="{{ __('Enter rating') }}" value="{{ $testimonial->rate }}">
+                                        <p id="errrate" class="mb-0 text-danger em"></p>
+                                    </div>
+                                @endif
                                 <div class="form-group">
                                     <label for="">{{ __('Serial Number') }}
                                         **</label>
                                     <input type="number" class="form-control ltr" name="serial_number"
-                                        value="{{ $testimonial->serial_number }}" placeholder="{{ __('Enter Serial Number') }}">
+                                        value="{{ $testimonial->serial_number }}"
+                                        placeholder="{{ __('Enter Serial Number') }}">
                                     <p id="errserial_number" class="mb-0 text-danger em"></p>
                                     <p class="text-warning">
-                                        <small>{{__('The higher the serial number is, the later the testimonial will be shown') }}.</small>
+                                        <small>{{ __('The higher the serial number is, the later the testimonial will be shown') }}.</small>
                                     </p>
                                 </div>
                             </form>

@@ -1,5 +1,5 @@
 <div class="sidebar-widget-area">
-    
+
     <div class="widget search-widget mb-40">
         <h4 class="widget-title">{{ $keywords['Search_Here'] ?? 'Search Here' }}</h4>
         <form action="{{ route('front.user.blogs', getParam()) }}">

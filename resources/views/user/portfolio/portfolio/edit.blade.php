@@ -60,8 +60,7 @@
 
                             {{-- Slider images upload start --}}
                             <div class="px-2">
-                                <label for=""
-                                    class="mb-2"><strong>{{ __('Slider Images') }}
+                                <label for="" class="mb-2"><strong>{{ __('Slider Images') }}
                                         **</strong></label>
                                 <div class="row">
                                     <div class="col-12">
@@ -86,8 +85,7 @@
                                     <div class="col-lg-12">
                                         <div class="form-group">
                                             <div class="col-12 mb-2">
-                                                <label
-                                                    for="image"><strong>{{ __('Image') }}</strong></label>
+                                                <label for="image"><strong>{{ __('Image') }}</strong></label>
                                             </div>
                                             <div class="col-md-12 showImage mb-3">
                                                 <img src="{{ isset($portfolio->image) ? asset('assets/front/img/user/portfolios/' . $portfolio->image) : asset('assets/admin/img/noimage.jpg') }}"
@@ -101,8 +99,7 @@
                                 <div class="form-group">
                                     <label for="">{{ __('Title') }} **</label>
                                     <input type="text" class="form-control" name="title"
-                                        value="{{ $portfolio->title }}"
-                                        placeholder="{{ __('Enter title') }}">
+                                        value="{{ $portfolio->title }}" placeholder="{{ __('Enter title') }}">
                                     <p id="errtitle" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
@@ -120,8 +117,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="">{{ __('Content') }} **</label>
-                                    <textarea class="form-control summernote" name="content" data-height="300"
-                                        placeholder="{{  __('Enter content') }}">{{ replaceBaseUrl($portfolio->content) }}</textarea>
+                                    <textarea class="form-control summernote" name="content" data-height="300" placeholder="{{ __('Enter content') }}">{{ replaceBaseUrl($portfolio->content) }}</textarea>
                                     <p id="errcontent" class="mb-0 text-danger em"></p>
                                 </div>
 
@@ -136,13 +132,14 @@
                                         <small>{{ __('The higher the serial number is, the later the portfolio will be shown') }}.</small>
                                     </p>
                                 </div>
-                                <div class="form-group">
-                                    <label for="featured"
-                                        class="my-label mr-3">{{ __('Featured') }}</label>
-                                    <input id="featured" type="checkbox" name="featured" value="1"
-                                        {{ $portfolio->featured == 1 ? 'checked' : '' }}>
-                                    <p id="errfeatured" class="mb-0 text-danger em"></p>
-                                </div>
+                                @if ($userBs->theme != 10 && $userBs->theme != 11)
+                                    <div class="form-group">
+                                        <label for="featured" class="my-label mr-3">{{ __('Featured') }}</label>
+                                        <input id="featured" type="checkbox" name="featured" value="1"
+                                            {{ $portfolio->featured == 1 ? 'checked' : '' }}>
+                                        <p id="errfeatured" class="mb-0 text-danger em"></p>
+                                    </div>
+                                @endif
                                 <div class="form-group">
                                     <label for="">{{ __('Meta Keywords') }}</label>
                                     <input type="text" class="form-control" name="meta_keywords"
@@ -150,8 +147,7 @@
                                     <p id="errmeta_keywords" class="mb-0 text-danger em"></p>
                                 </div>
                                 <div class="form-group">
-                                    <label
-                                        for="">{{ __('Meta Description') }}</label>
+                                    <label for="">{{ __('Meta Description') }}</label>
                                     <textarea type="text" class="form-control" name="meta_description" rows="5">{{ $portfolio->meta_description }}</textarea>
                                     <p id="errmeta_description" class="mb-0 text-danger em"></p>
                                 </div>

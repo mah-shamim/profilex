@@ -20,9 +20,14 @@ class VerifyCsrfToken extends Middleware
      */
     protected $except = [
         '/membership*',
-
         '*/appointment/razorpay/success',
         '*/appointment/flutterwave/success',
         '*/appointment/paytm/payment-status',
+
+        '*/midtrans/success',
+        '*/midtrans/notify',
+        '*/paytabs/notify',
+        '*/iyzico/notify',
+        '*paytabs/success',
     ];
 }

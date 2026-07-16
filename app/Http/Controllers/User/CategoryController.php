@@ -3,17 +3,12 @@
 namespace App\Http\Controllers\User;
 
 
-use Validator;
 use Illuminate\Http\Request;
 use App\Models\User\Category;
 use App\Models\User\Language;
 use App\Models\User\FormInput;
-use App\Models\User\QuoteInput;
-use App\Models\User\SubCategory;
 use App\Http\Controllers\Controller;
-use App\Models\User\CategoryContent;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Session;
 use App\Models\User\Language as UserLanguage;
 
 class CategoryController extends Controller
@@ -22,7 +17,7 @@ class CategoryController extends Controller
     {
         $this->middleware('auth');
     }
-    // Start category CRUD 
+    // Start category CRUD
     public function category()
     {
         $userId = Auth::guard('web')->user()->id;
@@ -42,8 +37,17 @@ class CategoryController extends Controller
         $data['language'] = $lang;
         $data['languages'] = Language::where('user_id', Auth::guard('web')->user()->id)->get();
         $data['categories'] = Category::where('user_id', Auth::guard('web')->user()->id)->where('language_id', $lang->id)->get();
-       
+
         return view('user.appointment.category', $data);
+    }
+    public function categoryFeatured(Request $request)
+    {
+        $category = Category::find($request->category_id);
+        $category->is_featured = $request->is_featured;
+        $category->save();
+
+        session()->flash('success', toastrMsg('Updated_successfully!'));
+        return redirect()->back();
     }
     public function categoryStore(Request $request)
     {
@@ -120,7 +124,7 @@ class CategoryController extends Controller
             @unlink(public_path('assets/user/img/category/' . $category->image));
             category::find($category->id)->delete();
             $category->delete();
-        }                                           
+        }
         request()->session()->flash('success', toastrMsg('Deleted_successfully!'));
         return back();
     }
@@ -135,9 +139,9 @@ class CategoryController extends Controller
         $request->session()->flash('success', toastrMsg('Deleted_successfully!'));
         return 'success';
     }
-    // End category CRUD 
+    // End category CRUD
 
-    // start form builder 
+    // start form builder
     public function form($id = null)
     {
 
@@ -156,5 +160,5 @@ class CategoryController extends Controller
 
         return view('user.appointment.form', $data);
     }
-    // end form builder 
+    // end form builder
 }

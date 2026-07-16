@@ -27,6 +27,16 @@
                     </div>
 
                     <div class="form-group">
+                        <label for="">{{ __('Template Name') }} **</label>
+                        <input type="text" class="form-control ltr" name="template_name"
+                            value="{{ old('template_name') }}" placeholder="{{ __('Enter Template Name') }}">
+                        <p id="errtemplate_name" class="mb-0 text-danger em"></p>
+                        @error('template_name')
+                            <p class="mb-0 text-danger em">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="form-group">
                         <label for="">{{ __('Serial Number') }} **</label>
                         <input type="number" class="form-control ltr" name="serial_number"
                             value="{{ old('serial_number') }}" placeholder="{{ __('Enter Serial Number') }}">

@@ -2,8 +2,8 @@
 
 namespace App\Models\User;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Achievement extends Model
 {
@@ -11,7 +11,10 @@ class Achievement extends Model
     protected $table = 'user_achievements';
     public $timestamps = false;
     protected $fillable = [
+        "image",
+        "symbol",
         "title",
+        "subtitle",
         "serial_number",
         "language_id",
         "user_id",

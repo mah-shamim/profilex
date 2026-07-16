@@ -36,11 +36,13 @@
                                 @csrf
 
                                 <div class="form-group">
-                                    <label class="form-label">{{  __('Themes') }} *</label>
+                                    <label class="form-label">{{ __('Themes') }} *</label>
                                     <div class="row">
                                         @php
                                             $profile = file_exists('core/resources/views/user/profile');
-                                            $packages = App\Http\Helpers\UserPermissionHelper::currentPackagePermission(Auth::guard('web')->user()->id);
+                                            $packages = App\Http\Helpers\UserPermissionHelper::currentPackagePermission(
+                                                Auth::guard('web')->user()->id,
+                                            );
                                             if (!empty($packages->themes)) {
                                                 $themes = json_decode($packages->themes);
                                             }
@@ -84,7 +86,7 @@
                                                             alt="title" class="imagecheck-image">
                                                     </figure>
                                                 </label>
-                                                <h5 class="text-center">{{  __('Theme 1') }}</h5>
+                                                <h5 class="text-center">{{ __('Theme 1') }}</h5>
                                             </div>
                                         @endif
                                         @if (is_array($themes) && in_array(2, $themes))
@@ -98,7 +100,7 @@
                                                             alt="title" class="imagecheck-image">
                                                     </figure>
                                                 </label>
-                                                <h5 class="text-center">{{  __('Theme 2') }}</h5>
+                                                <h5 class="text-center">{{ __('Theme 2') }}</h5>
                                             </div>
                                         @endif
                                         @if (is_array($themes) && in_array(3, $themes))
@@ -112,7 +114,7 @@
                                                             alt="title" class="imagecheck-image">
                                                     </figure>
                                                 </label>
-                                                <h5 class="text-center">{{__('Theme 3') }}</h5>
+                                                <h5 class="text-center">{{ __('Theme 3') }}</h5>
                                             </div>
                                         @endif
                                         @if (is_array($themes) && in_array(4, $themes))
@@ -183,6 +185,62 @@
                                                     </figure>
                                                 </label>
                                                 <h5 class="text-center">{{ __('Theme 8') }}</h5>
+                                            </div>
+                                        @endif
+                                        @if (is_array($themes) && in_array(9, $themes))
+                                            <div class="col-6 col-sm-4 mb-2">
+                                                <label class="imagecheck mb-2">
+                                                    <input name="theme" type="radio" value="9"
+                                                        class="imagecheck-input"
+                                                        {{ !empty($data->theme) && $data->theme == 9 ? 'checked' : '' }}>
+                                                    <figure class="imagecheck-figure">
+                                                        <img src="{{ asset('assets/front/img/user/themes/theme9.png') }}"
+                                                            alt="title" class="imagecheck-image">
+                                                    </figure>
+                                                </label>
+                                                <h5 class="text-center">{{ __('Theme 9') }}</h5>
+                                            </div>
+                                        @endif
+                                        @if (is_array($themes) && in_array(10, $themes))
+                                            <div class="col-6 col-sm-4 mb-2">
+                                                <label class="imagecheck mb-2">
+                                                    <input name="theme" type="radio" value="10"
+                                                        class="imagecheck-input"
+                                                        {{ !empty($data->theme) && $data->theme == 10 ? 'checked' : '' }}>
+                                                    <figure class="imagecheck-figure">
+                                                        <img src="{{ asset('assets/front/img/user/themes/theme10.png') }}"
+                                                            alt="title" class="imagecheck-image">
+                                                    </figure>
+                                                </label>
+                                                <h5 class="text-center">{{ __('Theme 10') }}</h5>
+                                            </div>
+                                        @endif
+                                        @if (is_array($themes) && in_array(11, $themes))
+                                            <div class="col-6 col-sm-4 mb-2">
+                                                <label class="imagecheck mb-2">
+                                                    <input name="theme" type="radio" value="11"
+                                                        class="imagecheck-input"
+                                                        {{ !empty($data->theme) && $data->theme == 11 ? 'checked' : '' }}>
+                                                    <figure class="imagecheck-figure">
+                                                        <img src="{{ asset('assets/front/img/user/themes/theme11.png') }}"
+                                                            alt="title" class="imagecheck-image">
+                                                    </figure>
+                                                </label>
+                                                <h5 class="text-center">{{ __('Theme 11') }}</h5>
+                                            </div>
+                                        @endif
+                                        @if (is_array($themes) && in_array(12, $themes))
+                                            <div class="col-6 col-sm-4 mb-2">
+                                                <label class="imagecheck mb-2">
+                                                    <input name="theme" type="radio" value="12"
+                                                        class="imagecheck-input"
+                                                        {{ !empty($data->theme) && $data->theme == 12 ? 'checked' : '' }}>
+                                                    <figure class="imagecheck-figure">
+                                                        <img src="{{ asset('assets/front/img/user/themes/theme12.png') }}"
+                                                            alt="title" class="imagecheck-image">
+                                                    </figure>
+                                                </label>
+                                                <h5 class="text-center">{{ __('Theme 12') }}</h5>
                                             </div>
                                         @endif
                                     </div>

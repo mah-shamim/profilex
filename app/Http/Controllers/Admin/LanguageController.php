@@ -681,6 +681,7 @@ class LanguageController extends Controller
             return back()->with('alert', __('At Least One Field Should Be Fill-up'));
         }
 
+        
         // Load validation attributes
         $validationFilePath = resource_path('lang/admin_' . $lang->code . '/validation.php');
 

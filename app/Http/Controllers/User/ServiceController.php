@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers\User;
 
-use App\Http\Controllers\Controller;
-use App\Models\User\Language;
-use App\Models\User\Language as UserLanguage;
-use App\Models\User\UserService;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Session;
 use Purifier;
 use Validator;
+use Illuminate\Http\Request;
+use App\Models\User\Language;
+use App\Models\User\UserService;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
+use App\Models\User\Language as UserLanguage;
 
 class ServiceController extends Controller
 {
@@ -21,7 +21,6 @@ class ServiceController extends Controller
      */
     public function index(Request $request)
     {
-        
         $data = null;
         $userId = Auth::guard('web')->user()->id;
         if (session()->has('userDashboardLang')) {

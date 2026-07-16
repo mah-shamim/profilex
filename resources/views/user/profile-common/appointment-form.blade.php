@@ -1,6 +1,9 @@
 @extends("user.$folder.layout")
 
 @section('styles')
+    @if (isset($css_file))
+        <link rel="stylesheet" href="{{ $css_file }}">
+    @endif
 @endsection
 
 @section('tab-title')
@@ -18,8 +21,15 @@
 @endsection
 
 @section('content')
-  
-    @if ($userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8)
+
+    @if (
+        $userBs->theme == 6 ||
+            $userBs->theme == 7 ||
+            $userBs->theme == 8 ||
+            $userBs->theme == 9 ||
+            $userBs->theme == 10 ||
+            $userBs->theme == 11 ||
+            $userBs->theme == 12)
         <!--====== Breadcrumbs Start ======-->
         <section class="breadcrumbs-section">
             <div class="container">
@@ -92,7 +102,8 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input class="form-control" type="text" name="{{ $input->name }}"
-                                                        value="{{old("$input->name")}}" placeholder="{{ $input->placeholder }}">
+                                                        value="{{ old("$input->name") }}"
+                                                        placeholder="{{ $input->placeholder }}">
                                                 </div>
                                             </div>
                                             @error($input->name)
@@ -114,7 +125,9 @@
                                                             {{ $input->placeholder }}
                                                         </option>
                                                         @foreach ($input->form_input_options as $key => $option)
-                                                            <option value="{{ $option->name }}" {{old("$input->name") == $option->name ? 'selected' : ''}}>{{ $option->name }}
+                                                            <option value="{{ $option->name }}"
+                                                                {{ old("$input->name") == $option->name ? 'selected' : '' }}>
+                                                                {{ $option->name }}
                                                             </option>
                                                         @endforeach
                                                     </select>
@@ -138,7 +151,10 @@
                                                         @foreach ($input->form_input_options as $key => $option)
                                                             <div class="custom-control custom-checkbox">
                                                                 <input type="checkbox" id="customRadio{{ $option->id }}"
-                                                                    name="{{ $input->name }}[]" value="{{$option->name}}" {{is_array(old("$input->name")) && in_array($option->name, old("$input->name")) ? 'checked' : ''}} id="option{{$option->id}}"
+                                                                    name="{{ $input->name }}[]"
+                                                                    value="{{ $option->name }}"
+                                                                    {{ is_array(old("$input->name")) && in_array($option->name, old("$input->name")) ? 'checked' : '' }}
+                                                                    id="option{{ $option->id }}"
                                                                     class="custom-control-input">
                                                                 <label class="custom-control-label"
                                                                     for="customRadio{{ $option->id }}">{{ $option->name }}
@@ -163,7 +179,7 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <textarea class="form-control" name="{{ $input->name }}" rows="5" cols="80"
-                                                        placeholder="{{ $input->placeholder }}">{{old("$input->name")}}</textarea>
+                                                        placeholder="{{ $input->placeholder }}">{{ old("$input->name") }}</textarea>
                                                 </div>
                                             </div>
                                             @error($input->name)
@@ -182,7 +198,7 @@
                                                 <div class="col-md-12">
                                                     <input type="text" class="form-control datepicker"
                                                         name="{{ $input->name }}" autocomplete="off"
-                                                         value="{{old("$input->name")}}"
+                                                        value="{{ old("$input->name") }}"
                                                         placeholder="{{ $input->placeholder }}">
                                                 </div>
                                             </div>
@@ -202,7 +218,7 @@
                                                 <div class="col-md-12">
                                                     <input type="text" class="form-control timepicker"
                                                         name="{{ $input->name }}" autocomplete="off"
-                                                        value="{{old("$input->name")}}"
+                                                        value="{{ old("$input->name") }}"
                                                         placeholder="{{ $input->placeholder }}">
                                                 </div>
                                             </div>
@@ -234,10 +250,27 @@
                                 @endforeach
                             </div>
                         @endif
-                        <div class="form-group pt-3">
-                            <button class="@if ($userBs->theme == 3 || $userBs->theme == 4 || $userBs->theme == 5 || $userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8) main-btn @else template-btn @endif "
-                                type="submit">{{ $keywords['Next'] ?? 'Next' }}</button>
-                        </div>
+
+                        @if ($userBs->theme == 10 || $userBs->theme == 9 || $userBs->theme == 11 || $userBs->theme == 12)
+                            <div class="form-group">
+                                <button class="btn btn-md btn-primary w-25"
+                                    type="submit">{{ $keywords['Next'] ?? 'Next' }}</button>
+                            </div>
+                        @else
+                            <div class="form-group pt-3">
+                                <button class="@if (
+                                    $userBs->theme == 3 ||
+                                        $userBs->theme == 4 ||
+                                        $userBs->theme == 5 ||
+                                        $userBs->theme == 6 ||
+                                        $userBs->theme == 7 ||
+                                        $userBs->theme == 8) main-btn @else template-btn @endif "
+                                    type="submit">{{ $keywords['Next'] ?? 'Next' }}</button>
+                            </div>
+                        @endif
+
+
+
                     </form>
                 </div>
             </div>

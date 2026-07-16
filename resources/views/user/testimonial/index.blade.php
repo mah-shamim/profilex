@@ -1,7 +1,10 @@
 @extends('user.layout')
 
 @php
-    $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Support\Facades\Auth::id()], ['is_default', 1]])->first();
+    $userDefaultLang = \App\Models\User\Language::where([
+        ['user_id', \Illuminate\Support\Facades\Auth::id()],
+        ['is_default', 1],
+    ])->first();
     $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support\Facades\Auth::id())->get();
 @endphp
 
@@ -59,7 +62,7 @@
                             @else
                                 @if (count($testimonials) == 0)
                                     <h3 class="text-center">
-                                        {{  __('NO TESTIMONIAL FOUND') }}</h3>
+                                        {{ __('NO TESTIMONIAL FOUND') }}</h3>
                                 @else
                                     <div class="table-responsive">
                                         <table class="table table-striped mt-3" id="basic-datatables">
@@ -68,7 +71,7 @@
                                                     <th scope="col">
                                                         <input type="checkbox" class="bulk-check" data-val="all">
                                                     </th>
-                                                    <th scope="col">{{__('Image') }}</th>
+                                                    <th scope="col">{{ __('Image') }}</th>
                                                     <th scope="col">{{ __('Name') }}</th>
                                                     <th scope="col">
                                                         {{ __('Publish Date') }} </th>
@@ -81,7 +84,8 @@
                                                 @foreach ($testimonials as $key => $testimonial)
                                                     <tr>
                                                         <td>
-                                                            <input type="checkbox" class="bulk-check" data-val="{{ $testimonial->id }}">
+                                                            <input type="checkbox" class="bulk-check"
+                                                                data-val="{{ $testimonial->id }}">
                                                         </td>
                                                         <td><img src="{{ asset('assets/front/img/user/testimonials/' . $testimonial->image) }}"
                                                                 alt="" width="80"></td>
@@ -146,21 +150,14 @@
                     <form id="ajaxForm" enctype="multipart/form-data" class="modal-form"
                         action="{{ route('user.testimonial.store') }}" method="POST">
                         @csrf
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="form-group">
-                                    <div class="col-12 mb-2">
-                                        <label
-                                            for="image"><strong>{{ __('Image') }}*</strong></label>
-                                    </div>
-                                    <div class="col-md-12 showImage mb-3">
-                                        <img src="{{ asset('assets/admin/img/noimage.jpg') }}" alt="..."
-                                            class="img-thumbnail" width="170">
-                                    </div>
-                                    <input type="file" name="image" id="image" class="form-control">
-                                    <p id="errimage" class="mb-0 text-danger em"></p>
-                                </div>
+                        <div class="form-group">
+                            <label for="image"><strong>{{ __('Image') }}*</strong></label>
+                            <div class="showImage mb-3">
+                                <img src="{{ asset('assets/admin/img/noimage.jpg') }}" alt="..." class="img-thumbnail"
+                                    width="170">
                             </div>
+                            <input type="file" name="image" id="image" class="form-control">
+                            <p id="errimage" class="mb-0 text-danger em"></p>
                         </div>
                         <div class="form-group">
                             <label for="">{{ __('Language') }} **</label>
@@ -182,30 +179,43 @@
                         <div class="form-group">
                             <label for="">{{ __('Occupation') }}</label>
                             <input type="text" class="form-control" name="occupation"
-                                placeholder="{{ __('Enter occupation') }}"
-                                value="">
+                                placeholder="{{ __('Enter occupation') }}" value="">
                             <p id="erroccupation" class="mb-0 text-danger em"></p>
                         </div>
                         <div class="form-group">
                             <label for="">{{ __('Feedback') }} **</label>
-                            <textarea class="form-control" name="content" rows="5"
-                                placeholder="{{ __('Enter Feedback') }}"></textarea>
+                            <textarea class="form-control" name="content" rows="5" placeholder="{{ __('Enter Feedback') }}"></textarea>
                             <p id="errcontent" class="mb-0 text-danger em"></p>
                         </div>
+                        @if ($userBs->theme == 11)
+                            <div class="form-group">
+                                <label for="">{{ __('Video Url') }}</label>
+                                <input type="url" class="form-control" name="video_url"
+                                    placeholder="{{ __('Enter video url') }}" value="">
+                                <p id="errvideo_url" class="mb-0 text-danger em"></p>
+                            </div>
+                        @endif
+                        @if ($userBs->theme == 12)
+                            <div class="form-group">
+                                <label for="">{{ __('Rate') }}**</label>
+                                <input type="url" class="form-control" name="rate"
+                                    placeholder="{{ __('Enter rating') }}" value="">
+                                <p id="errrate" class="mb-0 text-danger em"></p>
+                            </div>
+                        @endif
                         <div class="form-group">
                             <label for="">{{ __('Serial Number') }} **</label>
                             <input type="number" class="form-control ltr" name="serial_number" value=""
-                                placeholder="{{  __('Enter Serial Number') }}">
+                                placeholder="{{ __('Enter Serial Number') }}">
                             <p id="errserial_number" class="mb-0 text-danger em"></p>
                             <p class="text-warning mb-0">
-                                <small>{{ __('The higher the serial number is, the later the testimonial will be shown')  . '.'}}</small>
+                                <small>{{ __('The higher the serial number is, the later the testimonial will be shown') . '.' }}</small>
                             </p>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary"
-                        data-dismiss="modal">{{ __('Close') }}</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
                     <button id="" data-form="ajaxForm" type="button"
                         class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
                 </div>

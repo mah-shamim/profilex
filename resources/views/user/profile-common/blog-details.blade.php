@@ -1,5 +1,7 @@
 @extends("user.$folder.layout")
-
+@section('styles')
+    <link rel="stylesheet" href="{{ asset('assets/front/theme9-12/css/inner-common.css') }}">
+@endsection
 @section('tab-title')
     {{ $keywords['Blog_Details'] ?? 'Blog Details' }}
 @endsection
@@ -36,7 +38,14 @@
     @endsection
 @endif
 @section('content')
-    @if ($userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8)
+    @if (
+        $userBs->theme == 6 ||
+            $userBs->theme == 7 ||
+            $userBs->theme == 8 ||
+            $userBs->theme == 9 ||
+            $userBs->theme == 10 ||
+            $userBs->theme == 11 ||
+            $userBs->theme == 12)
         <!--====== Breadcrumbs Start ======-->
         <section class="breadcrumbs-section">
             <div class="container">

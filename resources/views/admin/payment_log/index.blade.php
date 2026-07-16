@@ -116,6 +116,7 @@
                                                     </td>
                                                     <td>
                                                         @if (json_decode($membership->transaction_details) !== 'offline')
+                                                        
                                                             @if ($membership->status == 1)
                                                                 <h3 class="d-inline-block badge badge-success">
                                                                     {{ __('Success') }}</h3>

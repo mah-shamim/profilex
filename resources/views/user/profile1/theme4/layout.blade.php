@@ -47,7 +47,7 @@
     }
   @endphp
   @php
-    
+
     $holidays = App\Models\User\UserHoliday::where('user_id', $user->id)
         ->pluck('date')
         ->toArray();
@@ -141,7 +141,7 @@
                           in_array('Blog', $packagePermissions))
                     <li>
                       <a href="{{ route('front.user.blogs', getParam()) }}"
-                        class="nav-link @if (request()->routeIs('front.user.blogs') || request()->routeIs('front.user.blog.detail')) active @endif">{{ $keywords['Blogs'] ?? 'Blogs' }}</a>
+                        class="nav-link @if (request()->routeIs('front.user.blogs') || request()->routeIs('front.user.blog.detail')) active @endif">{{ $keywords['Blog'] ?? 'Blog' }}</a>
                     </li>
                   @endif
                   @if (is_array($userPermissions) &&

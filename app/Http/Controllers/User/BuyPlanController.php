@@ -83,7 +83,7 @@ class BuyPlanController extends Controller
 
     public function checkout($package_id)
     {
-        
+   
 
         $packageCount = Membership::query()->where([
             ['user_id', Auth::id()],

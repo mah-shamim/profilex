@@ -186,11 +186,11 @@ class VcardController extends Controller
 
     public function store(Request $request)
     {
-       
+
 
         $user  = Auth::guard('web')->user();
         $vcard_limit =  LimitCheckerHelper::vcardLimitchecker($user->id);
-        
+
         $vcards = UserVcard::where('user_id', $user->id)->orderBy('id', 'DESC')->get();
         if ($vcards->count() >= $vcard_limit) {
             Session::flash('warning', __('maximum limit exceeded'));
@@ -379,7 +379,7 @@ class VcardController extends Controller
             $dir = public_path('assets/front/img/user/vcard/');
             @mkdir($dir, 0775, true);
             @unlink(public_path('assets/front/img/user/vcard/' . $vcard->profile_image));
-            
+
             $request->file('profile_image')->move($dir, $filename);
             $vcard->profile_image = $filename;
         }
@@ -439,35 +439,35 @@ class VcardController extends Controller
         Session::flash('success', __('Deleted successfully') . '!');
         return back();
     }
-    public function deleteVcard($id)
-    {
-        $vcard = UserVcard::findOrFail($id);
-        /*
-        ** Services Delete
-        */
-        $services = $vcard->user_vcard_services()->get();
-        foreach ($services as $service) {
-            $this->deleteService($service->id);
-        }
-        /*
-        ** Project Delete
-        */
-        $projects = $vcard->user_vcard_projects()->get();
-        foreach ($projects as $project) {
-            $this->deleteProject($project->id);
-        }
-        /*
-        ** Testimonial Delete
-        */
-        $testimonials = $vcard->user_vcard_testimonials()->get();
-        foreach ($testimonials as $testimonial) {
-            $this->deleteTestimonial($testimonial->id);
-        }
+        public function deleteVcard($id)
+        {
+            $vcard = UserVcard::findOrFail($id);
+            /*
+            ** Services Delete
+            */
+            $services = $vcard->user_vcard_services()->get();
+            foreach ($services as $service) {
+                $this->deleteService($service->id);
+            }
+            /*
+            ** Project Delete
+            */
+            $projects = $vcard->user_vcard_projects()->get();
+            foreach ($projects as $project) {
+                $this->deleteProject($project->id);
+            }
+            /*
+            ** Testimonial Delete
+            */
+            $testimonials = $vcard->user_vcard_testimonials()->get();
+            foreach ($testimonials as $testimonial) {
+                $this->deleteTestimonial($testimonial->id);
+            }
 
-        @unlink(public_path('assets/front/img/user/vcard/' . $vcard->profile_image));
-        @unlink(public_path('assets/front/img/user/vcard/' . $vcard->cover_image));
-        $vcard->delete();
-    }
+            @unlink(public_path('assets/front/img/user/vcard/' . $vcard->profile_image));
+            @unlink(public_path('assets/front/img/user/vcard/' . $vcard->cover_image));
+            $vcard->delete();
+        }
     public function bulkDelete(Request $request)
     {
         $ids = $request->ids;
@@ -874,12 +874,12 @@ class VcardController extends Controller
     public function keywords($id)
     {
         $vcard = UserVcard::where('user_id', Auth::user()->id)->where('id', $id)->firstOrFail();
-        
+
         $keywords = [];
         if (!empty($vcard->keywords)) {
             $keywords = json_decode($vcard->keywords, true);
         }
-        
+
         $data['vcard'] = $vcard;
         $data['vcard_keywords'] = $keywords;
         return view('user.vcard.keywords', $data);
@@ -888,7 +888,7 @@ class VcardController extends Controller
     public function keywordsUpdate(Request $request, $vcId)
     {
         $keywords = $request->except("_token");
-        
+
         if (empty($keywords)) {
             $keywords = [];
         }
@@ -900,7 +900,7 @@ class VcardController extends Controller
         $upKeywords = json_encode($upKeywords);
 
         $vcard = UserVcard::findOrFail($vcId);
-       
+
         if ($vcard->user_id != Auth::user()->id) {
             return;
         }

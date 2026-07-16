@@ -52,7 +52,7 @@
     }
   @endphp
   @php
-    
+
     $holidays = App\Models\User\UserHoliday::where('user_id', $user->id)
         ->pluck('date')
         ->toArray();
@@ -173,7 +173,7 @@
           <li>
             <a href="{{ route('front.user.detail.view', getParam()) }}"
               class="
-                            @if (request()->routeIs('front.user.detail.view')) active @endif    
+                            @if (request()->routeIs('front.user.detail.view')) active @endif
                             "><i
                 class="fas fa-home-alt"></i></a>
             <span>{{ $keywords['Home'] ?? 'Home' }}</span>
@@ -243,7 +243,7 @@
                 class="
                                 @if (request()->routeIs('front.user.blogs') || request()->routeIs('front.user.blog.detail')) active @endif"><i
                   class="fas fa-newspaper"></i></a>
-              <span>{{ $keywords['Blogs'] ?? 'Blogs' }}</span>
+              <span>{{ $keywords['Blog'] ?? 'Blog' }}</span>
             </li>
           @endif
 

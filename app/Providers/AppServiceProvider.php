@@ -8,8 +8,6 @@ use App\Models\BasicExtended;
 use App\Models\Language;
 use App\Models\Menu;
 use App\Models\Social;
-
-
 class AppServiceProvider extends ServiceProvider
 {
     /**

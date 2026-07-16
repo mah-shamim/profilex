@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\User;
 
-use App\Http\Controllers\Controller;
-use App\Models\User\Achievement;
-use App\Models\User\BasicSetting;
-use App\Models\User\Language;
 use Illuminate\Http\Request;
+use App\Models\User\Language;
+use App\Models\User\Achievement;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
@@ -53,6 +53,15 @@ class AchievementController extends Controller
             'serial_number' => 'required|integer'
         ];
 
+        $userId = Auth::guard('web')->user()->id;
+        $theme = DB::table('user_basic_settings')->where('user_id', $userId)->value('theme');
+        if ($theme == 9 || $theme == 11 || $theme == 12) {
+            $rules['image'] = 'required|mimes:png,jpg,jpeg,svg,gif|max:2048';
+        }
+        if ($theme == 11) {
+            $rules['subtitle'] = 'required|max:255';
+        }
+
         $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
@@ -61,6 +70,17 @@ class AchievementController extends Controller
         $input = $request->all();
         $input['language_id'] = $request->user_language_id;
         $input['user_id'] = Auth::id();
+
+        //for image upload
+        if ($theme == 9 || $theme == 11 || $theme == 12) {
+            $input['symbol'] = $request->symbol;
+            if ($request->hasFile('image')) {
+                $file = $request->file('image');
+                $filename = time() . '.' . $file->getClientOriginalExtension();
+                $file->move('assets/user/images/achievement/', $filename);
+                $input['image'] = $filename;
+            }
+        }
 
         $achievement = new Achievement;
         $achievement->create($input);
@@ -94,7 +114,7 @@ class AchievementController extends Controller
      */
     public function update(Request $request)
     {
-        $allowedExts = array('jpg', 'png', 'jpeg');
+        $achievement = Achievement::findOrFail($request->achievement_id);
         $slug = make_slug($request->title);
 
         $rules = [
@@ -102,16 +122,45 @@ class AchievementController extends Controller
             'count' => 'required|integer',
             'serial_number' => 'required|integer'
         ];
+
+
+        //validation for image
+        $userId = Auth::guard('web')->user()->id;
+        $theme = DB::table('user_basic_settings')->where('user_id', $userId)->value('theme');
+
+        if (($theme == 9 || $theme == 11 || $theme == 12) && is_null($achievement->image)) {
+            $rules['image'] = 'required|mimes:png,jpg,jpeg,svg,gif|max:2048';
+        }
+        if ($theme == 11) {
+            $rules['subtitle'] = 'required|max:255';
+        }
+        if ($request->hasFile('image')) {
+            $rules['image'] = 'mimes:png,jpg,jpeg,svg,gif|max:2048';
+        }
+
+
         $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             $errmsgs = $validator->getMessageBag()->add('error', 'true');
             return response()->json($validator->errors());
         }
         $input = $request->all();
-        $achievement = Achievement::findOrFail($request->achievement_id);
+
         if ($achievement->user_id != Auth::user()->id) {
             return;
         }
+        //for image upload
+        if ($theme == 9 || $theme == 11 || $theme == 12) {
+            $input['symbol'] = $request->symbol;
+            if ($request->hasFile('image')) {
+                @unlink('assets/user/images/achievement/' . $achievement->image);
+                $file = $request->file('image');
+                $filename = time() . '.' . $file->getClientOriginalExtension();
+                $file->move('assets/user/images/achievement/', $filename);
+                $input['image'] = $filename;
+            }
+        }
+
         $input['slug'] = $slug;
         $input['user_id'] = Auth::id();
         $achievement->update($input);
@@ -122,6 +171,7 @@ class AchievementController extends Controller
     public function delete(Request $request)
     {
         $achievement = Achievement::where('user_id', Auth::user()->id)->where('id', $request->achievement_id)->firstOrFail();
+        @unlink('assets/user/images/achievement/' . $achievement->image);
         $achievement->delete();
         Session::flash('success', __('Deleted successfully') . '!');
         return back();
@@ -131,6 +181,7 @@ class AchievementController extends Controller
         $ids = $request->ids;
         foreach ($ids as $id) {
             $achievement = Achievement::where('user_id', Auth::user()->id)->where('id', $id)->firstOrFail();
+            @unlink('assets/user/images/achievement/' . $achievement->image);
             $achievement->delete();
         }
         Session::flash('success', __('Bulk Deleted successfully') . '!');

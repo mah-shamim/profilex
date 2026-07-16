@@ -11,7 +11,7 @@
     @endphp
 @endif
 @php
-$selLang = \App\Models\Language::where('code', request()->input('language'))->first();
+    $selLang = \App\Models\Language::where('code', request()->input('language'))->first();
 @endphp
 @if (!empty($default) && $default->rtl == 1)
     @section('styles')
@@ -33,7 +33,7 @@ $selLang = \App\Models\Language::where('code', request()->input('language'))->fi
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ __('Blogs') }}</h4>
+        <h4 class="page-title">{{ __('Posts') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('admin.dashboard') . '?language=' . $default->code }}">
@@ -44,13 +44,13 @@ $selLang = \App\Models\Language::where('code', request()->input('language'))->fi
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ __('Blog Page') }}</a>
+                <a href="#">{{ __('Blog') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ __('Blogs') }}</a>
+                <a href="#">{{ __('Posts') }}</a>
             </li>
         </ul>
     </div>
@@ -60,7 +60,7 @@ $selLang = \App\Models\Language::where('code', request()->input('language'))->fi
                 <div class="card-header">
                     <div class="row">
                         <div class="col-lg-4">
-                            <div class="card-title d-inline-block">{{ __('Blogs') }}</div>
+                            <div class="card-title d-inline-block">{{ __('Posts') }}</div>
                         </div>
 
                         <div class="col-lg-3">
@@ -232,7 +232,8 @@ $selLang = \App\Models\Language::where('code', request()->input('language'))->fi
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
-                    <button  data-form="ajaxForm" type="button" class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
+                    <button data-form="ajaxForm" type="button"
+                        class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
                 </div>
             </div>
         </div>

@@ -2,11 +2,11 @@
 
 namespace App\Http\Middleware;
 
-use App\Http\Helpers\UserPermissionHelper;
-use App\Models\User;
-use App\Models\User\UserPermission;
 use Closure;
+use App\Models\User;
 use Illuminate\Http\Request;
+use App\Models\User\UserPermission;
+use App\Http\Helpers\UserPermissionHelper;
 
 class RouteAccess
 {
@@ -22,24 +22,26 @@ class RouteAccess
         $user = getUser();
         $currentPackage = UserPermissionHelper::userPackage($user->id);
         $preferences = UserPermission::where([
-            ['user_id',$user->id],
-            ['package_id',$currentPackage->package_id]
+            ['user_id', $user->id],
+            ['package_id', $currentPackage->package_id]
         ])->first();
         $userPermissions = isset($preferences) ? json_decode($preferences->permissions, true) : [];
         $packagePermissions = UserPermissionHelper::packagePermission($user->id);
         $packagePermissions = json_decode($packagePermissions, true);
 
-        // dd(!in_array($page,$userPermissions));
+        if (is_null($userPermissions)) {
+            return redirect()->route('front.user.detail.view', getParam());
+        }
+
         if ($page == 'Contact' || $page == 'Experience') {
-            if (!in_array($page,$userPermissions)) {
+            if (!in_array($page, $userPermissions)) {
                 return redirect()->route('front.user.detail.view', getParam());
             }
         } else {
-            if (!in_array($page,$userPermissions) || !in_array($page,$packagePermissions)) {
+            if (!in_array($page, $userPermissions) || !in_array($page, $packagePermissions)) {
                 return redirect()->route('front.user.detail.view', getParam());
             }
         }
-
         return $next($request);
     }
 }

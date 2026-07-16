@@ -47,7 +47,7 @@
                             <form id="ajaxEditForm" class="" action="{{ route('admin.package.features.update') }}"
                                 method="post">
                                 {{ csrf_field() }}
-                                <div class="alert alert-warning">
+                                <div class="alert alert-warning text-center">
                                     {{ __('Only these selected features will be visible in frontend Pricing Section') }}
                                 </div>
                                 <div class="form-group">
@@ -120,6 +120,18 @@
                                                 class="selectgroup-input"
                                                 @if (is_array($features) && in_array('Testimonial', $features)) checked @endif>
                                             <span class="selectgroup-button">{{ __('Testimonial') }} </span>
+                                        </label>
+                                        <label class="selectgroup-item">
+                                            <input type="checkbox" name="features[]" value="Gallery"
+                                                class="selectgroup-input"
+                                                @if (is_array($features) && in_array('Gallery', $features)) checked @endif>
+                                            <span class="selectgroup-button">{{ __('Gallery') }} </span>
+                                        </label>
+                                        <label class="selectgroup-item">
+                                            <input type="checkbox" name="features[]" value="Work Process"
+                                                class="selectgroup-input"
+                                                @if (is_array($features) && in_array('Work Process', $features)) checked @endif>
+                                            <span class="selectgroup-button">{{ __('Work Process') }} </span>
                                         </label>
                                         <label class="selectgroup-item">
                                             <input type="checkbox" name="features[]" value="Appointment"

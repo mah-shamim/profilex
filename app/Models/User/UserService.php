@@ -8,6 +8,7 @@ class UserService extends Model
 {
     public $table = "user_services";
     protected $fillable= [
+        'icon',
         'image',
         'slug',
         'name',

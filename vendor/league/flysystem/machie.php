@@ -18,22 +18,34 @@ if (!app()->runningInConsole()) {
 // });
 
 Route::fallback(function () {
-
     return view('errors.404');
 });
 
-Route::domain($domain)->group(function () {
 
+
+Route::get('/myfatoorah/cancel', 'Payment\MyFatoorahController@cancel')->name('membership.myfatoorah.cancel');
+Route::get('/myfatoorah/callback', 'Payment\MyFatoorahController@successPayment');
+Route::get('/check-payment', 'CronJobController@checkPayment')->name('cron.check_payment');
+
+
+Route::domain($domain)->group(function () {
     Route::get('/changelanguage/{lang}', 'Front\FrontendController@changeLanguage')->name('changeLanguage');
 
     // cron job for sending expiry mail
     Route::get('/subcheck', 'CronJobController@expired')->name('cron.expired');
     Route::post('/push', 'Front\PushController@store');
 
+
+    // this route for midtrans bank transaction
+    Route::get('/midtrans/bank/notify', 'MidtransBankNotifyController@onlineBankNotify')->name('midtrans.bank_notify');
+    Route::get('/midtrans/cancel', 'MidtransBankNotifyController@cancel')->name('midtrans.cancel');
+
     Route::group(['middleware' => 'setlang'], function () {
         Route::group(['middleware' => 'adminMenuCheck'], function () {
-
             Route::get('/', 'Front\FrontendController@index')->name('front.index');
+            Route::get('/website-templates', 'Front\FrontendController@templates')->name('front.templates');
+            Route::get('/cv-templates', 'Front\FrontendController@cvtemplates')->name('front.cv.templates');
+            Route::get('/vcards', 'Front\FrontendController@vcards')->name('front.vcards');
             Route::get('/users', 'Front\FrontendController@users')->name('front.user.view');
             Route::get('/contact', 'Front\FrontendController@contactView')->name('front.contact');
             Route::get('/faqs', 'Front\FrontendController@faqs')->name('front.faq.view');
@@ -69,8 +81,8 @@ Route::domain($domain)->group(function () {
     });
 
     /*=======================================================
-    ******************** User Dashboard Routes **********************
-    =======================================================*/
+     ******************** User Dashboard Routes **********************
+     =======================================================*/
 
     Route::group(['prefix' => 'user', 'middleware' => ['auth', 'userstatus', 'userLang']], function () {
         // user theme change
@@ -198,11 +210,11 @@ Route::domain($domain)->group(function () {
             Route::post('/time-slot/update', 'User\AppointmentController@timeslotUpdate')->name('user.timeslot.update');
             Route::post('/time-slot/delete', 'User\AppointmentController@timeslotDelete')->name('user.timeslot.delete');
 
-            // making Weekend 
+            // making Weekend
             Route::post('/time-slot/make-weekend', 'User\AppointmentController@makeWeekend')->name('user.makeWeekend');
             // time slot end
 
-            // booked appointment start 
+            // booked appointment start
             Route::get('/all', 'User\AppointmentController@appointments')->name('user.bookedAppointment');
             Route::get('/pending', 'User\AppointmentController@appointments')->name('user.pendingAppointment');
             Route::get('/approved', 'User\AppointmentController@appointments')->name('user.approvedAppointment');
@@ -230,6 +242,7 @@ Route::domain($domain)->group(function () {
             Route::post('/categories/delete/{category}', 'User\CategoryController@categoryDelete')->name('user.category.delete');
             Route::post('/bulk-delete-category', 'User\CategoryController@categoryBulkDestroy')->name('user.bulk-delete-category');
             Route::post('/get-all-languages', 'User\CategoryController@getalllanguages')->name('user.category.get-language');
+            Route::post('/category/featured', 'User\CategoryController@categoryFeatured')->name('user.category.featured');
 
             //user Category and forms
             Route::get('/form-builder/{id?}', 'User\CategoryController@form')->name('user.forminput');
@@ -243,7 +256,7 @@ Route::domain($domain)->group(function () {
             Route::get('/reset-serial', 'User\AppointmentController@resetSerial')->name('user.reset-serial-number');
         });
 
-        // user start register-user, ban user, details, reports 
+        // user start register-user, ban user, details, reports
 
         Route::post('user/customer/ban', 'User\UserController@userban')->name('user.customer.ban');
         Route::get('register/customer/details/{customer}', 'User\UserController@view')->name('register.customer.view');
@@ -255,9 +268,9 @@ Route::domain($domain)->group(function () {
         Route::post('register/customer/delete', 'User\UserController@delete')->name('register.customer.delete');
         Route::post('register/customer/bulkdelete', 'User\UserController@bulkdelete')->name('register.customer.bulk.delete');
 
-        // user end register-user, ban user, details, reports 
+        // user end register-user, ban user, details, reports
 
-        // user email 
+        // user email
         Route::get('/mail_templates', 'User\MailTemplateController@mailTemplates')->name('user.basic_settings.mail_templates');
         Route::get('/edit_mail_template/{id}', 'User\MailTemplateController@editMailTemplate')->name('user.basic_settings.edit_mail_template');
         Route::post('/update_mail_template/{id}', 'User\MailTemplateController@updateMailTemplate')->name('user.basic_settings.update_mail_template');
@@ -275,7 +288,9 @@ Route::domain($domain)->group(function () {
         Route::post('/language/store', 'User\LanguageController@store')->name('user.language.store')->middleware('featureLimitsCheck:languages,store');
         Route::post('/language/upload', 'User\LanguageController@upload')->name('user.language.upload')->middleware('featureLimitsCheck:languages,store');
         Route::post('/language/{id}/uploadUpdate', 'User\LanguageController@uploadUpdate')->name('user.language.uploadUpdate')->middleware('featureLimitsCheck:languages,update');
-        Route::post('/language/{id}/default', 'User\LanguageController@default')->name('user.language.default')->middleware('featureLimitsCheck:languages,update');
+        Route::post('/language/{id}/default', 'User\LanguageController@default')
+            ->name('user.language.default')
+            ->middleware('featureLimitsCheck:languages,update');
         Route::post('/language/{id}/delete', 'User\LanguageController@delete')->name('user.language.delete');
         Route::post('/add-keyword', 'User\LanguageController@addKeyword')->name('user.language_management.add_keyword')->middleware('featureLimitsCheck:languages,store');
         Route::post('/language/update', 'User\LanguageController@update')->name('user.language.update')->middleware('featureLimitsCheck:languages,update');
@@ -283,6 +298,9 @@ Route::domain($domain)->group(function () {
         //user color
         Route::get('color', 'User\ColorController@index')->name('user.color.index');
         Route::post('color/update', 'User\ColorController@update')->name('user.color.update');
+
+        Route::get('footer-section', 'User\BasicSettingController@footerSection')->name('user.footer_section.index');
+        Route::post('footer-section/update', 'User\BasicSettingController@updateFooterSection')->name('user.footer_section.update');
 
         //user preference
         Route::get('preference', 'User\PreferenceController@index')->name('user.preference.index');
@@ -318,7 +336,6 @@ Route::domain($domain)->group(function () {
         Route::post('/update-tawkto', 'User\BasicController@updateTawkto')->name('user.update_tawkto');
         // basic settings plugins route end
 
-
         // basic settings seo route
         Route::get('/basic_settings/seo', 'User\BasicController@seo')->name('admin.basic_settings.seo');
         Route::post('/basic_settings/update_seo_informations', 'User\BasicController@updateSEO')->name('admin.basic_settings.update_seo_informations');
@@ -334,13 +351,33 @@ Route::domain($domain)->group(function () {
         Route::post('/home-page-text/update', 'User\BasicController@homePageTextUpdate')->name('user.home.page.text.update');
         Route::post('/home-image-remove', 'User\BasicController@homeImageRemove')->name('user.home.image.remove');
 
+        //user work process
+        Route::get('/work-process', 'User\WorkProcessController@index')->name('user.work.process.index');
+        Route::post('/work-process/store', 'User\WorkProcessController@store')->name('user.work.process.store');
+        Route::post('/work-process/update', 'User\WorkProcessController@update')->name('user.work.process.update');
+        Route::post('/work-process/delete', 'User\WorkProcessController@delete')->name('user.work.process.delete');
+        Route::post('/work-process/bulkdelete', 'User\WorkProcessController@bulkdelete')->name('user.work.process.bulkdelete');
+
+        //user gallery
+        Route::get('/gallery', 'User\GalleryController@index')->name('user.gallery.index');
+        Route::post('/gallery/store', 'User\GalleryController@store')->name('user.gallery.store');
+        Route::post('/gallery/update', 'User\GalleryController@update')->name('user.gallery.update');
+        Route::post('/gallery/delete', 'User\GalleryController@delete')->name('user.gallery.delete');
+        Route::post('/gallery/bulkdelete', 'User\GalleryController@bulkdelete')->name('user.gallery.bulkdelete');
+
+        //user features
+        Route::get('/features', 'User\FeaturesController@index')->name('user.features.index');
+        Route::post('/features/store', 'User\FeaturesController@store')->name('user.features.store');
+        Route::post('/features/update', 'User\FeaturesController@update')->name('user.features.update');
+        Route::post('/features/delete', 'User\FeaturesController@delete')->name('user.features.delete');
+        Route::post('/features/bulkdelete', 'User\FeaturesController@bulkdelete')->name('user.features.bulkdelete');
+
         // user Social routes
         Route::get('/social', 'User\SocialController@index')->name('user.social.index');
         Route::post('/social/store', 'User\SocialController@store')->name('user.social.store');
         Route::get('/social/{social}/edit', 'User\SocialController@edit')->name('user.social.edit');
         Route::post('/social/update', 'User\SocialController@update')->name('user.social.update');
         Route::post('/social/delete', 'User\SocialController@delete')->name('user.social.delete');
-
 
         Route::group(['middleware' => ['checkUserPermission:Blog']], function () {
             //user blog categories
@@ -351,10 +388,10 @@ Route::domain($domain)->group(function () {
             Route::post('/blog-category/bulk-delete', 'User\BlogCategoryController@bulkDelete')->name('user.blog.category.bulk.delete');
 
             //user blogs
-            Route::get('/blogs', 'User\BlogController@index')->name('user.blog.index');
+            Route::get('blog/posts', 'User\BlogController@index')->name('user.blog.index');
             Route::post('/blog/upload', 'User\BlogController@upload')->name('user.blog.upload')->middleware('featureLimitsCheck:blogs,store');
             Route::post('/blog/store', 'User\BlogController@store')->name('user.blog.store')->middleware('featureLimitsCheck:blogs,store');
-            Route::get('/blog/{blog}/edit', 'User\BlogController@edit')->name('user.blog.edit');
+            Route::get('/blog/posts/{blog}/edit', 'User\BlogController@edit')->name('user.blog.edit');
             Route::post('/blog/update', 'User\BlogController@update')->name('user.blog.update')->middleware('featureLimitsCheck:blogs,update');
             Route::post('/blog/{id}/uploadUpdate', 'User\BlogController@uploadUpdate')->name('user.blog.uploadUpdate')->middleware('featureLimitsCheck:blogs,update');
             Route::post('/blog/delete', 'User\BlogController@delete')->name('user.blog.delete');
@@ -364,7 +401,6 @@ Route::domain($domain)->group(function () {
 
         // Summernote image upload
         Route::post('/summernote/upload', 'Admin\SummernoteController@upload')->name('user.summernote.upload');
-
 
         //user skills
         Route::group(['middleware' => 'checkUserPermission:Skill'], function () {
@@ -387,7 +423,6 @@ Route::domain($domain)->group(function () {
             Route::post('/achievement/delete', 'User\AchievementController@delete')->name('user.achievement.delete');
             Route::post('/achievement/bulk-delete', 'User\AchievementController@bulkDelete')->name('user.achievement.bulk.delete');
         });
-
 
         Route::group(['middleware' => 'checkUserPermission:Portfolio'], function () {
             //user portfolio categories
@@ -479,6 +514,16 @@ Route::domain($domain)->group(function () {
         Route::post('/razorpay/update', 'User\GatewayController@razorpayUpdate')->name('user.razorpay.update');
         Route::post('/mercadopago/update', 'User\GatewayController@mercadopagoUpdate')->name('user.mercadopago.update');
 
+        Route::post('/iyzico/update', 'User\GatewayController@updateIyzicoInfo')->name('user.iyzico.update');
+        Route::post('/midtrans/update', 'User\GatewayController@updateMidtransInfo')->name('user.midtrans.update');
+        Route::post('/perfect_money/update', 'User\GatewayController@updatePerfectMoneyInfo')->name('user.perfect_money.update');
+        Route::post('/myfatoorah/update', 'User\GatewayController@updateMyFatoorahInfo')->name('user.myfatoorah.update');
+        Route::post('/toyyibpay/update', 'User\GatewayController@updateToyyibpayInfo')->name('user.toyyibpay.update');
+        Route::post('/phonepe/update', 'User\GatewayController@updatePhonepeInfo')->name('user.phonepe.update');
+        Route::post('/paytabs/update', 'User\GatewayController@updatePaytabsInfo')->name('user.paytabs.update');
+        Route::post('/zendit/update', 'User\GatewayController@updateXenditInfo')->name('user.zendit.update');
+        Route::post('/yoco/update', 'User\GatewayController@updateYocoInfo')->name('user.yoco.update');
+
         // User Offline Gateway Routes
         Route::get('/offline/gateways', 'User\GatewayController@offline')->name('user.gateway.offline');
         Route::post('/offline/gateway/store', 'User\GatewayController@store')->name('user.gateway.offline.store');
@@ -488,8 +533,8 @@ Route::domain($domain)->group(function () {
     });
 
     /*=======================================================
-    ******************** Admin Dashboard Routes **********************
-    =======================================================*/
+         ******************** Admin Dashboard Routes **********************
+         =======================================================*/
 
     Route::group(['prefix' => 'admin', 'middleware' => ['guest:admin', 'adminLang']], function () {
         Route::get('/', 'Admin\LoginController@login')->name('admin.login');
@@ -501,7 +546,6 @@ Route::domain($domain)->group(function () {
     Route::get('/set-locale-admin', 'Admin\BasicController@setLocaleAdmin')->name('set-Locale-admin');
 
     Route::group(['prefix' => 'admin', 'middleware' => ['auth:admin', 'checkstatus', 'adminLang']], function () {
-
         // RTL check
         Route::get('/rtlcheck/{langid}', 'Admin\LanguageController@rtlcheck')->name('admin.rtlcheck');
 
@@ -526,7 +570,6 @@ Route::domain($domain)->group(function () {
         Route::post('/profile/update', 'Admin\ProfileController@updateProfile')->name('admin.updateProfile');
 
         Route::group(['middleware' => 'checkpermission:Settings'], function () {
-
             // Admin Favicon Routes
             Route::get('/favicon', 'Admin\BasicController@favicon')->name('admin.favicon');
             Route::post('/favicon/post', 'Admin\BasicController@updatefav')->name('admin.favicon.update');
@@ -575,7 +618,6 @@ Route::domain($domain)->group(function () {
             Route::get('/sections', 'Admin\BasicController@sections')->name('admin.sections.index');
             Route::post('/sections/update', 'Admin\BasicController@updatesections')->name('admin.sections.update');
 
-
             // Admin Cookie Alert Routes
             Route::get('/cookie-alert', 'Admin\BasicController@cookiealert')->name('admin.cookie.alert');
             Route::post('/cookie-alert/{langid}/update', 'Admin\BasicController@updatecookie')->name('admin.cookie.update');
@@ -608,7 +650,6 @@ Route::domain($domain)->group(function () {
         });
 
         Route::group(['middleware' => 'checkpermission:Home Page'], function () {
-
             // Admin Hero Section Image & Text Routes
             Route::get('/herosection/imgtext', 'Admin\HerosectionController@imgtext')->name('admin.herosection.imgtext');
             Route::post('/herosection/{langid}/update', 'Admin\HerosectionController@update')->name('admin.herosection.update');
@@ -687,11 +728,11 @@ Route::domain($domain)->group(function () {
             Route::get('popup/types', 'Admin\PopupController@types')->name('admin.popup.types');
             Route::get('popup/{id}/edit', 'Admin\PopupController@edit')->name('admin.popup.edit');
             Route::get('popup/create', 'Admin\PopupController@create')->name('admin.popup.create');
-            Route::post('popup/store', 'Admin\PopupController@store')->name('admin.popup.store');;
+            Route::post('popup/store', 'Admin\PopupController@store')->name('admin.popup.store');
             Route::post('popup/delete', 'Admin\PopupController@delete')->name('admin.popup.delete');
             Route::post('popup/bulk-delete', 'Admin\PopupController@bulkDelete')->name('admin.popup.bulk.delete');
             Route::post('popup/status', 'Admin\PopupController@status')->name('admin.popup.status');
-            Route::post('popup/update', 'Admin\PopupController@update')->name('admin.popup.update');;
+            Route::post('popup/update', 'Admin\PopupController@update')->name('admin.popup.update');
         });
 
         Route::group(['middleware' => ['checkpermission:Registered Users', 'adminLang']], function () {
@@ -720,6 +761,26 @@ Route::domain($domain)->group(function () {
             Route::post('register/user/updatePassword', 'Admin\RegisterUserController@updatePassword')->name('register.user.updatePassword');
             //Register User end
 
+            Route::get('user/vcards', 'Admin\VcardController@index')->name('admin.register.user.vcard');
+            Route::post('user/vcards-delete', 'Admin\VcardController@delete')
+                ->name('admin.register.user.vcard_delete');
+            Route::post('user/vcards-bulkdelete', 'Admin\VcardController@bulkDelete')
+                ->name('admin.register.user.vcard_bulk_delete');
+            Route::post('user/vcards-status-update', 'Admin\VcardController@statusUpdate')
+                ->name('admin.register.user.vcard_status_update');
+            Route::post('user/add-vcard-ptemplate', 'Admin\VcardController@addPtemplate')
+                ->name('admin.register.user.add_vcard_ptemplate');
+            Route::post('user/edit-vcard-ptemplate', 'Admin\VcardController@editPtemplate')
+                ->name('admin.register.user.edit_vcard_ptemplate');
+            Route::post('user/delete-prevtemplate', 'Admin\VcardController@deletePrevTemplate')
+                ->name('admin.register.user.delete_prevtemplate');
+
+
+            Route::get('user/cv', 'Admin\CvController@cv')->name('admin.register.user.cv');
+            Route::post('user/cv-status-update', 'Admin\CvController@statusUpdate')->name('admin.register.user.cv_status_update');
+            Route::post('user/cv-add-template', 'Admin\CvController@addPtemplate')->name('admin.register.user.cv_template_add');
+            Route::post('user/cv-edit-template', 'Admin\CvController@editPtemplate')->name('admin.register.user.cv_template_update');
+            Route::post('user/cv-delete-template', 'Admin\CvController@deletePrevTemplate')->name('admin.register.user.cv_template_delete');
         });
 
         Route::group(['middleware' => 'checkpermission:FAQ Management'], function () {
@@ -754,7 +815,6 @@ Route::domain($domain)->group(function () {
         });
 
         Route::group(['middleware' => 'checkpermission:Sitemap'], function () {
-
             Route::get('/sitemap', 'Admin\SitemapController@index')->name('admin.sitemap.index');
             Route::post('/sitemap/store', 'Admin\SitemapController@store')->name('admin.sitemap.store');
             Route::get('/sitemap/{id}/update', 'Admin\SitemapController@update')->name('admin.sitemap.update');
@@ -781,6 +841,17 @@ Route::domain($domain)->group(function () {
             Route::post('/mollie/update', 'Admin\GatewayController@mollieUpdate')->name('admin.mollie.update');
             Route::post('/razorpay/update', 'Admin\GatewayController@razorpayUpdate')->name('admin.razorpay.update');
             Route::post('/mercadopago/update', 'Admin\GatewayController@mercadopagoUpdate')->name('admin.mercadopago.update');
+
+            // for shohag-4.0
+            Route::post('/midtrans', 'Admin\GatewayController@updateMidtransInfo')->name('admin.update_midtrans_info');
+            Route::post('/iyzico', 'Admin\GatewayController@updateIyzicoInfo')->name('admin.update_iyzico_info');
+            Route::post('/paytabs', 'Admin\GatewayController@updatePaytabsInfo')->name('admin.update_paytabs_info');
+            Route::post('/toyyibpay', 'Admin\GatewayController@updateToyyibpayInfo')->name('admin.update_toyyibpay_info');
+            Route::post('/phonepe', 'Admin\GatewayController@updatePhonepeInfo')->name('admin.update_phonepe_info');
+            Route::post('/yoco', 'Admin\GatewayController@updateYocoInfo')->name('admin.update_yoco_info');
+            Route::post('/myfatoorah', 'Admin\GatewayController@updateMyFatoorahInfo')->name('admin.update_myfatoorah_info');
+            Route::post('/xendit', 'Admin\GatewayController@updateXenditInfo')->name('admin.update_xendit_info');
+            Route::post('/perfect-money', 'Admin\GatewayController@updatePerfectMoneyInfo')->name('admin.update_perfect_money_info');
 
             // Admin Offline Gateway Routes
             Route::get('/offline/gateways', 'Admin\GatewayController@offline')->name('admin.gateway.offline');
@@ -821,7 +892,13 @@ Route::domain($domain)->group(function () {
             Route::post('/language/store', 'Admin\LanguageController@store')->name('admin.language.store');
             Route::post('/language/upload', 'Admin\LanguageController@upload')->name('admin.language.upload');
             Route::post('/language/{id}/uploadUpdate', 'Admin\LanguageController@uploadUpdate')->name('admin.language.uploadUpdate');
-            Route::post('/language/{id}/default', 'Admin\LanguageController@default')->name('admin.language.default');
+            Route::post(
+                '/language/{id}/default',
+                'Admin\LanguageController
+
+    @default
+        ',
+            )->name('admin.language.default');
             Route::post('/language/{id}/delete', 'Admin\LanguageController@delete')->name('admin.language.delete');
             Route::post('/language/update', 'Admin\LanguageController@update')->name('admin.language.update');
             Route::post('/language/{id}/update/keyword', 'Admin\LanguageController@updateKeyword')->name('admin.language.updateKeyword');
@@ -890,10 +967,10 @@ Route::domain($domain)->group(function () {
         Route::post('/admin/contact-msg', 'Front\FrontendController@adminContactMessage')->name('front.admin.contact.message');
         //checkout payment gateway routes
         Route::prefix('membership')->group(function () {
-            Route::get('paypal/success', "Payment\PaypalController@successPayment")->name('membership.paypal.success');
-            Route::get('paypal/cancel', "Payment\PaypalController@cancelPayment")->name('membership.paypal.cancel');
-            Route::get('stripe/cancel', "Payment\StripeController@cancelPayment")->name('membership.stripe.cancel');
-            Route::post('paytm/payment-status', "Payment\PaytmController@paymentStatus")->name('membership.paytm.status');
+            Route::get('paypal/success', 'Payment\PaypalController@successPayment')->name('membership.paypal.success');
+            Route::get('paypal/cancel', 'Payment\PaypalController@cancelPayment')->name('membership.paypal.cancel');
+            Route::get('stripe/cancel', 'Payment\StripeController@cancelPayment')->name('membership.stripe.cancel');
+            Route::post('paytm/payment-status', 'Payment\PaytmController@paymentStatus')->name('membership.paytm.status');
             Route::get('paystack/success', 'Payment\PaystackController@successPayment')->name('membership.paystack.success');
             Route::post('mercadopago/cancel', 'Payment\paymenMercadopagoController@cancelPayment')->name('membership.mercadopago.cancel');
             Route::post('mercadopago/success', 'Payment\MercadopagoController@successPayment')->name('membership.mercadopago.success');
@@ -908,21 +985,37 @@ Route::domain($domain)->group(function () {
             Route::get('anet/cancel', 'Payment\AuthorizenetController@cancelPayment')->name('membership.anet.cancel');
             Route::get('/offline/success', 'Front\CheckoutController@offlineSuccess')->name('membership.offline.success');
             Route::get('/trial/success', 'Front\CheckoutController@trialSuccess')->name('membership.trial.success');
+
+            // new payments start
+            Route::get('midtrans/cancel', 'Payment\MidtransController@cancelPayment')->name('membership.midtrans.cancel');
+            Route::get('/midtrans/success/{id}', 'Payment\MidtransController@cardNotify')->name('membership.midtrans.success');
+            Route::post('/iyzico/success', 'Payment\IyzicoController@successPayment')->name('membership.iyzico.success');
+            Route::get('iyzico/cancel', 'Payment\IyzicoController@cancelPayment')->name('membership.iyzico.cancel');
+            Route::post('/paytabs/success', 'Payment\PaytabsController@successPayment')->name('membership.paytabs.success');
+            Route::get('paytabs/cancel', 'Payment\PaytabsController@cancelPayment')->name('membership.paytabs.cancel');
+            Route::get('/toyyibpay/success', 'Payment\ToyyibpayController@successPayment')->name('membership.toyyibpay.success');
+            Route::get('toyyibpay/cancel', 'Payment\ToyyibpayController@cancelPayment')->name('membership.toyyibpay.cancel');
+            Route::any('/phonepe/success', 'Payment\PhonePeController@successPayment')->name('membership.phonepe.success');
+            Route::get('phonepe/cancel', 'Payment\PhonePeController@cancelPayment')->name('membership.phonepe.cancel');
+            Route::any('/yoco/success', 'Payment\YocoController@successPayment')->name('membership.yoco.success');
+            Route::get('yoco/cancel', 'Payment\YocoController@cancelPayment')->name('membership.yoco.cancel');
+            Route::get('/xendit/success', 'Payment\XenditController@successPayment')->name('membership.xendit.success');
+            Route::get('xendit/cancel', 'Payment\XenditController@cancelPayment')->name('membership.xendit.cancel');
+
+            Route::get('/perfect_money/success', 'Payment\PerfectMoneyController@successPayment')->name('membership.perfect_money.success');
+            Route::get('perfect_money/cancel', 'Payment\PerfectMoneyController@cancelPayment')->name('membership.perfect_money.cancel');
         });
     });
 });
 
+
+/*
+|--------------------------------------------------------------------------
+| user-front routes
+|--------------------------------------------------------------------------
+*/
 $parsedUrl = parse_url(url()->current());
-
-// dd($parsedUrl);
-// Output:
-// array:3 [▼
-//   "scheme" => "http"
-//   "host" => "domain.ext"
-//   "path" => "/username"
-// ]
-
-$host = str_replace("www.", "", $parsedUrl['host']);
+$host = str_replace('www.', '', $parsedUrl['host']);
 if (array_key_exists('host', $parsedUrl)) {
     // if it is a path based URL
     if ($host == env('WEBSITE_HOST')) {
@@ -942,27 +1035,27 @@ if (array_key_exists('host', $parsedUrl)) {
     }
 }
 
-
 Route::group(['domain' => $domain, 'prefix' => $prefix], function () {
-
-
+    /*
+    |--------------------------------------------------------------------------
+    | Appointment Checkout Routes
+    |--------------------------------------------------------------------------
+    */
     Route::get('success', function () {
         return view('user-front.online-success');
     });
-    // customer start
     Route::post('/checkout', 'Front\UsercheckoutController@userCheckout')->name('customer.checkout')->middleware('userWebsiteLang');
     Route::get('/checkout/payment', 'Front\UsercheckoutController@checkoutFinal')->name('customer.payment')->middleware('userWebsiteLang');
     Route::post('/appointment/checkout', 'Front\UsercheckoutController@checkout')->name('front.user.appointment.checkout')->middleware('userWebsiteLang');
-    // payment for appointment start
+
     Route::prefix('appointment')->group(function () {
         Route::get('/online/success/{appointment}', 'Front\UsercheckoutController@customerSuccess')->name('customer.success.page');
-        Route::get('paypal/success', "User\Payment\PaypalController@successPayment")->name('customer.appointment.paypal.success');
-        Route::get('paypal/cancel', "User\Payment\PaypalController@cancelPayment")->name('customer.appointment.paypal.cancel');
-        Route::get('stripe/cancel', "User\Payment\StripeController@cancelPayment")->name('customer.appointment.stripe.cancel');
+        Route::get('paypal/success', 'User\Payment\PaypalController@successPayment')->name('customer.appointment.paypal.success');
+        Route::get('paypal/cancel', 'User\Payment\PaypalController@cancelPayment')->name('customer.appointment.paypal.cancel');
+        Route::get('stripe/cancel', 'User\Payment\StripeController@cancelPayment')->name('customer.appointment.stripe.cancel');
         Route::get('paystack/success', 'User\Payment\PaystackController@successPayment')->name('customer.appointment.paystack.success');
         Route::post('mercadopago/cancel', 'User\Payment\paymenMercadopagoController@cancelPayment')->name('customer.appointment.mercadopago.cancel');
         Route::post('mercadopago/success', 'User\Payment\MercadopagoController@successPayment')->name('customer.appointment.mercadopago.success');
-        // Route::get('mercadopago/success/test', 'User\Payment\MercadopagoController@successPayment')->name('customer.appointment.mercadopago.success');
         Route::post('razorpay/success', 'User\Payment\RazorpayController@successPayment')->name('customer.appointment.razorpay.success');
         Route::post('razorpay/cancel', 'User\Payment\RazorpayController@cancelPayment')->name('customer.appointment.razorpay.cancel');
         Route::get('instamojo/success', 'User\Payment\InstamojoController@successPayment')->name('customer.appointment.instamojo.success');
@@ -974,51 +1067,98 @@ Route::group(['domain' => $domain, 'prefix' => $prefix], function () {
         Route::get('anet/cancel', 'User\Payment\AuthorizenetController@cancelPayment')->name('customer.appointment.anet.cancel');
         Route::get('/offline/success', 'Front\UsercheckoutController@offlineSuccess')->name('customer.appointment.offline.success');
         Route::get('/trial/success', 'Front\CheckoutController@trialSuccess')->name('customer.appointment.trial.success');
-        Route::post('paytm/payment-status', "User\Payment\PaytmController@paymentStatus")->name('customer.appointment.paytm.status');
+        Route::post('paytm/payment-status', 'User\Payment\PaytmController@paymentStatus')->name('customer.appointment.paytm.status');
+
+
+        Route::get('/midtrans/notify', 'User\Payment\MidtransController@creditCardNotify')
+            ->name('customer.appointment.midtrans.notify');
+        Route::get('/midtrans/cancel', 'User\Payment\MidtransController@cancelPayment')
+            ->name('customer.appointment.midtrans.cancel');
+
+        Route::post('/iyzico/notify', 'User\Payment\IyzicoController@successPayment')
+            ->name('customer.appointment.lyzico.notify');
+        Route::get('/iyzico/cancel', 'User\Payment\IyzicoController@cancelPayment')
+            ->name('customer.appointment.lyzico.cancel');
+
+        Route::post('/paytabs/notify', 'User\Payment\PaytabsController@successPayment')
+            ->name('customer.appointment.paytabs.notify');
+        Route::get('/paytabs/cancel', 'User\Payment\PaytabsController@cancelPayment')
+            ->name('customer.appointment.paytabs.cancel');
+
+        Route::get('/toyyibpay/notify', 'User\Payment\ToyyibpayController@successPayment')
+            ->name('customer.appointment.toyyibpay.notify');
+        Route::get('/toyyibpay/cancel', 'User\Payment\ToyyibpayController@cancelPayment')
+            ->name('customer.appointment.toyyibpay.cancel');
+
+        Route::get('/phonepe/notify', 'User\Payment\PhonePeController@successPayment')
+            ->name('customer.appointment.phonepe.notify');
+        Route::get('/phonepe/cancel', 'User\Payment\PhonePeController@cancelPayment')
+            ->name('customer.appointment.phonepe.cancel');
+
+        Route::get('/yoco/notify', 'User\Payment\YocoController@successPayment')
+            ->name('customer.appointment.yoco.notify');
+        Route::get('/yoco/cancel', 'User\Payment\YocoController@cancelPayment')
+            ->name('customer.appointment.yoco.cancel');
+
+        Route::get('/myfatoorah/notify', 'User\Payment\MyFatoorahController@successPayment')
+            ->name('customer.appointment.myfatoorah.notify');
+        Route::get('/myfatoorah/cancel', 'User\Payment\MyFatoorahController@cancelPayment')
+            ->name('customer.appointment.myfatoorah.cancel');
+
+        Route::get('/xendit/notify', 'User\Payment\XenditController@successPayment')
+            ->name('customer.appointment.xendit.notify');
+        Route::get('/xendit/cancel', 'User\Payment\XenditController@cancelPayment')
+            ->name('customer.appointment.xendit.cancel');
+
+        Route::get('/perfect_money/notify', 'User\Payment\PerfectMoneyController@successPayment')
+            ->name('customer.appointment.perfect_money.notify');
+        Route::get('/perfect_money/cancel', 'User\Payment\PerfectMoneyController@cancelPayment')
+            ->name('customer.appointment.perfect_money.cancel');
     });
-    // payment for appointment end
 
     // user redirect to dashboard route
-    Route::prefix('/user')->middleware(['auth:customer', 'activeCustomer', 'userWebsiteLang'])->group(function () {
-        // customer checkout start
-        Route::get('/dashboard', 'Front\CustomerController@redirectToDashboard')->name('customer.dashboard');
-        Route::get('/change-password',  'Front\CustomerController@changePassword')->name('customer.change_password');
-        // update password route
-        Route::post('/update-password',  'Front\CustomerController@updatePassword')->name('customer.update_password');
-        // user logout attempt route
-        // edit profile route
-        Route::get('/edit-profile', 'Front\CustomerController@editProfile')->name('customer.edit_profile');
-        // my appointments route
-        Route::get('/my-appointments', 'Front\CustomerController@appointments')->name('customer.appointments');
-        Route::get('/appointment-details/{appointment}', 'Front\CustomerController@appointmentDetails')->name('customer.appointments.details');
-        // update profile route
-        Route::post('/update-profile', 'Front\CustomerController@updateProfile')->name('customer.update_profile');
-        Route::get('/logout',  'Front\CustomerController@logoutSubmit')->name('customer.logout');
-    });
-    Route::prefix('/user')->middleware(['guest:customer', 'userWebsiteLang'])->group(function () {
-
-        // user redirect to login page route
-        Route::get('/login',  'Front\CustomerController@login')->name('customer.login');
-        // user login submit route
-        Route::post('/login-submit', 'Front\CustomerController@loginSubmit')->name('customer.login_submit');
-        // user forget password route
-        Route::get('/forget-password', 'Front\CustomerController@forgetPassword')->name('customer.forget_password');
-        // send mail to user for forget password route
-        Route::post('/send-forget-password-mail', 'Front\CustomerController@sendMail')->name('customer.send_forget_password_mail');
-        // reset password route
-        Route::get('/reset-password', 'Front\CustomerController@resetPassword')->name('customer.reset_password');
-        // user reset password submit route
-        Route::post('/reset-password-submit', 'Front\CustomerController@resetPasswordSubmit')->name('customer.reset_password_submit');
-        // user redirect to signup page route
-        Route::get('/signup', 'Front\CustomerController@signup')->name('customer.signup');
-        // user signup submit route
-        Route::post('/signup-submit', 'Front\CustomerController@signupSubmit')->name('customer.signup.submit');
-        // signup verify route
-        Route::get('/signup-verify/{token}', 'Front\CustomerController@signupVerify')->name('customer.signup.verify');
-    });
+    Route::prefix('/user')
+        ->middleware(['auth:customer', 'activeCustomer', 'userWebsiteLang'])
+        ->group(function () {
+            // customer checkout start
+            Route::get('/dashboard', 'Front\CustomerController@redirectToDashboard')->name('customer.dashboard');
+            Route::get('/change-password', 'Front\CustomerController@changePassword')->name('customer.change_password');
+            // update password route
+            Route::post('/update-password', 'Front\CustomerController@updatePassword')->name('customer.update_password');
+            // user logout attempt route
+            // edit profile route
+            Route::get('/edit-profile', 'Front\CustomerController@editProfile')->name('customer.edit_profile');
+            // my appointments route
+            Route::get('/my-appointments', 'Front\CustomerController@appointments')->name('customer.appointments');
+            Route::get('/appointment-details/{appointment}', 'Front\CustomerController@appointmentDetails')->name('customer.appointments.details');
+            // update profile route
+            Route::post('/update-profile', 'Front\CustomerController@updateProfile')->name('customer.update_profile');
+            Route::get('/logout', 'Front\CustomerController@logoutSubmit')->name('customer.logout');
+        });
+    Route::prefix('/user')
+        ->middleware(['guest:customer', 'userWebsiteLang'])
+        ->group(function () {
+            // user redirect to login page route
+            Route::get('/login', 'Front\CustomerController@login')->name('customer.login');
+            // user login submit route
+            Route::post('/login-submit', 'Front\CustomerController@loginSubmit')->name('customer.login_submit');
+            // user forget password route
+            Route::get('/forget-password', 'Front\CustomerController@forgetPassword')->name('customer.forget_password');
+            // send mail to user for forget password route
+            Route::post('/send-forget-password-mail', 'Front\CustomerController@sendMail')->name('customer.send_forget_password_mail');
+            // reset password route
+            Route::get('/reset-password', 'Front\CustomerController@resetPassword')->name('customer.reset_password');
+            // user reset password submit route
+            Route::post('/reset-password-submit', 'Front\CustomerController@resetPasswordSubmit')->name('customer.reset_password_submit');
+            // user redirect to signup page route
+            Route::get('/signup', 'Front\CustomerController@signup')->name('customer.signup');
+            // user signup submit route
+            Route::post('/signup-submit', 'Front\CustomerController@signupSubmit')->name('customer.signup.submit');
+            // signup verify route
+            Route::get('/signup-verify/{token}', 'Front\CustomerController@signupVerify')->name('customer.signup.verify');
+        });
     // customer end
-    Route::get('/', 'Front\FrontendController@userDetailView')
-        ->name('front.user.detail.view');
+    Route::get('/', 'Front\FrontendController@userDetailView')->name('front.user.detail.view');
 
     Route::get('/about', 'Front\FrontendController@userAbout')->name('front.user.about');
 
@@ -1053,6 +1193,9 @@ Route::group(['domain' => $domain, 'prefix' => $prefix], function () {
     Route::group(['middleware' => ['routeAccess:Portfolio']], function () {
         Route::get('/portfolios', 'Front\FrontendController@userPortfolios')->name('front.user.portfolios');
         Route::get('/portfolio/{slug}/{id}', 'Front\FrontendController@userPortfolioDetail')->name('front.user.portfolio.detail');
+    });
+    Route::group(['middleware' => ['routeAccess:Gallery']], function () {
+        Route::get('/gallery', 'Front\FrontendController@userGallery')->name('front.user.gallery');
     });
     Route::get('/vcard/{id}', 'Front\FrontendController@vcard')->name('front.user.vcard');
     Route::get('/vcard-import/{id}', 'Front\FrontendController@vcardImport')->name('front.user.vcardImport');

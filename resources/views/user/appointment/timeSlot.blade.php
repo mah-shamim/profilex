@@ -17,7 +17,7 @@
 @section('content')
     <div class="page-header">
         <h4 class="page-title">
-            {{ __('Appointment Settings') }}
+            {{ __('Time Slots') }}
             <ul class="breadcrumbs">
                 <li class="nav-home">
                     <a href="{{ route('user-dashboard') }}">
@@ -29,14 +29,14 @@
                 </li>
                 <li class="nav-item">
                     <a href="{{ route('user.appointment.timeslot', ['language' => request('language')]) }}">
-                        {{  __('Time Slot Management') }}</a>
+                        {{ __('Appointment Settings') }}</a>
                 </li>
                 <li class="separator">
                     <i class="flaticon-right-arrow"></i>
                 </li>
                 <li class="nav-item">
                     <a href="#">
-                        {{ __('Days') }}
+                        {{ __('Time Slots') }}
                     </a>
                 </li>
             </ul>
@@ -46,7 +46,7 @@
 
             <div class="card">
                 <div class="card-header">
-                    <h3> {{ __('Time Slot Management') }}</h3>
+                    <h3> {{ __('Time Slots') }}</h3>
                 </div>
                 <div class="card-body">
                     <div class="row">
@@ -55,9 +55,9 @@
                                 <table class="table table-striped mt-3">
                                     <thead>
                                         <tr>
-                                            <th scope="col">{{  __('Day') }}</th>
+                                            <th scope="col">{{ __('Day') }}</th>
                                             <th scope="col">{{ __('Time slots') }} </th>
-                                            <th scope="col">{{  __('Weekend') }}</th>
+                                            <th scope="col">{{ __('Weekend') }}</th>
                                         </tr>
                                     </thead>
 
@@ -67,7 +67,7 @@
                                                 <td>{{ __($day->day) }}</td>
                                                 <td>
                                                     <a class="btn btn-info btn-sm"
-                                                        href="{{ route('user.timeslot.management', ['language' => $userDashboardLang->code,'day' => $day->day ]) }}">{{ __('Manage') }}</a>
+                                                        href="{{ route('user.timeslot.management', ['language' => $userDashboardLang->code, 'day' => $day->day]) }}">{{ __('Manage') }}</a>
                                                 </td>
                                                 <td>
                                                     <form id="daysWeekend{{ $day->id }}" class="d-inline-block"

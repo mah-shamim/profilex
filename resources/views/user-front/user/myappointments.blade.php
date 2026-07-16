@@ -1,4 +1,9 @@
 @extends("user.$folder.layout")
+@section('styles')
+    @if (isset($css_file) && ($userBs->theme == 9 || $userBs->theme == 10 || $userBs->theme == 11 || $userBs->theme == 12))
+        <link rel="stylesheet" href="{{ $css_file }}">
+    @endif
+@endsection
 @section('tab-title')
     {{ $keywords['My_Appointments'] ?? 'My Appointments' }}
 @endsection
@@ -9,7 +14,7 @@
     {{ $keywords['My_Appointments'] ?? 'My Appointments' }}
 @endsection
 @section('content')
-    @if ($userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8)
+    @if ($userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8 || $userBs->theme == 9 || $userBs->theme == 10 || $userBs->theme == 11 || $userBs->theme == 12)
         <!--====== Breadcrumbs Start ======-->
         <section class="breadcrumbs-section">
             <div class="container">

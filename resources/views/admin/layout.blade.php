@@ -13,10 +13,10 @@
     @php
         $default = \App\Models\Language::where('is_default', 1)->first();
     @endphp
-    
 @endif
 {{-- <html lang="{{ !empty($selLang) ? $selLang->code : 'en' }}" @if (!empty($selLang) && $selLang->rtl == 1) dir="rtl" @endif> --}}
 <html lang="{{ $default->code }}" @if (!empty($default) && $default->rtl == 1) dir="rtl" @endif>
+
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -41,7 +41,7 @@
         </style>
     @endif
 
-    
+
 
     @if (!empty($default) && $default->rtl == 1)
         <!--====== RTL Style css ======-->
@@ -82,7 +82,6 @@
     </div>
 
     @includeif('admin.partials.scripts')
-
     {{-- Loader --}}
     <div class="request-loader">
         <img src="{{ asset('assets/admin/img/loader.gif') }}" alt="">

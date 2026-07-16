@@ -323,9 +323,10 @@
                         <div class="form-group">
                             <label for="">{{ __('Payment Gateway') }} *</label>
                             <select name="payment_gateway" class="form-control">
+
                                 @if (!empty($gateways))
                                     @foreach ($gateways as $gateway)
-                                        <option value="{{ $gateway->name }}">{{ __($gateway->name) }}</option>
+                                        <option value="{{ $gateway->name }}">{{ $gateway->name }}</option>
                                     @endforeach
                                 @endif
                             </select>

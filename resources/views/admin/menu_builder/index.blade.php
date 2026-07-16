@@ -16,7 +16,7 @@
     @endphp
 @endif
 @php
-$selLang = \App\Models\Language::where('code', request()->input('language'))->first();
+    $selLang = \App\Models\Language::where('code', request()->input('language'))->first();
 @endphp
 @if (!empty($selLang) && $selLang->rtl == 1)
     @section('styles')
@@ -76,6 +76,17 @@ $selLang = \App\Models\Language::where('code', request()->input('language'))->fi
                                         <li class="list-group-item">{{ __('Home') }} <a data-text="{{ __('Home') }}"
                                                 data-type="home" class="addToMenus btn btn-primary btn-sm float-right"
                                                 href="">{{ __('Add to Menus') }}</a></li>
+                                        <li class="list-group-item">{{ __('Website Templates') }} <a
+                                                data-text="{{ __('Website Templates') }}" data-type="website_templates"
+                                                class="addToMenus btn btn-primary btn-sm float-right"
+                                                href="">{{ __('Add to Menus') }}</a></li>
+                                        <li class="list-group-item">{{ __('Cv Templates') }} <a
+                                                data-text="{{ __('Cv Templates') }}" data-type="cv_templates"
+                                                class="addToMenus btn btn-primary btn-sm float-right"
+                                                href="">{{ __('Add to Menus') }}</a></li>
+                                        <li class="list-group-item">{{ __('Vcards') }} <a data-text="{{ __('Vcards') }}"
+                                                data-type="vcards" class="addToMenus btn btn-primary btn-sm float-right"
+                                                href="">{{ __('Add to Menus') }}</a></li>
                                         <li class="list-group-item">{{ __('Profiles') }}
                                             <a data-text="{{ __('Profiles') }}" data-type="profiles"
                                                 class="addToMenus btn btn-primary btn-sm float-right"
@@ -86,7 +97,7 @@ $selLang = \App\Models\Language::where('code', request()->input('language'))->fi
                                                 class="addToMenus btn btn-primary btn-sm float-right"
                                                 href="">{{ __('Add to Menus') }}</a>
                                         </li>
-                                        <li class="list-group-item">{{ __('Blogs') }}
+                                        <li class="list-group-item">{{ __('Blog') }}
                                             <a data-text="{{ __('Blogs') }}" data-type="blogs"
                                                 class="addToMenus btn btn-primary btn-sm float-right"
                                                 href="">{{ __('Add to Menus') }}</a>

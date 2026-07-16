@@ -1,8 +1,14 @@
 @extends('user.layout')
 
 @php
-    $selLang = \App\Models\User\Language::where([['code', \Illuminate\Support\Facades\Session::get('currentLangCode')], ['user_id', \Illuminate\Support\Facades\Auth::id()]])->first();
-    $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Support\Facades\Auth::id()], ['is_default', 1]])->first();
+    $selLang = \App\Models\User\Language::where([
+        ['code', \Illuminate\Support\Facades\Session::get('currentLangCode')],
+        ['user_id', \Illuminate\Support\Facades\Auth::id()],
+    ])->first();
+    $userDefaultLang = \App\Models\User\Language::where([
+        ['user_id', \Illuminate\Support\Facades\Auth::id()],
+        ['is_default', 1],
+    ])->first();
     $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support\Facades\Auth::id())->get();
 @endphp
 @if (!empty($selLang) && $selLang->rtl == 1)
@@ -64,7 +70,7 @@
                                     {{ __('Add Portfolios') }}</a>
                                 <button class="btn btn-danger float-right btn-sm mr-2 d-none bulk-delete"
                                     data-href="{{ route('user.portfolio.bulk.delete') }}"><i
-                                        class="flaticon-interface-5"></i> {{  __('Delete') }}</button>
+                                        class="flaticon-interface-5"></i> {{ __('Delete') }}</button>
                             @endif
                         </div>
                     </div>
@@ -89,10 +95,12 @@
                                                     <th scope="col">{{ __('Image') }}</th>
                                                     <th scope="col">{{ __('Title') }}</th>
                                                     <th scope="col">{{ __('Category') }}</th>
+                                                     @if ($userBs->theme != 10 && $userBs->theme != 11)
                                                     <th scope="col">{{ __('Featured') }}</th>
+                                                    @endif
                                                     <th scope="col">
                                                         {{ __('Serial Number') }} </th>
-                                                    <th scope="col">{{  __('Actions') }}</th>
+                                                    <th scope="col">{{ __('Actions') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -107,6 +115,7 @@
                                                         <td>{{ strlen($portfolio->title) > 30 ? mb_substr($portfolio->title, 0, 30, 'UTF-8') . '...' : $portfolio->title }}
                                                         </td>
                                                         <td>{{ $portfolio->bcategory->name ?? '' }}</td>
+                                                         @if ($userBs->theme != 10 && $userBs->theme != 11)
                                                         <td>
                                                             @if ($portfolio->featured == 1)
                                                                 <h2 class="d-inline-block">
@@ -120,6 +129,7 @@
                                                                 </h2>
                                                             @endif
                                                         </td>
+                                                        @endif
                                                         <td>{{ $portfolio->serial_number }}</td>
                                                         <td>
                                                             <a class="btn btn-secondary btn-sm"
@@ -167,8 +177,7 @@
 
                     {{-- Slider images upload start --}}
                     <div class="px-2">
-                        <label for=""
-                            class="mb-2"><strong>{{ __('Slider Images') }}
+                        <label for="" class="mb-2"><strong>{{ __('Slider Images') }}
                                 **</strong></label>
                         <form action="{{ route('user.portfolio.sliderstore') }}" id="my-dropzone"
                             enctype="multipart/formdata" class="dropzone create">
@@ -256,13 +265,14 @@
                             <p id="errcontent" class="mb-0 text-danger em"></p>
                         </div>
 
+                        @if ($userBs->theme != 10 && $userBs->theme != 11)
+                            <div class="form-group">
+                                <label for="featured" class="my-label mr-3">{{ __('Featured') }}</label>
+                                <input id="featured" type="checkbox" name="featured" value="1">
+                                <p id="errfeatured" class="mb-0 text-danger em"></p>
+                            </div>
+                        @endif
 
-                        <div class="form-group">
-                            <label for="featured"
-                                class="my-label mr-3">{{ __('Featured') }}</label>
-                            <input id="featured" type="checkbox" name="featured" value="1">
-                            <p id="errfeatured" class="mb-0 text-danger em"></p>
-                        </div>
                         <div class="form-group">
                             <label for="">{{ __('Meta Keywords') }}</label>
                             <input type="text" class="form-control" name="meta_keywords" value=""
@@ -275,8 +285,7 @@
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary"
-                        data-dismiss="modal">{{ __('Close') }}</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
                     <button id="" data-form="ajaxForm" type="button"
                         class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
                 </div>

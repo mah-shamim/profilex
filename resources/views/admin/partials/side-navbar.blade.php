@@ -115,7 +115,7 @@
                                 </li>
                                 <li
                                     class="@if (request()->path() == 'admin/coupon') active
-                            @elseif(request()->routeIs('admin.coupon.edit')) active 
+                            @elseif(request()->routeIs('admin.coupon.edit')) active
                             @endif">
                                     <a href="{{ route('admin.coupon.index') . '?language=' . $default->code }}">
                                         <span class="sub-item">{{ __('Coupons') }}</span>
@@ -250,6 +250,8 @@
           @if (request()->path() == 'admin/register/users') active
           @elseif(request()->is('admin/register/user/details/*')) active
           @elseif(request()->routeIs('admin.register.user.settings')) active
+          @elseif(request()->routeIs('admin.register.user.vcard')) active
+          @elseif(request()->routeIs('admin.register.user.cv')) active
           @elseif (request()->routeIs('register.user.changePass')) active @endif">
                         <a data-toggle="collapse" href="#registeredUser">
                             <i class="la flaticon-users"></i>
@@ -260,6 +262,8 @@
             @if (request()->path() == 'admin/register/users') show
             @elseif(request()->is('admin/register/user/details/*')) show
             @elseif(request()->routeIs('admin.register.user.settings')) show
+            @elseif(request()->routeIs('admin.register.user.vcard')) show
+            @elseif(request()->routeIs('admin.register.user.cv')) show
             @elseif (request()->routeIs('register.user.changePass')) show @endif"
                             id="registeredUser">
                             <ul class="nav nav-collapse">
@@ -273,6 +277,16 @@
                                 <li class="@if (request()->path() == 'admin/register/users') active @endif">
                                     <a href="{{ route('admin.register.user') . '?language=' . $default->code }}">
                                         <span class="sub-item">{{ __('Registered Users') }}</span>
+                                    </a>
+                                </li>
+                                <li class="@if (request()->routeIs('admin.register.user.vcard')) active @endif">
+                                    <a href="{{ route('admin.register.user.vcard') . '?language=' . $default->code }}">
+                                        <span class="sub-item">{{ __('Users vCards') }}</span>
+                                    </a>
+                                </li>
+                                <li class="@if (request()->routeIs('admin.register.user.cv')) active @endif">
+                                    <a href="{{ route('admin.register.user.cv') . '?language=' . $default->code }}">
+                                        <span class="sub-item">{{ __('User CVs') }}</span>
                                     </a>
                                 </li>
 
@@ -475,13 +489,13 @@
                     {{-- Blogs --}}
                     <li
                         class="nav-item
-         
+
           @if (request()->path() == 'admin/bcategorys') active
           @elseif(request()->path() == 'admin/blogs') active
           @elseif(request()->is('admin/blog/*/edit')) active @endif">
                         <a data-toggle="collapse" href="#blog">
                             <i class="fas fa-blog"></i>
-                            <p>{{ __('Blogs') }}</p>
+                            <p>{{ __('Blog') }}</p>
                             <span class="caret"></span>
                         </a>
                         <div class="collapse
@@ -500,10 +514,10 @@
                 @if (request()->path() == 'admin/blogs') active
                 @elseif(request()->is('admin/blog/*/edit')) active @endif">
                                     <a href="{{ route('admin.blog.index') . '?language=' . $default->code }}">
-                                        <span class="sub-item">{{ __('Blogs') }}</span>
+                                        <span class="sub-item">{{ __('Posts') }}</span>
                                     </a>
                                 </li>
-                                
+
                             </ul>
                         </div>
                     </li>
@@ -825,10 +839,10 @@
                 @if (empty($admin->role) || (!empty($permissions) && in_array('Language Management', $permissions)))
                     {{-- Language Management Page --}}
                     <li
-                        class="nav-item   @if (request()->path() == 'admin/languages') active  
-                        @elseif(request()->is('admin/language/*/edit*')) active    
-                        @elseif(request()->is('admin/language/*/admin-keyword')) active   
-                        @elseif(request()->is('admin/language/*/edit/keyword')) active 
+                        class="nav-item   @if (request()->path() == 'admin/languages') active
+                        @elseif(request()->is('admin/language/*/edit*')) active
+                        @elseif(request()->is('admin/language/*/admin-keyword')) active
+                        @elseif(request()->is('admin/language/*/edit/keyword')) active
                         @endif">
                         <a href="{{ route('admin.language.index') . '?language=' . $default->code }}">
                             <i class="la flaticon-chat-8"></i>

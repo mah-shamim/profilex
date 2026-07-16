@@ -1,28 +1,16 @@
 @extends('user.layout')
 
 @php
-    $selLang = \App\Models\User\Language::where([['code', \Illuminate\Support\Facades\Session::get('currentLangCode')], ['user_id', \Illuminate\Support\Facades\Auth::id()]])->first();
-    $userDefaultLang = \App\Models\User\Language::where([['user_id', \Illuminate\Support\Facades\Auth::id()], ['is_default', 1]])->first();
+    $selLang = \App\Models\User\Language::where([
+        ['code', \Illuminate\Support\Facades\Session::get('currentLangCode')],
+        ['user_id', \Illuminate\Support\Facades\Auth::id()],
+    ])->first();
+    $userDefaultLang = \App\Models\User\Language::where([
+        ['user_id', \Illuminate\Support\Facades\Auth::id()],
+        ['is_default', 1],
+    ])->first();
     $userLanguages = \App\Models\User\Language::where('user_id', \Illuminate\Support\Facades\Auth::id())->get();
 @endphp
-{{-- @if (!empty($selLang) && $selLang->rtl == 1)
-    @section('styles')
-        <style>
-            form:not(.modal-form) input,
-            form:not(.modal-form) textarea,
-            form:not(.modal-form) select,
-            select[name='userLanguage'] {
-                direction: rtl;
-            }
-
-            form:not(.modal-form) .note-editor.note-frame .note-editing-area .note-editable {
-                direction: rtl;
-                text-align: right;
-            }
-        </style>
-    @endsection
-@endif --}}
-
 @section('content')
     <div class="page-header">
         <h4 class="page-title">{{ __('Services') }}</h4>
@@ -36,7 +24,7 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{  __('Service Page') }}</a>
+                <a href="#">{{ __('Service Page') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
@@ -61,7 +49,7 @@
                             @if (!is_null($userDefaultLang))
                                 <a href="#" class="btn btn-primary float-right btn-sm" data-toggle="modal"
                                     data-target="#createModal"><i class="fas fa-plus"></i>
-                                    {{  __('Add Service') }}</a>
+                                    {{ __('Add Service') }}</a>
                                 <button class="btn btn-danger float-right btn-sm mr-2 d-none bulk-delete"
                                     data-href="{{ route('user.service.bulk.delete') }}"><i class="flaticon-interface-5"></i>
                                     {{ __('Delete') }}</button>
@@ -73,7 +61,7 @@
                     <div class="row">
                         <div class="col-lg-12">
                             @if (is_null($userDefaultLang))
-                                <h3 class="text-center">{{  __('NO LANGUAGE FOUND') }}
+                                <h3 class="text-center">{{ __('NO LANGUAGE FOUND') }}
                                 </h3>
                             @else
                                 @if (count($services) == 0)
@@ -87,11 +75,11 @@
                                                     <th scope="col">
                                                         <input type="checkbox" class="bulk-check" data-val="all">
                                                     </th>
-                                                    <th scope="col">{{  __('Image') }}</th>
-                                                    <th scope="col">{{  __('Name') }}</th>
-                                                    <th scope="col">{{  __('Language') }}</th>
-                                                    <th scope="col">{{  __('Featured') }}</th>
-                                                    <th scope="col">{{  __('Actions') }}</th>
+                                                    <th scope="col">{{ __('Image') }}</th>
+                                                    <th scope="col">{{ __('Name') }}</th>
+                                                    <th scope="col">{{ __('Language') }}</th>
+                                                    <th scope="col">{{ __('Featured') }}</th>
+                                                    <th scope="col">{{ __('Actions') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -173,11 +161,10 @@
                         action="{{ route('user.service.store') }}" method="POST">
                         @csrf
                         <div class="row">
-                            <div class="col-lg-12">
+                            <div class="col-lg-6">
                                 <div class="form-group">
                                     <div class="col-12 mb-2">
-                                        <label
-                                            for="image"><strong>{{ __('Image') }}*</strong></label>
+                                        <label for="image"><strong>{{ __('Image') }}**</strong></label>
                                     </div>
                                     <div class="col-md-12 showImage mb-3">
                                         <img src="{{ asset('assets/admin/img/noimage.jpg') }}" alt="..."
@@ -187,12 +174,34 @@
                                     <p id="errimage" class="mb-0 text-danger em"></p>
                                 </div>
                             </div>
+
                         </div>
+                        @if ($userBs->theme == 9 ||  $userBs->theme == 11)
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="">{{ __('Icon') }} **</label>
+                                    <div class="btn-group d-block">
+                                        <button type="button" class="btn btn-primary iconpicker-component"><i
+                                                class="fa fa-fw fa-heart"></i></button>
+                                        <button type="button" class="icp icp-dd btn btn-primary dropdown-toggle"
+                                            data-selected="fa-car" data-toggle="dropdown">
+                                        </button>
+                                        <div class="dropdown-menu"></div>
+                                    </div>
+                                    <input id="inputIcon" type="hidden" name="icon" value="fas fa-heart">
+                                    <p id="erricon" class="mb-0 text-danger em"></p>
+                                    <div class="mt-2">
+                                        <small>{{ __('NB: click on the dropdown sign to select an icon.') }}</small>
+                                    </div>
+                                    <p id="erricon" class="mb-0 text-danger em"></p>
+                                </div>
+                            </div>
+                        @endif
                         <div class="form-group">
                             <label for="">{{ __('Language') }} **</label>
                             <select name="user_language_id" class="form-control">
                                 <option value="" selected disabled>
-                                    {{  __('Select a language') }}</option>
+                                    {{ __('Select a language') }}</option>
                                 @foreach ($userLanguages as $lang)
                                     <option value="{{ $lang->id }}">{{ $lang->name }}</option>
                                 @endforeach
@@ -200,20 +209,20 @@
                             <p id="erruser_language_id" class="mb-0 text-danger em"></p>
                         </div>
                         <div class="form-group">
-                            <label for="">{{  __('Name') }} **</label>
+                            <label for="">{{ __('Name') }} **</label>
                             <input type="text" class="form-control" name="name"
-                                placeholder="{{  __('Enter name') }}" value="">
+                                placeholder="{{ __('Enter name') }}" value="">
                             <p id="errname" class="mb-0 text-danger em"></p>
                         </div>
                         <div class="form-group">
-                            <label for="">{{  __('Content') }} **</label>
+                            <label for="">{{ __('Content') }} **</label>
                             <textarea class="form-control summernote" name="content" rows="8" cols="80"
-                                placeholder="{{  __('Enter content') }}"></textarea>
+                                placeholder="{{ __('Enter content') }}"></textarea>
                             <p id="errcontent" class="mb-0 text-danger em"></p>
                         </div>
 
                         <div class="form-group">
-                            <label for="">{{  __('Serial Number') }} **</label>
+                            <label for="">{{ __('Serial Number') }} **</label>
                             <input type="number" class="form-control ltr" name="serial_number" value=""
                                 placeholder="{{ __('Enter Serial Number') }}">
                             <p id="errserial_number" class="mb-0 text-danger em"></p>
@@ -222,8 +231,7 @@
                             </p>
                         </div>
                         <div class="form-group">
-                            <label for="featured"
-                                class="my-label mr-3">{{ __('Featured') }}</label>
+                            <label for="featured" class="my-label mr-3">{{ __('Featured') }}</label>
                             <input id="featured" type="checkbox" name="featured" value="1">
                             <p id="errfeatured" class="mb-0 text-danger em"></p>
                         </div>
@@ -242,7 +250,7 @@
                             <p id="errdetail_page" class="mb-0 text-danger em"></p>
                         </div>
                         <div class="form-group">
-                            <label for="">{{  __('Meta Keywords') }}</label>
+                            <label for="">{{ __('Meta Keywords') }}</label>
                             <input type="text" class="form-control" name="meta_keywords" value=""
                                 data-role="tagsinput">
                         </div>
@@ -253,8 +261,7 @@
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary"
-                        data-dismiss="modal">{{ __('Close') }}</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
                     <button id="" data-form="ajaxForm" type="button"
                         class="submitBtn btn btn-primary">{{ __('Submit') }}</button>
                 </div>

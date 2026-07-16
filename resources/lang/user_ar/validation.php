@@ -11,7 +11,7 @@ return array (
   'array' => 'يجب أن يكون :attribute مصفوفة.',
   'before' => 'يجب على :attribute أن يكون تاريخًا سابقًا للتاريخ :date.',
   'before_or_equal' => ':attribute يجب أن يكون تاريخا سابقا أو مطابقا للتاريخ :date.',
-  'between' => 
+  'between' =>
   array (
     'numeric' => 'يجب أن تكون قيمة :attribute بين :min و :max.',
     'file' => 'يجب أن يكون حجم الملف :attribute بين :min و :max كيلوبايت.',
@@ -33,14 +33,14 @@ return array (
   'exists' => 'القيمة المحددة :attribute غير موجودة.',
   'file' => 'الـ :attribute يجب أن يكون ملفا.',
   'filled' => ':attribute إجباري.',
-  'gt' => 
+  'gt' =>
   array (
     'numeric' => 'يجب أن تكون قيمة :attribute أكبر من :value.',
     'file' => 'يجب أن يكون حجم الملف :attribute أكبر من :value كيلوبايت.',
     'string' => 'يجب أن يكون طول النّص :attribute أكثر من :value حروفٍ/حرفًا.',
     'array' => 'يجب أن يحتوي :attribute على أكثر من :value عناصر/عنصر.',
   ),
-  'gte' => 
+  'gte' =>
   array (
     'numeric' => 'يجب أن تكون قيمة :attribute مساوية أو أكبر من :value.',
     'file' => 'يجب أن يكون حجم الملف :attribute على الأقل :value كيلوبايت.',
@@ -55,21 +55,21 @@ return array (
   'ipv4' => 'يجب أن يكون :attribute عنوان IPv4 صحيحًا.',
   'ipv6' => 'يجب أن يكون :attribute عنوان IPv6 صحيحًا.',
   'json' => 'يجب أن يكون :attribute نصآ من نوع JSON.',
-  'lt' => 
+  'lt' =>
   array (
     'numeric' => 'يجب أن تكون قيمة :attribute أصغر من :value.',
     'file' => 'يجب أن يكون حجم الملف :attribute أصغر من :value كيلوبايت.',
     'string' => 'يجب أن يكون طول النّص :attribute أقل من :value حروفٍ/حرفًا.',
     'array' => 'يجب أن يحتوي :attribute على أقل من :value عناصر/عنصر.',
   ),
-  'lte' => 
+  'lte' =>
   array (
     'numeric' => 'يجب أن تكون قيمة :attribute مساوية أو أصغر من :value.',
     'file' => 'يجب أن لا يتجاوز حجم الملف :attribute :value كيلوبايت.',
     'string' => 'يجب أن لا يتجاوز طول النّص :attribute :value حروفٍ/حرفًا.',
     'array' => 'يجب أن لا يحتوي :attribute على أكثر من :value عناصر/عنصر.',
   ),
-  'max' => 
+  'max' =>
   array (
     'numeric' => 'يجب أن تكون قيمة :attribute مساوية أو أصغر من :max.',
     'file' => 'يجب أن لا يتجاوز حجم الملف :attribute :max كيلوبايت.',
@@ -78,7 +78,7 @@ return array (
   ),
   'mimes' => 'يجب أن يكون ملفًا من نوع: :values.',
   'mimetypes' => 'يجب أن يكون ملفًا من نوع: :values.',
-  'min' => 
+  'min' =>
   array (
     'numeric' => 'يجب أن تكون قيمة :attribute مساوية أو أكبر من :min.',
     'file' => 'يجب أن يكون حجم الملف :attribute على الأقل :min كيلوبايت.',
@@ -99,7 +99,7 @@ return array (
   'required_without' => ':attribute مطلوب إذا لم يتوفّر :values.',
   'required_without_all' => ':attribute مطلوب إذا لم يتوفّر :values.',
   'same' => 'يجب أن يتطابق :attribute مع :other.',
-  'size' => 
+  'size' =>
   array (
     'numeric' => 'يجب أن تكون قيمة :attribute مساوية لـ :size.',
     'file' => 'يجب أن يكون حجم الملف :attribute :size كيلوبايت.',
@@ -113,14 +113,14 @@ return array (
   'uploaded' => 'فشل في تحميل الـ :attribute.',
   'url' => 'صيغة الرابط :attribute غير صحيحة.',
   'uuid' => ':attribute يجب أن يكون بصيغة UUID سليمة.',
-  'custom' => 
+  'custom' =>
   array (
-    'attribute-name' => 
+    'attribute-name' =>
     array (
       'rule-name' => 'custom-message',
     ),
   ),
-  'attributes' => 
+  'attributes' =>
   array (
     'name' => 'اسم',
     'username' => 'اسم المستخدم',
@@ -128,33 +128,16 @@ return array (
     'first_name' => 'الاسم الأول',
     'last_name' => 'اسم العائلة',
     'password' => 'كلمة المرور',
+    'new_password' => 'كلمة المرور الجديدة',
     'password_confirmation' => 'تأكيد كلمة المرور',
     'city' => 'مدينة',
     'country' => 'دولة',
     'address' => 'عنوان',
     'phone' => 'هاتف',
-    'gender' => 'جنس',
-    'company_name' => 'اسم الشركة',
-    'subject' => 'موضوع',
-    'message' => 'رسالة',
-    'payment_method' => 'طريقة الدفع',
-    'only_paypal_INR' => 'يرجى اختيار عملة الروبية الهندية (INR) لدفع باي بال',
-    'only_paytm_INR' => 'يرجى تحديد عملة INR لـ Paytm.',
-    'only_mercadopago_BRL' => 'يرجى تحديد عملة BRL لـ Mercado Pago.',
-    'only_paystack_NGN' => 'يرجى تحديد عملة NGN لـ PayStack.',
-    'only_razorpay_INR' => 'يرجى اختيار عملة الروبية الهندية (INR) لرازر باي.',
-    'only_instamojo_INR' => 'يرجى تحديد عملة INR لـ Instamojo.',
-    'only_INR' => 'يرجى اختيار عملة الروبية الهندية (INR)',
-    'invalid_currency' => 'عملة غير صالحة',
-    'payment_success' => 'الدفع الناجح !',
-    'current_password' => 'كلمة المرور الحالية',
-    'new_password' => 'كلمة المرور الجديدة',
-    'new_password_confirmation' => 'تأكيد كلمة المرور الجديدة',
-    'fullname' => 'الاسم الكامل',
-    'receipt' => 'إيصال',
     'mobile' => 'متحرك',
     'age' => 'عمر',
     'sex' => 'الجنس (ذكر/أنثى)',
+    'gender' => 'جنس',
     'day' => 'يوم',
     'month' => 'شهر',
     'year' => 'سنة',
@@ -167,8 +150,6 @@ return array (
     'description' => 'وصف',
     'content' => 'محتوى',
     'occupation' => 'إشغال',
-    'profile_image' => 'صورة الملف الشخصي',
-    'cover_image' => 'صورة الغلاف',
     'comment' => 'تعليق',
     'rating' => 'تصنيف',
     'terms' => 'الشروط والأحكام',
@@ -215,8 +196,9 @@ return array (
     'contact_numbers' => 'أرقام الاتصال',
     'contact_mails' => 'الاتصال رسائل البريد الإلكتروني',
     'body' => 'جسم',
+    'subject' => 'موضوع',
+    'message' => 'رسالة',
     'key' => 'مفتاح',
-    'start' => 'يبدأ',
     'secret' => 'سر',
     'secret_key' => 'المفتاح السري',
     'token' => 'رمز',
@@ -266,7 +248,7 @@ return array (
     'keyword' => 'الكلمة الرئيسية',
     'direction' => 'اتجاه',
     'user_language_id' => 'معرف لغة المستخدم',
-    'old_password' => 'current password',
+    'old_password' => 'كلمة المرور الحالية',
     'min_booking_day' => 'الحد الأدنى يوم الحجز',
     'max_booking_day' => 'أقصى يوم للحجز',
     'day_price' => 'سعر اليوم',
@@ -290,10 +272,6 @@ return array (
     'button_text' => 'نص زر',
     'background_color_opacity' => 'خلفية العتامة العتامة',
     'end_time' => 'وقت الانتهاء',
-    'cv' => 'السيرة الذاتية',
-    'end' => 'نهاية',
-    'label' => 'ملصق',
-    'max_booking' => 'max_booking',
     'aws_access_key_id' => 'معرف مفتاح الوصول AWS',
     'aws_secret_access_key' => 'مفتاح الوصول السري لـ AWS',
     'aws_default_region' => 'منطقة AWS الافتراضية',
@@ -316,8 +294,6 @@ return array (
     'number_of_job_expriences' => 'عدد تجارب العمل',
     'number_of_education' => 'عدد التعليم',
     'themes' => 'موضوعات',
-    'column' => 'عمود',
-    'left_borders' => 'Left_borders',
     'number_of_vcards' => 'عدد VCards',
     'user_login_attempts' => 'محاولات تسجيل الدخول إلى المستخدم',
     'user_registration_deactive_text' => 'نص تسجيل المستخدم إلغاء تنشيطه',
@@ -326,29 +302,34 @@ return array (
     'pixel_id' => 'معرف البكسل',
     'tawkto_direct_chat_link' => 'رابط الدردشة المباشرة',
     'percentage' => 'نسبة مئوية',
+    'company_name' => 'اسم الشركة',
     'designation' => 'تعيين',
     'degree_name' => 'درجة',
     'count' => 'عدد',
     'slider_images' => 'صور المنزلق',
+    'start' => 'يبدأ',
+    'end' => 'نهاية',
     'vcard_name' => 'اسم بطاقة العمل',
-    'user_vcard_id' => 'معرف بطاقة المستخدم',
     'cv_name' => 'اسم السيرة الذاتية',
-    'base_color' => 'اللون الأساسي',
-    'contact_title' => 'عنوان جهة الاتصال',
-    'template' => 'نموذج',
-    'slot' => 'فتحة',
-    'category_id' => 'الفئة',
+    'invalid_currency' => 'عملة غير صالحة',
+    'only_paytm_INR' => 'يرجى تحديد عملة INR لـ Paytm.',
+    'only_paystack_NGN' => 'يرجى تحديد عملة NGN لـ PayStack.',
+    'only_mercadopago_BRL' => 'يرجى تحديد عملة BRL لـ Mercado Pago.',
+    'max_booking' => 'max_booking',
     'You_already_have_a_Pending_Membership_Request' => 'لديك بالفعل طلب عضوية معلق.',
     'activate_your_next_package_after_current_package_expires' => 'قم بتنشيط الحزمة التالية بعد انتهاء صلاحية الحزمة الحالية.',
     'preview_image' => 'معاينة الصورة',
-    'Password_changed_successfully!' => 'تم تغيير كلمة المرور بنجاح!',
-    'icon' => 'رمز',
-    'analytics_status' => 'حالة التحليلات',
-    'whatsapp_status' => 'حالة الواتس اب',
-    'whatsapp_popup_status' => 'حالة واتساب المنبثقة',
-    'disqus_status' => 'حالة disqus',
-    'pixel_status' => 'حالة البكسل',
-    'tawkto_status' => 'حالة توكيتو',
+    'payment_method' => 'طريقة الدفع',
+    'receipt' => 'إيصال',
+    'user_keyword' => 'الكلمة الرئيسية للمستخدم',
+    'sitemap_url' => 'عنوان URL Sitemap',
+    'role_id' => 'دور',
     'detail_page' => 'تفاصيل _PAGE',
+    'Password_changed_successfully!' => 'تم تغيير كلمة المرور بنجاح!',
+    'profile_image' => 'صورة الملف الشخصي',
+    'column' => 'عمود',
+    'cv' => 'السيرة الذاتية',
+    'user_language_id'=>'اللغة',
+    'serial_number' => 'رقم التسلسل'
   ),
 );

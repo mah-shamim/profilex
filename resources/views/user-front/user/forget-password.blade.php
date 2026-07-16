@@ -1,4 +1,9 @@
 @extends("user.$folder.layout")
+@section('styles')
+    @if (isset($css_file))
+        <link rel="stylesheet" href="{{ $css_file }}">
+    @endif
+@endsection
 @section('tab-title')
     {{ $keywords['forget_password'] ?? 'forget password' }}
 @endsection
@@ -9,7 +14,14 @@
     {{ $keywords['forget_password'] ?? 'forget password' }}
 @endsection
 @section('content')
-    @if ($userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8)
+    @if (
+        $userBs->theme == 6 ||
+            $userBs->theme == 7 ||
+            $userBs->theme == 8 ||
+            $userBs->theme == 9 ||
+            $userBs->theme == 10 ||
+            $userBs->theme == 11 ||
+            $userBs->theme == 12)
         <!--====== Breadcrumbs Start ======-->
         <section class="breadcrumbs-section">
             <div class="container">
@@ -43,16 +55,25 @@
                                 <input type="hidden" name="user_id" value="{{ $user->id }}">
                                 <div class="single-form ">
                                     <label>{{ $keywords['Email_Address'] ? $keywords['Email_Address'] . '*' : __('Email Address') . '*' }}</label>
-                                    <input type="email" placeholder="{{ $keywords['Enter_Email_Address'] ?? __('Email Address') . '*' }}" class="form_control" name="email"
-                                        value="{{ old('email') }}">
+                                    <input type="email"
+                                        placeholder="{{ $keywords['Enter_Email_Address'] ?? __('Email Address') . '*' }}"
+                                        class="form_control" name="email" value="{{ old('email') }}">
                                     @error('email')
                                         <p class="text-danger">{{ $message }}</p>
                                     @enderror
                                 </div> <!-- single-form -->
-                                <div class="single-form mt-5">
-                                    <button type="submit"
-                                        class="@if ($userBs->theme == 1 || $userBs->theme == 2 ) template-btn @else  main-btn @endif">{{ $keywords['Send_Mail'] ?? __('Send Mail') }}</button>
-                                </div> <!-- single-form -->
+                                @if ($userBs->theme == 9 || $userBs->theme == 10 ||  $userBs->theme == 11 ||
+            $userBs->theme == 12)
+                                    <div class="form-group pt-3">
+                                        <button class="btn btn-md btn-primary w-100"
+                                            type="submit">{{ $keywords['Send_Mail'] ?? __('Send Mail') }}</button>
+                                    </div>
+                                @else
+                                    <div class="single-form mt-5">
+                                        <button type="submit"
+                                            class="@if ($userBs->theme == 1 || $userBs->theme == 2) template-btn @else  main-btn @endif">{{ $keywords['Send_Mail'] ?? __('Send Mail') }}</button>
+                                    </div> <!-- single-form -->
+                                @endif
                             </form>
                         </div>
                     </div>

@@ -13,8 +13,10 @@ class UserTestimonial extends Model
         'name',
         'content',
         'serial_number',
+        'video_url',
         'user_id',
-        'lang_id'
+        'lang_id',
+        'rate',
     ];
     public function language() {
         return $this->belongsTo(Language::class,'lang_id');

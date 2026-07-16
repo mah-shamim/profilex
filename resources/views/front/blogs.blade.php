@@ -1,17 +1,17 @@
 @extends('front.layout')
 
 @section('pagename')
-    - {{__('Blogs')}}
+    - {{__('Blog')}}
 @endsection
 
 @section('meta-description', !empty($seo) ? $seo->blogs_meta_description : '')
 @section('meta-keywords', !empty($seo) ? $seo->blogs_meta_keywords : '')
 
 @section('breadcrumb-title')
-    {{__('Blogs')}}
+    {{__('Blog')}}
 @endsection
 @section('breadcrumb-link')
-    {{__('Blogs')}}
+    {{__('Blog')}}
 @endsection
 
 @section('content')

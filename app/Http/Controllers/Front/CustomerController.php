@@ -23,7 +23,7 @@ class CustomerController extends Controller
 {
     public function login(Request $request, $domain)
     {
-      
+
         $user = getUser();
         $id = $user->id;
         $data['user'] = $user;
@@ -48,6 +48,18 @@ class CustomerController extends Controller
             $data['folder'] = "profile1.theme5";
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['folder'] = 'profile1.theme' . $ubs->theme;
+        } elseif ($ubs->theme == 9) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme9';
+        } elseif ($ubs->theme == 10) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme10';
+        } elseif ($ubs->theme == 11) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme11';
+        } elseif ($ubs->theme == 12) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme12';
         } else {
             $data['folder'] = "profile";
         }
@@ -98,6 +110,18 @@ class CustomerController extends Controller
             $data['folder'] = "profile1.theme5";
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['folder'] = 'profile1.theme' . $ubs->theme;
+        } elseif ($ubs->theme == 9) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme9';
+        } elseif ($ubs->theme == 10) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme10';
+        } elseif ($ubs->theme == 11) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme11';
+        } elseif ($ubs->theme == 12) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme12';
         } else {
             $data['folder'] = "profile";
         }
@@ -130,6 +154,18 @@ class CustomerController extends Controller
             $data['folder'] = "profile1.theme5";
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['folder'] = 'profile1.theme' . $ubs->theme;
+        } elseif ($ubs->theme == 9) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme9';
+        } elseif ($ubs->theme == 10) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme10';
+        } elseif ($ubs->theme == 11) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme11';
+        } elseif ($ubs->theme == 12) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme12';
         } else {
             $data['folder'] = "profile";
         }
@@ -385,7 +421,19 @@ class CustomerController extends Controller
             $data['folder'] = "profile1.theme5";
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['folder'] = 'profile1.theme' . $ubs->theme;
-        } else {
+        }elseif ($ubs->theme == 9) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme9';
+        } elseif ($ubs->theme == 10) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme10';
+        } elseif ($ubs->theme == 11) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme11';
+        } elseif ($ubs->theme == 12) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme12';
+        }  else {
             $data['folder'] = "profile";
         }
         $data['authUser'] = Auth::guard('customer')->user();
@@ -421,7 +469,19 @@ class CustomerController extends Controller
             $data['folder'] = "profile1.theme5";
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['folder'] = 'profile1.theme' . $ubs->theme;
-        } else {
+        }elseif ($ubs->theme == 9) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme9';
+        } elseif ($ubs->theme == 10) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme10';
+        } elseif ($ubs->theme == 11) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme11';
+        } elseif ($ubs->theme == 12) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme12';
+        }  else {
             $data['folder'] = "profile";
         }
 
@@ -616,6 +676,18 @@ class CustomerController extends Controller
             $data['folder'] = "profile1.theme5";
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['folder'] = 'profile1.theme' . $ubs->theme;
+        } elseif ($ubs->theme == 9) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme9';
+        } elseif ($ubs->theme == 10) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme10';
+        } elseif ($ubs->theme == 11) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme11';
+        } elseif ($ubs->theme == 12) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme12';
         } else {
             $data['folder'] = "profile";
         }
@@ -650,6 +722,18 @@ class CustomerController extends Controller
             $data['folder'] = "profile1.theme5";
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['folder'] = 'profile1.theme' . $ubs->theme;
+        } elseif ($ubs->theme == 9) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme9';
+        } elseif ($ubs->theme == 10) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme10';
+        } elseif ($ubs->theme == 11) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme11';
+        } elseif ($ubs->theme == 12) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme12';
         } else {
             $data['folder'] = "profile";
         }
@@ -712,6 +796,18 @@ class CustomerController extends Controller
             $data['folder'] = "profile1.theme5";
         } elseif ($ubs->theme == 6 || $ubs->theme == 7 || $ubs->theme == 8) {
             $data['folder'] = 'profile1.theme' . $ubs->theme;
+        } elseif ($ubs->theme == 9) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme9';
+        } elseif ($ubs->theme == 10) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme10';
+        } elseif ($ubs->theme == 11) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme11';
+        } elseif ($ubs->theme == 12) {
+            $data['css_file'] = asset('assets/front/theme9-12/css/inner-common.css');
+            $data['folder'] = 'profile1.theme12';
         } else {
             $data['folder'] = "profile";
         }

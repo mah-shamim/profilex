@@ -60,7 +60,8 @@
             <div class="card">
                 <div class="card-header">
                     <div class="card-title d-inline-block">{{ __('Edit package') }}</div>
-                    <a class="btn btn-info btn-sm float-right d-inline-block" href="{{ route('admin.package.index') . '?language=' . $default->code }}">
+                    <a class="btn btn-info btn-sm float-right d-inline-block"
+                        href="{{ route('admin.package.index') . '?language=' . $default->code }}">
                         <span class="btn-label">
                             <i class="fas fa-backward"></i>
                         </span>
@@ -182,6 +183,18 @@
                                                 class="selectgroup-input"
                                                 @if (is_array($permissions) && in_array('Testimonial', $permissions)) checked @endif>
                                             <span class="selectgroup-button">{{ __('Testimonial') }}</span>
+                                        </label>
+                                        <label class="selectgroup-item">
+                                            <input type="checkbox" name="features[]" value="Gallery"
+                                                class="selectgroup-input"
+                                                @if (is_array($permissions) && in_array('Gallery', $permissions)) checked @endif>
+                                            <span class="selectgroup-button">{{ __('Gallery') }}</span>
+                                        </label>
+                                        <label class="selectgroup-item">
+                                            <input type="checkbox" name="features[]" value="Work Process"
+                                                class="selectgroup-input"
+                                                @if (is_array($permissions) && in_array('Work Process', $permissions)) checked @endif>
+                                            <span class="selectgroup-button">{{ __('Work Process') }}</span>
                                         </label>
                                         <label class="selectgroup-item">
                                             <input type="checkbox" name="features[]" value="Appointment"
@@ -358,7 +371,7 @@
                                     <label for="">{{ __('Number of vcards') }} * </label>
                                     <input type="number" class="form-control" name="number_of_vcards"
                                         value="{{ $package->number_of_vcards }}">
-                                        <p id="eerrnumber_of_vcards" class="mb-0 text-danger em"></p>
+                                    <p id="eerrnumber_of_vcards" class="mb-0 text-danger em"></p>
                                     <p class="text-warning">{{ __('Enter 999999 , then it will appear as unlimited') }}
                                     </p>
                                 </div>
@@ -475,6 +488,56 @@
                                                 </figure>
                                             </label>
                                             <h5 class="text-center">{{ __('Theme 8') }}</h5>
+                                        </div>
+
+
+                                        <div class="col-3 col-sm-2 mb-2">
+                                            <label class="imagecheck mb-2">
+                                                <input name="themes[]" type="checkbox" value="9"
+                                                    class="imagecheck-input"
+                                                    @if (is_array($themes) && in_array(9, $themes)) checked @endif>
+                                                <figure class="imagecheck-figure">
+                                                    <img src="{{ asset('assets/front/img/user/themes/theme9.png') }}"
+                                                        alt="title" class="imagecheck-image">
+                                                </figure>
+                                            </label>
+                                            <h5 class="text-center">{{ __('Theme 9') }}</h5>
+                                        </div>
+                                        <div class="col-3 col-sm-2 mb-2">
+                                            <label class="imagecheck mb-2">
+                                                <input name="themes[]" type="checkbox" value="10"
+                                                    class="imagecheck-input"
+                                                    @if (is_array($themes) && in_array(10, $themes)) checked @endif>
+                                                <figure class="imagecheck-figure">
+                                                    <img src="{{ asset('assets/front/img/user/themes/theme10.png') }}"
+                                                        alt="title" class="imagecheck-image">
+                                                </figure>
+                                            </label>
+                                            <h5 class="text-center">{{ __('Theme 10') }}</h5>
+                                        </div>
+                                        <div class="col-3 col-sm-2 mb-2">
+                                            <label class="imagecheck mb-2">
+                                                <input name="themes[]" type="checkbox" value="11"
+                                                    class="imagecheck-input"
+                                                    @if (is_array($themes) && in_array(11, $themes)) checked @endif>
+                                                <figure class="imagecheck-figure">
+                                                    <img src="{{ asset('assets/front/img/user/themes/theme11.png') }}"
+                                                        alt="title" class="imagecheck-image">
+                                                </figure>
+                                            </label>
+                                            <h5 class="text-center">{{ __('Theme 11') }}</h5>
+                                        </div>
+                                        <div class="col-3 col-sm-2 mb-2">
+                                            <label class="imagecheck mb-2">
+                                                <input name="themes[]" type="checkbox" value="12"
+                                                    class="imagecheck-input"
+                                                    @if (is_array($themes) && in_array(12, $themes)) checked @endif>
+                                                <figure class="imagecheck-figure">
+                                                    <img src="{{ asset('assets/front/img/user/themes/theme12.png') }}"
+                                                        alt="title" class="imagecheck-image">
+                                                </figure>
+                                            </label>
+                                            <h5 class="text-center">{{ __('Theme 12') }}</h5>
                                         </div>
                                         <div class="col-12">
                                             <p id="eerrthemes" class="mb-0 text-danger em"></p>

@@ -76,7 +76,7 @@
                                         }
                                     @endphp
                                     <ul>
-                                        <li><a href="{{ detailsUrl($user) }}" class="main-btn"><i
+                                        <li><a href="{{ detailsUrl($user) }}" class="main-btn" target="_blank"><i
                                                     class="fas fa-eye"></i>{{ __('View Profile') }}</a></li>
                                         @guest
                                             @if (!empty($permissions) && in_array('Follow/Unfollow', $permissions))

@@ -1,7 +1,10 @@
 @extends("user.$folder.layout")
 @section('styles')
-
+    @if (isset($css_file))
+        <link rel="stylesheet" href="{{ $css_file }}">
+    @endif
 @endsection
+
 @section('tab-title')
     {{ $keywords['Appointment'] ?? 'Appointment' }}
 @endsection
@@ -19,7 +22,14 @@
 @section('content')
 
 
-    @if ($userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8)
+    @if (
+        $userBs->theme == 6 ||
+            $userBs->theme == 7 ||
+            $userBs->theme == 8 ||
+            $userBs->theme == 9 ||
+            $userBs->theme == 10 ||
+            $userBs->theme == 11 ||
+            $userBs->theme == 12)
         <!--====== Breadcrumbs Start ======-->
         <section class="breadcrumbs-section">
             <div class="container">
@@ -59,33 +69,48 @@
                         </div>
                         <div class="box" style=""></div>
                         <h4 class="mt-5">{{ $keywords['Select_a_slot'] ?? __('Select a slot') }}</h4>
-                        <div class="row timeslot-box pt-5">
+                        <div class="timeslot-box pt-4">
                             @if (count($timeSlots) > 0)
                                 @foreach ($timeSlots as $timeslot)
-                                    <span class="single-timeslot mr-2 mb-2  p-2 rounded" dir="ltr" data-id="{{ $timeslot->id }}"
+                                    <span class="single-timeslot mr-2 mb-2  p-2 rounded" dir="ltr"
+                                        data-id="{{ $timeslot->id }}"
                                         data-slot="{{ $timeslot->start }} - {{ $timeslot->end }}">{{ $timeslot->start }}
                                         - {{ $timeslot->end }}</span>
                                 @endforeach
                             @else
-                                <div class="alert alert-warning col-md-12 text-center">
-                                    <p>{{ $keywords['choose_a_date_to_see_slots'] ?? __('Please choose a date to see the available slots') }}
-                                    </p>
-                                </div>
+                                @if ($userBs->theme == 10 || $userBs->theme == 11)
+                                    <div class="alert alert-warning col-md-12 text-center">
+                                        <p>{{ $keywords['choose_a_date_to_see_slots'] ?? __('Please choose a date to see the available slots') }}
+                                        </p>
+                                    </div>
+                                @else
+                                    <div class="alert alert-warning col-md-12 text-center">
+                                        <p>{{ $keywords['choose_a_date_to_see_slots'] ?? __('Please choose a date to see the available slots') }}
+                                        </p>
+                                    </div>
+                                @endif
                             @endif
                         </div>
                         <div class="request-loader">
                             <img class="frontend-loader" src="{{ asset('assets/admin/img/loader.gif') }}" alt="">
                         </div>
-                        <div class="form-group mt-5">
-                            <button class="@if (
-                                $userBs->theme == 3 ||
-                                    $userBs->theme == 4 ||
-                                    $userBs->theme == 5 ||
-                                    $userBs->theme == 6 ||
-                                    $userBs->theme == 7 ||
-                                    $userBs->theme == 8) main-btn @else template-btn @endif"
-                                type="submit">{{ $keywords['Next'] ?? 'Next' }}</button>
-                        </div>
+                        @if ($userBs->theme == 9 || $userBs->theme == 10 || $userBs->theme == 11 || $userBs->theme == 12)
+                            <div class="form-group mt-5">
+                                <button class="btn btn-md btn-primary w-25"
+                                    type="submit">{{ $keywords['Next'] ?? 'Next' }}</button>
+                            </div>
+                        @else
+                            <div class="form-group mt-5">
+                                <button class="@if (
+                                    $userBs->theme == 3 ||
+                                        $userBs->theme == 4 ||
+                                        $userBs->theme == 5 ||
+                                        $userBs->theme == 6 ||
+                                        $userBs->theme == 7 ||
+                                        $userBs->theme == 8) main-btn @else template-btn @endif"
+                                    type="submit">{{ $keywords['Next'] ?? 'Next' }}</button>
+                            </div>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -93,5 +118,3 @@
     </section>
     <!--====== End Vaughn-Features section ======-->
 @endsection
-
-

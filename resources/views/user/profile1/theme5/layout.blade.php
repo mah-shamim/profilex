@@ -50,7 +50,7 @@
     }
   @endphp
   @php
-    
+
     $holidays = App\Models\User\UserHoliday::where('user_id', $user->id)
         ->pluck('date')
         ->toArray();
@@ -163,7 +163,7 @@
                     in_array('Blog', $packagePermissions))
               <li>
                 <a href="{{ route('front.user.blogs', getParam()) }}"><i
-                    class="fas fa-pencil-alt"></i>{{ $keywords['Blogs'] ?? 'Blogs' }}</a>
+                    class="fas fa-pencil-alt"></i>{{ $keywords['Blog'] ?? 'Blog' }}</a>
               </li>
             @endif
             @if (is_array($userPermissions) &&

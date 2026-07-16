@@ -45,7 +45,7 @@
                                     in_array('Blog', $packagePermissions))
                                 <li class="@if (request()->routeIs('front.user.blogs') || request()->routeIs('front.user.blog.detail')) active @endif">
                                     <a
-                                        href="{{ route('front.user.blogs', getParam()) }}">{{ $keywords['Blogs'] ?? 'Blogs' }}</a>
+                                        href="{{ route('front.user.blogs', getParam()) }}">{{ $keywords['Blog'] ?? 'Blog' }}</a>
                                 </li>
                             @endif
                             @if (is_array($userPermissions) && in_array('Contact', $userPermissions))
@@ -155,7 +155,7 @@
                                 in_array('Blog', $packagePermissions))
                             <li class="@if (request()->routeIs('front.user.blogs') || request()->routeIs('front.user.blog.detail')) active @endif">
                                 <a
-                                    href="{{ route('front.user.blogs', getParam()) }}">{{ $keywords['Blogs'] ?? 'Blogs' }}</a>
+                                    href="{{ route('front.user.blogs', getParam()) }}">{{ $keywords['Blog'] ?? 'Blog' }}</a>
                             </li>
                         @endif
                         @if (is_array($userPermissions) && in_array('Contact', $userPermissions))

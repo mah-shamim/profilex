@@ -1,5 +1,8 @@
 @extends("user.$folder.layout")
 @section('styles')
+    @if (isset($css_file))
+        <link rel="stylesheet" href="{{ $css_file }}">
+    @endif
 @endsection
 @section('tab-title')
     {{ $keywords['Payment'] ?? 'Payment' }}
@@ -11,7 +14,14 @@
     {{ $keywords['Payment'] ?? 'Payment' }}
 @endsection
 @section('content')
-    @if ($userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8)
+    @if (
+        $userBs->theme == 6 ||
+            $userBs->theme == 7 ||
+            $userBs->theme == 8 ||
+            $userBs->theme == 9 ||
+            $userBs->theme == 10 ||
+            $userBs->theme == 11 ||
+            $userBs->theme == 12)
         <!--====== Breadcrumbs Start ======-->
         <section class="breadcrumbs-section">
             <div class="container">
@@ -45,96 +55,190 @@
                 @csrf
                 <div class="row">
                     <div class="col-lg-6 ">
-                        <div class="card-body shadow-sm p-4 mt-30 bg-white rounded">
+                        <div class="card-body shadow-sm p-4 bg-white rounded">
                             <div class="order_wrap_box">
-                                <div class="order_payment_box">
-                                    <h3 class="mb-3">{{ $keywords['Appointment_summary'] ?? 'Appointment Summary' }}</h3>
-                                    <div class="form_group">
-                                        <span>
-                                            <Strong>{{ $keywords['Name'] ?? 'Name' }} : </Strong>
-                                            {{ $appointment_summary['name'] }}
-                                        </span> <br>
-                                        <span>
-                                            <Strong>{{ $keywords['Email'] ?? 'Email' }} : </Strong>
-                                            {{ $appointment_summary['email'] }}
-                                        </span> <br>
-                                        <span>
-                                            <Strong>{{ $keywords['Booking_Date'] ?? 'Booking Date' }} : </Strong>
-                                            {{ $dt->isoFormat('DD MMMM YYYY') }}
-                                        </span> <br>
-                                        <span>
-                                            <Strong>{{ $keywords['Booking_Time'] ?? 'Booking Time' }} : </Strong>
-                                            {{ $appointment_summary['slot'] }}
-                                        </span> <br>
+                                <div class="order_payment_box border-0 rounded-3 px-4">
+                                    <h4 class="fw-bold mb-4">
+                                        {{ $keywords['Appointment_summary'] ?? 'Appointment Summary' }}
+                                    </h4>
+
+                                    <div class="form_group py-2 mb-3">
+                                        <div class="mb-2">
+                                            <strong class="text-dark">{{ $keywords['Name'] ?? 'Name' }}:</strong>
+                                            <span class="text-muted ms-1">{{ @$appointment_summary['name'] }}</span>
+                                        </div>
+
+                                        <div class="mb-2">
+                                            <strong class="text-dark">{{ $keywords['Email'] ?? 'Email' }}:</strong>
+                                            <span class="text-muted ms-1">{{ $appointment_summary['email'] }}</span>
+                                        </div>
+
+                                        <div class="mb-2">
+                                            <strong
+                                                class="text-dark">{{ $keywords['Booking_Date'] ?? 'Booking Date' }}:</strong>
+                                            <span class="text-muted ms-1">{{ $dt->isoFormat('DD MMMM YYYY') }}</span>
+                                        </div>
+
+                                        <div class="mb-2">
+                                            <strong
+                                                class="text-dark">{{ $keywords['Booking_Time'] ?? 'Booking Time' }}:</strong>
+                                            <span class="text-muted ms-1">{{ $appointment_summary['slot'] }}</span>
+                                        </div>
+
                                         @if (!empty($appointment_summary['category_id']))
-                                            <span>
-                                                <Strong>{{ $keywords['Catgory'] ?? 'Catgory' }} : </Strong>
-                                                @php
-                                                    $catg = App\Models\User\Category::where(
+                                            @php
+                                                $catg =
+                                                    App\Models\User\Category::where(
                                                         'id',
                                                         $appointment_summary['category_id'],
                                                     )
                                                         ->where('language_id', $userCurrentLang->id)
                                                         ->where('user_id', getUser()->id)
-                                                        ->first()->name;
-                                                @endphp
-                                                {{ $catg }}
-                                            </span>
+                                                        ->first()->name ?? '';
+                                            @endphp
+                                            <div class="mb-2">
+                                                <strong
+                                                    class="text-dark">{{ $keywords['Category'] ?? 'Category' }}:</strong>
+                                                <span class="text-muted ms-1">{{ $catg }}</span>
+                                            </div>
                                         @endif
                                     </div>
                                 </div>
+
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-6 ">
-                        <div class="card-body shadow-sm p-4 mt-30 bg-white rounded">
+                        <div class="card-body shadow-sm p-4 bg-white rounded">
                             <div class="order_wrap_box">
                                 <div class="order_payment_box">
-                                    <h3 class="mb-3">{{ $keywords['Payment_Method'] ?? 'Payment Method' }}</h3>
-                                    <div class="form_group">
-                                        <span><Strong>{{ $keywords['Total_Fee'] ?? 'Total Fee' }} : </Strong>
-                                            {{ $userBs->base_currency_symbol_position == 'left' ? $userBs->base_currency_symbol : '' }}
-                                            {{ $total_fee }}
-                                            {{ $userBs->base_currency_symbol_position == 'right' ? $userBs->base_currency_symbol : '' }}
-                                        </span> <br>
-                                        <span>
-                                            <Strong>{{ $keywords['Payable_amount'] ?? 'Payable Amount' }} : </Strong>
-                                            {{ $userBs->base_currency_symbol_position == 'left' ? $userBs->base_currency_symbol : '' }}
-                                            {{ $price }}
-                                            {{ $userBs->base_currency_symbol_position == 'right' ? $userBs->base_currency_symbol : '' }}
-                                            @if (empty($userBs->full_payment))
-                                                ({{ $userBs->advance_percentage }} %
-                                                {{ $keywords['Advance'] ?? __('Advance') }})
+                                    <h4 class="fw-bold mb-4">
+                                        {{ $keywords['Payment_Method'] ?? 'Payment Method' }}
+                                        </h3>
+                                        <div class="form_group">
+                                            <div class="mb-2">
+                                                <strong
+                                                    class="text-dark">{{ $keywords['Total_Fee'] ?? 'Total Fee' }}:</strong>
+                                                <span class="text-muted ms-1">
+                                                    {{ $userBs->base_currency_symbol_position == 'left' ? $userBs->base_currency_symbol : '' }}
+                                                    {{ $total_fee }}
+                                                    {{ $userBs->base_currency_symbol_position == 'right' ? $userBs->base_currency_symbol : '' }}
+                                                </span>
+                                            </div>
+                                            <div class="mb-2">
+                                                <strong
+                                                    class="text-dark">{{ $keywords['Payable_amount'] ?? 'Payable Amount' }}:</strong>
+                                                <span class="text-muted ms-1">
+                                                    {{ $userBs->base_currency_symbol_position == 'left' ? $userBs->base_currency_symbol : '' }}
+                                                    {{ $price }}
+                                                    {{ $userBs->base_currency_symbol_position == 'right' ? $userBs->base_currency_symbol : '' }}
+                                                    @if (empty($userBs->full_payment))
+                                                        ({{ $userBs->advance_percentage }} %
+                                                        {{ $keywords['Advance'] ?? __('Advance') }})
+                                                    @endif
+                                                </span>
+                                            </div>
+
+                                            <input type="hidden" value="{{ $total_fee }}" name="total_price">
+                                            <input type="hidden" value="{{ $price }}" name="price">
+                                            <div class="select-wrapper">
+                                                <select name="payment_method" id="payment-gateway"
+                                                    class="olima_select form_control anyClass  mt-3 selected-payment-gateway">
+                                                    <option value="" selected disabled>
+                                                        {{ $keywords['Choose_an_option'] ?? __('Choose an option') }}
+                                                    </option>
+                                                    @foreach ($payment_methods as $payment_method)
+                                                        <option value="{{ $payment_method->name }}"
+                                                            {{ old('payment_method') == $payment_method->name ? 'selected' : '' }}>
+                                                            {{ $keywords[$payment_method->name] ?? $payment_method->name }}
+                                                        </option>
+                                                    @endforeach
+                                                    @foreach ($offline as $payment_method)
+                                                        <option value="{{ $payment_method->name }}"
+                                                            {{ old('payment_method') == $payment_method->name ? 'selected' : '' }}>
+                                                            {{ $payment_method->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            @if ($errors->has('payment_method'))
+                                                <span class="method-error text-danger">
+                                                    {{ $errors->first('payment_method') }}
+                                                </span>
                                             @endif
-                                        </span>
-                                        <input type="hidden" value="{{ $total_fee }}" name="total_price">
-                                        <input type="hidden" value="{{ $price }}" name="price">
-                                        <div class="select-wrapper">
-                                            <select name="payment_method" id="payment-gateway"
-                                                class="olima_select form_control anyClass  mt-3 selected-payment-gateway">
-                                                <option value="" selected disabled>
-                                                    {{ $keywords['Choose_an_option'] ?? __('Choose an option') }}
-                                                </option>
-                                                @foreach ($payment_methods as $payment_method)
-                                                    <option value="{{ $payment_method->name }}"
-                                                        {{ old('payment_method') == $payment_method->name ? 'selected' : '' }}>
-                                                        {{$keywords[$payment_method->name] ?? $payment_method->name }}
-                                                    </option>
-                                                @endforeach
-                                                @foreach ($offline as $payment_method)
-                                                    <option value="{{ $payment_method->name }}"
-                                                        {{ old('payment_method') == $payment_method->name ? 'selected' : '' }}>
-                                                        {{ $payment_method->name }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
                                         </div>
-                                        @if ($errors->has('payment_method'))
-                                            <span class="method-error">
-                                                <strong>{{ $errors->first('payment_method') }}</strong>
-                                            </span>
-                                        @endif
-                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- toyyibpay -->
+                            <div
+                                class="mt-4 toyyibpay-element {{ old('payment_method') == 'Toyyibpay' || old('payment_method') == 'My Fatoorah' ? '' : 'd-none' }}">
+                                <div class="form-group mb-20">
+                                    <input type="text" name="phone_number" value="{{ old('phone_number') }}"
+                                        class="form-control" placeholder=" {{ __('Enter Phone Number') }}">
+                                    @error('phone_number')
+                                        <p class="text-danger">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <!-- Iyzico payment will be inserted here -->
+                            <div class="mt-4 iyzico-element {{ old('payment_method') == 'Iyzico' ? '' : 'd-none' }}">
+                                <div class="form-group mb-20 ">
+                                    <input type="text" name="identity_number" value="{{ old('identity_number') }}"
+                                        class="form-control" placeholder=" {{ __('Identity Number') }}">
+                                    @error('identity_number')
+                                        <p class="text-danger">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                                <div class="form-group mb-20">
+                                    <input type="text" name="iname" value="{{ old('iname') }}" class="form-control"
+                                        placeholder=" {{ __('Name') }}">
+                                    @error('iname')
+                                        <p class="text-danger">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                                <div class="form-group mb-20">
+                                    <input type="text" name="iemail" value="{{ old('iemail') }}" class="form-control"
+                                        placeholder=" {{ __('Email Address') }}">
+                                    @error('iemail')
+                                        <p class="text-danger">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                                <div class="form-group mb-20">
+                                    <input type="text" name="iphone" value="{{ old('iphone') }}" class="form-control"
+                                        placeholder=" {{ __('Phone') }}">
+                                    @error('iphone')
+                                        <p class="text-danger">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                                <div class="form-group mb-20">
+                                    <input type="text" name="iaddress" value="{{ old('iaddress') }}"
+                                        class="form-control" placeholder=" {{ __('Address') }}">
+                                    @error('iaddress')
+                                        <p class="text-danger">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                                <div class="form-group mb-20">
+                                    <input type="text" name="zip_code" value="{{ old('zip_code') }}"
+                                        class="form-control" placeholder=" {{ __('Zip Code') }}">
+                                    @error('zip_code')
+                                        <p class="text-danger">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                                <div class="form-group mb-20">
+                                    <input type="text" name="icity" value="{{ old('icity') }}"
+                                        class="form-control" placeholder=" {{ __('City') }}">
+                                    @error('icity')
+                                        <p class="text-danger">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" name="icountry" value="{{ old('icountry') }}"
+                                        class="form-control" placeholder=" {{ __('Country') }}">
+                                    @error('icountry')
+                                        <p class="text-danger">{{ $message }}</p>
+                                    @enderror
                                 </div>
                             </div>
 
@@ -182,7 +286,8 @@
                                 <div id="instructions"></div>
                                 <div class="form-element mb-2 payment_rec d-none">
                                     <label>{{ $keywords['Receipt'] ?? __('Receipt') }}<span>*</span></label><br>
-                                    <input type="file" name="receipt" value="1" class="file-input" id="has_receipt">
+                                    <input type="file" name="receipt" value="1" class="file-input"
+                                        id="has_receipt">
 
                                     <p class="mb-0 text-warning">**
                                         {{ $keywords['Receipt_image_must_be'] ?? __('Receipt image must be') }} .jpg /
@@ -193,17 +298,22 @@
                                         </span>
                                     @endif
                                 </div>
-                                <input type="hidden" name="is_receipt" value="{{ old('is_receipt', 0) }}" id="is_receipt">
-                                {{-- @php
-                                    dd($errors->has('receipt'));
-                                @endphp --}}
+                                <input type="hidden" name="is_receipt" value="{{ old('is_receipt', 0) }}"
+                                    id="is_receipt">
                             </div>
-                            <div class="text-center">
-                                <button
-                                    class="mt-30 w-100 @if ($userBs->theme == 1 || $userBs->theme == 2) template-btn @else main-btn @endif"
-                                    type="submit">{{ $keywords['Confirm'] ?? __('Confirm') }}
-                                </button>
-                            </div>
+                            @if ($userBs->theme == 10 || $userBs->theme == 9)
+                                <div class="form-group mt-10">
+                                    <button class="btn btn-md btn-primary w-100"
+                                        type="submit">{{ $keywords['Confirm'] ?? __('Confirm') }}</button>
+                                </div>
+                            @else
+                                <div class="text-center">
+                                    <button
+                                        class="mt-30 w-100 @if ($userBs->theme == 1 || $userBs->theme == 2) template-btn @else main-btn @endif"
+                                        type="submit">{{ $keywords['Confirm'] ?? __('Confirm') }}
+                                    </button>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -220,8 +330,8 @@
         "use strict";
         let instructionText = "{{ $keywords['Instructions'] ?? __('Instructions') }}"
         let shortDesText = "{{ $keywords['Short_Description'] ?? __('Short Description') }}"
-        let receiptError = "{{ session('receipt_error') }}";  
-        let requiredError = "{{ $errors->has('receipt') }}"; 
+        let receiptError = "{{ session('receipt_error') }}";
+        let requiredError = "{{ $errors->has('receipt') }}";
         let finalInstruction;
 
         // Check if finalInstruction is stored in session storage
@@ -267,6 +377,19 @@
             if (paymentMethod == 'Authorize.net') {
                 $("#tab-anet").show();
                 $("#tab-anet input").removeAttr('disabled');
+            }
+
+            if (paymentMethod == 'Iyzico') {
+                $('.iyzico-element').removeClass('d-none');
+                $('#stripe-element').addClass('d-none');
+            } else {
+                $('.iyzico-element').addClass('d-none');
+            }
+            if (paymentMethod == 'Toyyibpay' || paymentMethod == 'My Fatoorah') {
+                $('.toyyibpay-element').removeClass('d-none');
+                $('#stripe-element').addClass('d-none');
+            } else {
+                $('.toyyibpay-element').addClass('d-none');
             }
 
             if (data.indexOf(paymentMethod) != -1) {
@@ -330,7 +453,7 @@
             } else {
                 $('#instructions').fadeOut();
             }
-                        // Check if there are validation errors and show the modal
+            // Check if there are validation errors and show the modal
             @if ($errors->has('receipt') || session('receipt_error'))
 
                 $(document).ready(function() {
@@ -345,13 +468,13 @@
         $anet = \App\Models\User\UserPaymentGateway::where('user_id', getUser()->id)
             ->where('keyword', 'authorize.net')
             ->first();
-                if ($anet) {
-        $anerInfo = $anet->convertAutoData() ?? [];
-        $anetTest = $anerInfo['sandbox_check'] ?? '';
-    } else {
-        $anerInfo = [];
-        $anetTest = '';
-    }
+        if ($anet) {
+            $anerInfo = $anet->convertAutoData() ?? [];
+            $anetTest = $anerInfo['sandbox_check'] ?? '';
+        } else {
+            $anerInfo = [];
+            $anetTest = '';
+        }
         $anerInfo = $anet->convertAutoData();
         $anetTest = $anerInfo['sandbox_check'] ?? '';
 
@@ -379,7 +502,7 @@
 
     <script>
         let stripe_key = "{{ $stripe_key }}";
-        let anit_public_key = "{{ $anerInfo['public_key'] ?? ''}}";
+        let anit_public_key = "{{ $anerInfo['public_key'] ?? '' }}";
         let login_id = "{{ $anerInfo['login_id'] ?? '' }}";
         let stripeError = "{{ $stripeError }}";
         let anetCardError = "{{ $anetCardError }}";

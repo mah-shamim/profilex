@@ -1,4 +1,9 @@
 @extends("user.$folder.layout")
+@section('styles')
+    @if (isset($css_file) && ($userBs->theme == 9 || $userBs->theme == 10 || $userBs->theme == 11 || $userBs->theme == 12))
+        <link rel="stylesheet" href="{{ $css_file }}">
+    @endif
+@endsection
 @section('tab-title')
     {{ $keywords['Edit_Profile'] ?? __('Edit Profile') }}
 @endsection
@@ -10,19 +15,19 @@
 @endsection
 
 @section('content')
-    @if ($userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8)
+    @if ($userBs->theme == 6 || $userBs->theme == 7 || $userBs->theme == 8 || $userBs->theme == 9 || $userBs->theme == 10 || $userBs->theme == 11 || $userBs->theme == 12)
         <!--====== Breadcrumbs Start ======-->
         <section class="breadcrumbs-section">
             <div class="container">
                 <div class="row align-items-center justify-content-center">
                     <div class="col-lg-10">
                         <div class="page-title">
-                            <h1>{{ $keywords['Appointment'] ?? 'Appointment' }}</h1>
+                            <h1>{{ $keywords['Edit_Profile'] ?? __('Edit Profile') }}</h1>
                             <ul class="breadcrumbs-link">
                                 <li><a
                                         href="{{ route('front.user.detail.view', getParam()) }}">{{ $keywords['Home'] ?? 'Home' }}</a>
                                 </li>
-                                <li class="">{{ $keywords['Appointment'] ?? 'Appointment' }}</li>
+                                <li class="">{{ $keywords['Edit_Profile'] ?? __('Edit Profile') }}</li>
                             </ul>
                         </div>
                     </div>
@@ -60,23 +65,6 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                        {{--
-
-                                        <div class="single-form showImage">
-                                            <img data-src="{{ is_null($authUser->image) ? asset('assets/front/img/user/blank_propic.png') : asset('assets/user/img/users/' . $authUser->image) }}"
-                                                alt="user image" class="user-photo lazy p-5">
-
-                                            <div class="custom-file">
-                                                <input type="file" accept=".jpg, .jpeg, .png" name="image"
-                                                    id="image" class="input-file">
-                                                <label for="file" class="js-labelFile">
-                                                    <span class="js-fileName">Choose a file</span>
-                                                </label>
-                                                @error('image')
-                                                    <p class="mb-3 text-danger">{{ $message }}</p>
-                                                @enderror
-                                            </div>
-                                        </div> --}}
                                     </div>
                                     <div class="col-md-6">
                                         <div class="single-form">
@@ -122,7 +110,7 @@
                                     <div class="col-md-12">
                                         <div class="single-form">
                                             <label>{{ $keywords['Address'] ?? __('Address') }}</label>
-                                            <textarea class="form_control" placeholder="{{ $keywords['Address'] ?? __('Address') }}" name="address">{{ $authUser->address }}</textarea>
+                                            <input class="form_control" placeholder="{{ $keywords['Address'] ?? __('Address') }}" name="address" value="{{ $authUser->address }}">
                                             @error('address')
                                                 <p class="mb-3 text-danger">{{ $message }}</p>
                                             @enderror

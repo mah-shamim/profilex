@@ -1,17 +1,17 @@
 @extends('user.profile1.' . $layout . '.layout')
 
 @section('tab-title')
-    {{ $keywords['Blogs'] ?? 'Blogs' }}
+    {{ $keywords['Blog'] ?? 'Blog' }}
 @endsection
 
 @section('meta-description', !empty($userSeo) ? $userSeo->blogs_meta_description : '')
 @section('meta-keywords', !empty($userSeo) ? $userSeo->blogs_meta_keywords : '')
 
 @section('br-title')
-    {{ $keywords['Blogs'] ?? 'Blogs' }}
+    {{ $keywords['Blog'] ?? 'Blog' }}
 @endsection
 @section('br-link')
-    {{ $keywords['Blogs'] ?? 'Blogs' }}
+    {{ $keywords['Blog'] ?? 'Blog' }}
 @endsection
 
 @section('content')
@@ -21,12 +21,12 @@
             <div class="row align-items-center justify-content-center">
                 <div class="col-lg-10">
                     <div class="page-title">
-                        <h1>{{ $keywords['Blogs'] ?? 'Blogs' }}</h1>
+                        <h1>{{ $keywords['Blog'] ?? 'Blog' }}</h1>
                         <ul class="breadcrumbs-link">
                             <li><a
                                     href="{{ route('front.user.detail.view', getParam()) }}">{{ $keywords['Home'] ?? 'Home' }}</a>
                             </li>
-                            <li class="">{{ $keywords['Blogs'] ?? 'Blogs' }}</li>
+                            <li class="">{{ $keywords['Blog'] ?? 'Blog' }}</li>
                         </ul>
                     </div>
                 </div>

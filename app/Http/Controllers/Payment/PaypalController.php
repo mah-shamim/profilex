@@ -37,12 +37,7 @@ class PaypalController extends Controller
         $paypal_conf['client_id'] = $paydata['client_id'];
         $paypal_conf['secret'] = $paydata['client_secret'];
         $paypal_conf['settings']['mode'] = $paydata['sandbox_check'] == 1 ? 'sandbox' : 'live';
-        $this->_api_context = new ApiContext(
-            new OAuthTokenCredential(
-                $paypal_conf['client_id'],
-                $paypal_conf['secret']
-            )
-        );
+        $this->_api_context = new ApiContext(new OAuthTokenCredential($paypal_conf['client_id'], $paypal_conf['secret']));
         $this->_api_context->setConfig($paypal_conf['settings']);
     }
 
@@ -57,30 +52,33 @@ class PaypalController extends Controller
         $payer = new Payer();
         $payer->setPaymentMethod('paypal');
         $item_1 = new Item();
-        $item_1->setName($title)
+        $item_1
+            ->setName($title)
             /** item name **/
-            ->setCurrency("USD")
+            ->setCurrency('USD')
             ->setQuantity(1)
             ->setPrice($price);
         /** unit price **/
         $item_list = new ItemList();
-        $item_list->setItems(array($item_1));
+        $item_list->setItems([$item_1]);
         $amount = new Amount();
-        $amount->setCurrency("USD")
-            ->setTotal($price);
+        $amount->setCurrency('USD')->setTotal($price);
         $transaction = new Transaction();
-        $transaction->setAmount($amount)
+        $transaction
+            ->setAmount($amount)
             ->setItemList($item_list)
             ->setDescription($title . ' Via Paypal');
         $redirect_urls = new RedirectUrls();
-        $redirect_urls->setReturnUrl($success_url)
+        $redirect_urls
+            ->setReturnUrl($success_url)
             /** Specify return URL **/
             ->setCancelUrl($cancel_url);
         $payment = new Payment();
-        $payment->setIntent('Sale')
+        $payment
+            ->setIntent('Sale')
             ->setPayer($payer)
             ->setRedirectUrls($redirect_urls)
-            ->setTransactions(array($transaction));
+            ->setTransactions([$transaction]);
 
         try {
             $payment->create($this->_api_context);
@@ -106,9 +104,7 @@ class PaypalController extends Controller
     public function successPayment(Request $request)
     {
         $requestData = Session::get('request');
-        $currentLang = session()->has('lang') ?
-            (Language::where('code', session()->get('lang'))->first())
-            : (Language::where('is_default', 1)->first());
+        $currentLang = session()->has('lang') ? Language::where('code', session()->get('lang'))->first() : Language::where('is_default', 1)->first();
         $be = $currentLang->basic_extended;
         $bs = $currentLang->basic_setting;
         /** Get the payment ID before session clear **/
@@ -129,16 +125,16 @@ class PaypalController extends Controller
             $package = Package::find($requestData['package_id']);
             $transaction_id = UserPermissionHelper::uniqidReal(8);
             $transaction_details = $payment;
-            if ($paymentFor == "membership") {
+            if ($paymentFor == 'membership') {
                 $amount = $requestData['price'];
                 $password = $requestData['password'];
                 $checkout = new CheckoutController();
-                $user = $checkout->store($requestData, $transaction_id, $transaction_details, $amount,$be,$password);
+                $user = $checkout->store($requestData, $transaction_id, $transaction_details, $amount, $be, $password);
 
                 $lastMemb = $user->memberships()->orderBy('id', 'DESC')->first();
                 $activation = Carbon::parse($lastMemb->start_date);
                 $expire = Carbon::parse($lastMemb->expire_date);
-                $file_name = $this->makeInvoice($requestData,"membership",$user,$password,$amount,"Paypal",$requestData['phone'],$be->base_currency_symbol_position,$be->base_currency_symbol,$be->base_currency_text,$transaction_id,$package->title);
+                $file_name = $this->makeInvoice($requestData, 'membership', $user, $password, $amount, 'Paypal', $requestData['phone'], $be->base_currency_symbol_position, $be->base_currency_symbol, $be->base_currency_text, $transaction_id, $package->title);
 
                 $mailer = new MegaMailer();
                 $data = [
@@ -152,23 +148,22 @@ class PaypalController extends Controller
                     'membership_invoice' => $file_name,
                     'website_title' => $bs->website_title,
                     'templateType' => 'registration_with_premium_package',
-                    'type' => 'registrationWithPremiumPackage'
+                    'type' => 'registrationWithPremiumPackage',
                 ];
                 $mailer->mailFromAdmin($data);
                 session()->flash('success', __('successful payment'));
                 Session::forget('request');
                 Session::forget('paymentFor');
                 return redirect()->route('success.page');
-            }
-            elseif($paymentFor == "extend") {
+            } elseif ($paymentFor == 'extend') {
                 $amount = $requestData['price'];
                 $password = uniqid('qrcode');
                 $checkout = new UserCheckoutController();
-                $user = $checkout->store($requestData, $transaction_id, $transaction_details, $amount,$be,$password);
+                $user = $checkout->store($requestData, $transaction_id, $transaction_details, $amount, $be, $password);
                 $lastMemb = $user->memberships()->orderBy('id', 'DESC')->first();
                 $activation = Carbon::parse($lastMemb->start_date);
                 $expire = Carbon::parse($lastMemb->expire_date);
-                $file_name = $this->makeInvoice($requestData,"extend",$user,$password,$amount,$requestData["payment_method"],$user->phone_number,$be->base_currency_symbol_position,$be->base_currency_symbol,$be->base_currency_text,$transaction_id,$package->title);
+                $file_name = $this->makeInvoice($requestData, 'extend', $user, $password, $amount, $requestData['payment_method'], $user->phone_number, $be->base_currency_symbol_position, $be->base_currency_symbol, $be->base_currency_text, $transaction_id, $package->title);
                 $mailer = new MegaMailer();
                 $data = [
                     'toMail' => $user->email,
@@ -181,7 +176,7 @@ class PaypalController extends Controller
                     'membership_invoice' => $file_name,
                     'website_title' => $bs->website_title,
                     'templateType' => 'membership_extend',
-                    'type' => 'membershipExtend'
+                    'type' => 'membershipExtend',
                 ];
                 $mailer->mailFromAdmin($data);
                 session()->flash('success', __('successful payment'));
@@ -198,10 +193,14 @@ class PaypalController extends Controller
         $requestData = Session::get('request');
         $paymentFor = Session::get('paymentFor');
         session()->flash('warning', __('cancel_payment'));
-        if($paymentFor == "membership"){
-            return redirect()->route('front.register.view',['status' => $requestData['package_type'],'id' => $requestData['package_id']])->withInput($requestData);
-        }else{
-            return redirect()->route('user.plan.extend.checkout',['package_id' => $requestData['package_id']])->withInput($requestData);
+        if ($paymentFor == 'membership') {
+            return redirect()
+                ->route('front.register.view', ['status' => $requestData['package_type'], 'id' => $requestData['package_id']])
+                ->withInput($requestData);
+        } else {
+            return redirect()
+                ->route('user.plan.extend.checkout', ['package_id' => $requestData['package_id']])
+                ->withInput($requestData);
         }
     }
 }

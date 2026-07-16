@@ -2,20 +2,20 @@
 
 namespace App\Providers;
 
-use App\Http\Helpers\UserPermissionHelper;
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\View;
-use Illuminate\Pagination\Paginator;
-use App\Models\Social;
-use App\Models\Language;
-use App\Models\User\Language as UserLanguage;
 use App\Models\Menu;
 use App\Models\User;
-use App\Models\User\BasicSetting;
+use App\Models\Social;
+use App\Models\Language;
 use App\Models\User\SEO;
-use App\Models\User\UserPermission;
-use Illuminate\Support\Facades\Auth;
+use App\Models\User\BasicSetting;
 use Illuminate\Support\Facades\DB;
+use App\Models\User\UserPermission;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
+use App\Models\User\Language as UserLanguage;
+use App\Http\Helpers\UserPermissionHelper;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -70,7 +70,7 @@ class AppServiceProvider extends ServiceProvider
                 } else {
                     $currentLang = Language::where('is_default', 1)->first();
                 }
-                if($currentLang == null){
+                if ($currentLang == null) {
                     $currentLang = Language::where('is_default', 1)->first();
                 }
 
@@ -87,7 +87,7 @@ class AppServiceProvider extends ServiceProvider
                     $rtl = 1;
                 } else {
                     $rtl = 0;
-                } 
+                }
                 $view->with('bs', $bs);
                 $view->with('be', $be);
                 $view->with('currentLang', $currentLang);
@@ -95,7 +95,7 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('rtl', $rtl);
             });
             View::composer('admin.*', function ($view) {
-                
+
                 $adminLangCode = session()->get('admin_lang');
                 $langParts = explode('_', $adminLangCode);
                 if (session()->has('admin_lang')) {
@@ -164,7 +164,7 @@ class AppServiceProvider extends ServiceProvider
 
                     $userFeaturesCount = UserPermissionHelper::userFeaturesCount($userId);
 
-                    // change package_id in 'user_permissions' 
+                    // change package_id in 'user_permissions'
                     $this->changePreferences($userId);
                     // if (request()->has('language')) {
                     //     $lang = UserLanguage::where([
@@ -225,7 +225,7 @@ class AppServiceProvider extends ServiceProvider
 
             View::composer(['user.profile.*', 'user.profile1.*', 'user.profile-common.*', 'user-front.*', 'pdf.user_appointment'], function ($view) {
                 $user = getUser();
-                // change package_id in 'user_permissions' 
+                // change package_id in 'user_permissions'
                 $this->changePreferences($user->id);
 
                 if (session()->has('user_lang')) {
@@ -238,9 +238,9 @@ class AppServiceProvider extends ServiceProvider
                     $userCurrentLang = UserLanguage::where('is_default', 1)->where('user_id', $user->id)->first();
                 }
                 // $mainLanguage = Language::where('code', $userCurrentLang->code)->first();
-                
+
                 //fetch admin basic setting data according to admin default language
-                 $mainLanguage = Language::where('is_default', 1)->first();
+                $mainLanguage = Language::where('is_default', 1)->first();
                 $bs = $mainLanguage->basic_setting;
 
                 app()->setLocale($userCurrentLang->code);

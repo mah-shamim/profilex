@@ -15,19 +15,19 @@ use App\Models\BasicExtended;
 use App\Models\User\Language;
 use App\Models\OfflineGateway;
 use App\Models\PaymentGateway;
+use App\Models\User\UserDay as Day;
+use Illuminate\Validation\Rule;
 use App\Http\Helpers\MegaMailer;
 use App\Models\User\HomePageText;
-use App\Models\User\UserDay as Day;
 use App\Models\User\UserPermission;
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\User\VcardController;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Language as ModelsLanguage;
 use App\Models\User\UserEmailTemplate;
 use App\Models\User\UserPaymentGateway;
 use App\Http\Helpers\UserPermissionHelper;
-use App\Models\Language as ModelsLanguage;
+use App\Http\Controllers\User\VcardController;
 use App\Models\User\BasicSetting as UserBasicSetting;
-use Illuminate\Validation\Rule;
 
 class RegisterUserController extends Controller
 {
@@ -91,6 +91,7 @@ class RegisterUserController extends Controller
         $offline = OfflineGateway::where('status', 1)->get();
         $gateways = $online->merge($offline);
         $packages = Package::query()->where('status', '1')->get();
+
 
         return view('admin.register_user.index', compact('users', 'gateways', 'packages'));
     }
@@ -165,7 +166,7 @@ class RegisterUserController extends Controller
                     ]);
                 }
             }
-            // create Day table 
+            // create Day table
             $days = [
                 'Sunday' => 0,
                 'Monday' => 1,
@@ -183,7 +184,7 @@ class RegisterUserController extends Controller
                 ]);
             }
 
-            // create payment gateways 
+            // create payment gateways
             $payment_keywords = ['flutterwave', 'razorpay', 'paytm', 'paystack', 'instamojo', 'stripe', 'paypal', 'mollie', 'mercadopago', 'authorize.net'];
             foreach ($payment_keywords as $key => $value) {
                 UserPaymentGateway::create([
@@ -197,7 +198,7 @@ class RegisterUserController extends Controller
                     'information' => null
                 ]);
             }
-            // create email template 
+            // create email template
             $templates = ['email_verification', 'appointment_booking_notification', 'reset_password'];
             foreach ($templates as $key => $val) {
                 UserEmailTemplate::create([
@@ -333,6 +334,7 @@ class RegisterUserController extends Controller
 
             $rules = [
                 'serial_number' => 'required|integer',
+                'template_name' => 'required|max:255',
                 'preview_image' => [
                     'required',
                     function ($attribute, $value, $fail) use ($prevImg, $allowedExts) {
@@ -368,6 +370,7 @@ class RegisterUserController extends Controller
             $user->template_serial_number = 0;
         }
         $user->preview_template = $request->template;
+        $user->template_name = $request->template_name;
         $user->save();
         Session::flash('success', __('Status updated successfully!'));
         return back();
@@ -380,6 +383,7 @@ class RegisterUserController extends Controller
 
         $rules = [
             'serial_number' => 'required|integer',
+            'template_name' => 'required|max:255',
             'preview_image' => [
                 function ($attribute, $value, $fail) use ($prevImg, $allowedExts) {
                     if (!empty($prevImg)) {
@@ -411,6 +415,7 @@ class RegisterUserController extends Controller
             $user->template_img = $filename;
         }
         $user->template_serial_number = $request->serial_number;
+        $user->template_name = $request->template_name;
         $user->save();
 
 

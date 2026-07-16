@@ -29,7 +29,7 @@
 
 @section('content')
     <div class="page-header">
-        <h4 class="page-title">{{ __('Edit Blog') }}</h4>
+        <h4 class="page-title">{{ __('Edit Post') }}</h4>
         <ul class="breadcrumbs">
             <li class="nav-home">
                 <a href="{{ route('admin.dashboard') . '?language=' . $default->code }}">
@@ -40,13 +40,13 @@
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ __('Blog Page') }}</a>
+                <a href="#">{{ __('Blog') }}</a>
             </li>
             <li class="separator">
                 <i class="flaticon-right-arrow"></i>
             </li>
             <li class="nav-item">
-                <a href="#">{{ __('Edit Blog') }}</a>
+                <a href="#">{{ __('Edit Post') }}</a>
             </li>
         </ul>
     </div>
@@ -54,7 +54,7 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title d-inline-block">{{ __('Edit Blog') }}</div>
+                    <div class="card-title d-inline-block">{{ __('Edit Post') }}</div>
                     <a class="btn btn-info btn-sm float-right d-inline-block"
                         href="{{ route('admin.blog.index') . '?language=' . request()->input('language') }}">
                         <span class="btn-label">
@@ -114,7 +114,9 @@
                                     <input type="number" class="form-control ltr" name="serial_number"
                                         value="{{ $blog->serial_number }}" placeholder="{{ __('Enter Serial Number') }}">
                                     <p id="errserial_number" class="mb-0 text-danger em"></p>
-                                    <p class="text-warning"><small>{{ __('The higher the serial number is,the later the blog will be shown') . '.' }}</small></p>
+                                    <p class="text-warning">
+                                        <small>{{ __('The higher the serial number is,the later the blog will be shown') . '.' }}</small>
+                                    </p>
                                 </div>
                                 <div class="form-group">
                                     <label for="">{{ __('Meta Keywords') }}</label>

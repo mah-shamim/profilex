@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\User;
 
-use App\Http\Controllers\Controller;
-use App\Http\Helpers\UserPermissionHelper;
-use App\Models\User\UserPermission;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Validator;
 use Session;
+use Validator;
+use Illuminate\Http\Request;
+use App\Models\User\UserPermission;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Helpers\UserPermissionHelper;
 
 class PreferenceController extends Controller
 {
@@ -24,6 +24,7 @@ class PreferenceController extends Controller
         if(!is_null($user_permissions)){
             $permissions = json_decode($user_permissions->permissions,true);
         }
+
         $data['permissions'] = $permissions;
         return view('user.preference.manage',$data);
     }

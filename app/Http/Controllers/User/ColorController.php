@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\User;
 
-use App\Http\Controllers\Controller;
-use App\Models\User\BasicSetting;
 use Illuminate\Http\Request;
+use App\Models\User\BasicSetting;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 
 class ColorController extends Controller
 {
-    public function index() {
+    public function index()
+    {
         $data = BasicSetting::where('user_id', Auth::user()->id)->select('base_color', 'secondary_base_color');
         if ($data->count() == 0) {
             $data = new BasicSetting;
@@ -23,13 +24,14 @@ class ColorController extends Controller
         return view('user.settings.color', $data);
     }
 
-    public function update(Request $request) {
+    public function update(Request $request)
+    {
         $data = BasicSetting::where('user_id', Auth::user()->id)->firstOrFail();
         $data->base_color = $request->base_color;
         $data->secondary_base_color = $request->secondary_base_color;
         $data->save();
 
-        Session::flash('success', __('Updated successfully'). '!');
+        Session::flash('success', __('Updated successfully') . '!');
         return back();
     }
 }
